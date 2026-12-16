@@ -1988,3 +1988,30 @@ img, video, canvas {
 @container (max-width: 119px) {
   .mx-weave-cover-title { display: none; }
 }
+
+/* Admin panel surface. The public .card-bg card has a 200px min-height and
+   shrinks on click (it is a tappable card); admin panels wrap tables and forms,
+   so they need a calm, static surface instead. */
+@layer components {
+  .admin-panel {
+    background-color: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+  }
+  .admin-stat {
+    background-color: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    transition: border-color 200ms ease;
+  }
+  .admin-stat:hover { border-color: var(--border-medium); }
+  .admin-skeleton {
+    background-color: var(--elevated);
+    border-radius: 8px;
+    animation: admin-pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes admin-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+}

@@ -756,7 +756,7 @@ export default function Upload() {
                 Upload your music
               </h1>
               <p className="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto">
-                Share your creations with the world. Upload your tracks and connect with fans across Rwanda and beyond.
+                Share your creations with the world. Upload your tracks and connect with fans across Africa and beyond.
               </p>
             </div>
 

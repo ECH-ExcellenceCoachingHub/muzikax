@@ -1,3 +1,6 @@
+require('dotenv').config();
+// Refuse to start without real JWT secrets (no guessable fallback)
+require('./src/utils/jwt').assertJwtSecrets();
 const app = require('./src/app');
 const connectDB = require('./src/config/db');
 

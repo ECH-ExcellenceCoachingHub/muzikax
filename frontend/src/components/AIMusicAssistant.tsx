@@ -87,10 +87,13 @@ const AIMusicAssistant: React.FC = () => {
     setIsLoading(true);
 
     try {
+      // Send the token when signed in so the assistant can remember the user
+      const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/ai/chat`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
           message,

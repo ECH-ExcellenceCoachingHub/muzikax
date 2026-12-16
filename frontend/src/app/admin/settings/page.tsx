@@ -1,360 +1,232 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useAuth } from '../../../contexts/AuthContext'
+import { useCallback, useEffect, useState } from 'react'
+
+/**
+ * Read-only system settings.
+ *
+ * This page used to show editable forms ("maintenance mode", "2FA on", ...)
+ * whose Save buttons only displayed "saved!" without storing anything, and it
+ * showed 2FA as enabled while it was switched off. It now shows the real
+ * configuration reported by the server. These values come from the backend's
+ * environment variables, so they are changed in the hosting dashboard (Render).
+ */
+
+interface SystemStatus {
+  environment: string
+  uptimeSeconds: number
+  nodeVersion: string
+  database: { connected: boolean }
+  cache: { connected: boolean }
+  websocket: { enabled: boolean; connections: number }
+  security: { twoFactorEnabled: boolean; twoFactorScope: string; passwordMinLength: number }
+  services: {
+    email: boolean
+    payments: { mtn: boolean; airtel: boolean; card: boolean; callbackSecret: boolean }
+    storage: boolean
+    cdn: boolean
+    ai: boolean
+    googleLogin: boolean
+    pushNotifications: boolean
+  }
+  contact: { frontendUrl: string | null }
+}
+
+const formatUptime = (seconds: number) => {
+  const d = Math.floor(seconds / 86400)
+  const h = Math.floor((seconds % 86400) / 3600)
+  const m = Math.floor((seconds % 3600) / 60)
+  return [d && `${d}d`, h && `${h}h`, `${m}m`].filter(Boolean).join(' ')
+}
+
+function StatusPill({ ok, okText = 'Configured', badText = 'Not configured' }: { ok: boolean; okText?: string; badText?: string }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+        ok ? 'bg-green-500/15 text-green-400' : 'bg-amber-500/15 text-amber-300'
+      }`}
+    >
+      <span className={`h-1.5 w-1.5 rounded-full ${ok ? 'bg-green-400' : 'bg-amber-300'}`} />
+      {ok ? okText : badText}
+    </span>
+  )
+}
+
+function Row({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0">
+        <p className="text-sm font-medium text-white">{label}</p>
+        {hint && <p className="text-xs text-gray-500">{hint}</p>}
+      </div>
+      <div className="flex-shrink-0">{children}</div>
+    </div>
+  )
+}
+
+function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
+  return (
+    <section className="admin-panel p-5">
+      <h2 className="text-lg font-bold text-white">{title}</h2>
+      {description && <p className="mt-1 text-sm text-gray-400">{description}</p>}
+      <div className="mt-3 divide-y divide-gray-800/70">{children}</div>
+    </section>
+  )
+}
 
 export default function SettingsPage() {
-  const [activeTab, setActiveTab] = useState('general')
+  const [status, setStatus] = useState<SystemStatus | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const { isAuthenticated, userRole } = useAuth()
 
   // Access control is handled once in src/app/admin/layout.tsx.
-  useEffect(() => {
-    setLoading(false)
+  const load = useCallback(async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/system-status`, {
+        headers: { Authorization: `Bearer ${localStorage.getItem('accessToken')}` }
+      })
+      if (!res.ok) throw new Error(`Request failed (${res.status})`)
+      setStatus(await res.json())
+    } catch (err) {
+      console.error('Failed to load system status:', err)
+      setError('Could not load the system status.')
+    } finally {
+      setLoading(false)
+    }
   }, [])
 
-  // Form states
-  const [generalSettings, setGeneralSettings] = useState({
-    siteName: 'MuzikaX',
-    siteDescription: 'The ultimate music streaming platform',
-    contactEmail: 'support@muzikax.com',
-    maintenanceMode: false
-  })
+  useEffect(() => {
+    load()
+  }, [load])
 
-  const [securitySettings, setSecuritySettings] = useState({
-    twoFactorAuth: true,
-    passwordMinLength: 8,
-    sessionTimeout: 30
-  })
-
-  const [notificationSettings, setNotificationSettings] = useState({
-    emailNotifications: true,
-    userReports: true,
-    systemAlerts: true
-  })
-
-  const handleSaveGeneral = (e: React.FormEvent) => {
-    e.preventDefault()
-    // In a real app, this would save to the backend
-    alert('General settings saved!')
+  if (loading && !status) {
+    return (
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="admin-panel space-y-4 p-5">
+            <div className="admin-skeleton h-5 w-40" />
+            <div className="admin-skeleton h-4 w-full" />
+            <div className="admin-skeleton h-4 w-5/6" />
+            <div className="admin-skeleton h-4 w-2/3" />
+          </div>
+        ))}
+      </div>
+    )
   }
 
-  const handleSaveSecurity = (e: React.FormEvent) => {
-    e.preventDefault()
-    // In a real app, this would save to the backend
-    alert('Security settings saved!')
+  if (error || !status) {
+    return (
+      <div className="admin-panel flex flex-col items-start gap-3 p-6">
+        <p className="text-red-300">{error || 'No data.'}</p>
+        <button
+          type="button"
+          onClick={load}
+          className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-on-flame hover:opacity-90"
+        >
+          Try again
+        </button>
+      </div>
+    )
   }
 
-  const handleSaveNotifications = (e: React.FormEvent) => {
-    e.preventDefault()
-    // In a real app, this would save to the backend
-    alert('Notification settings saved!')
-  }
+  const { services, security } = status
+  const paymentsReady = services.payments.mtn || services.payments.airtel || services.payments.card
 
   return (
-    <div className="w-full">
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-2xl text-sm text-gray-400">
+          These settings come from the server&apos;s environment variables. To change one, update it in your
+          hosting dashboard (Render) and redeploy. Secret values are never shown here.
+        </p>
+        <button
+          type="button"
+          onClick={load}
+          disabled={loading}
+          className="self-start rounded-lg border border-gray-700 px-3 py-1.5 text-sm text-gray-300 hover:border-gray-500 hover:text-white disabled:opacity-50"
+        >
+          {loading ? 'Refreshing…' : 'Refresh'}
+        </button>
+      </div>
 
-          {/* Tabs */}
-          <div className="card-bg rounded-2xl p-4 sm:p-6 mb-6">
-            <div className="border-b border-gray-800">
-              <nav className="-mb-px flex space-x-6 sm:space-x-8">
-                {[
-                  { id: 'general', name: 'General' },
-                  { id: 'security', name: 'Security' },
-                  { id: 'notifications', name: 'Notifications' },
-                  { id: 'integrations', name: 'Integrations' }
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`py-2 px-1 text-sm sm:text-base font-medium border-b-2 ${
-                      activeTab === tab.id
-                        ? 'border-primary text-white'
-                        : 'border-transparent text-gray-500 hover:text-gray-300 hover:border-gray-300'
-                    }`}
-                  >
-                    {tab.name}
-                  </button>
-                ))}
-              </nav>
-            </div>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Section title="Server" description="Health of the running backend.">
+          <Row label="Environment">
+            <span className="rounded-md bg-gray-800 px-2 py-1 text-xs font-mono text-gray-300">{status.environment}</span>
+          </Row>
+          <Row label="Uptime" hint={`Node ${status.nodeVersion}`}>
+            <span className="text-sm tabular-nums text-gray-300">{formatUptime(status.uptimeSeconds)}</span>
+          </Row>
+          <Row label="Database">
+            <StatusPill ok={status.database.connected} okText="Connected" badText="Disconnected" />
+          </Row>
+          <Row label="Redis cache" hint="Optional: without it, data is read straight from the database.">
+            <StatusPill ok={status.cache.connected} okText="Connected" badText="Not connected" />
+          </Row>
+          <Row label="Real-time server" hint="Live DJ sets and live chart updates.">
+            {status.websocket.enabled ? (
+              <span className="text-sm text-gray-300">{status.websocket.connections} connected</span>
+            ) : (
+              <StatusPill ok={false} badText="Not running" />
+            )}
+          </Row>
+        </Section>
 
-            {/* Tab Content */}
-            <div className="mt-6">
-              {/* General Settings */}
-              {activeTab === 'general' && (
-                <form onSubmit={handleSaveGeneral}>
-                  <div className="space-y-6">
-                    <div>
-                      <label htmlFor="siteName" className="block text-sm font-medium text-gray-400 mb-1">
-                        Site name
-                      </label>
-                      <input
-                        type="text"
-                        id="siteName"
-                        className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary"
-                        value={generalSettings.siteName}
-                        onChange={(e) => setGeneralSettings({...generalSettings, siteName: e.target.value})}
-                      />
-                    </div>
+        <Section title="Security" description="How accounts are protected.">
+          <Row label="Two-factor sign-in" hint={security.twoFactorScope}>
+            <StatusPill ok={security.twoFactorEnabled} okText="On" badText="Off" />
+          </Row>
+          <Row label="Minimum password length" hint="Applied when a password is reset.">
+            <span className="text-sm tabular-nums text-gray-300">{security.passwordMinLength} characters</span>
+          </Row>
+          <Row label="Google sign-in">
+            <StatusPill ok={services.googleLogin} />
+          </Row>
+        </Section>
 
-                    <div>
-                      <label htmlFor="siteDescription" className="block text-sm font-medium text-gray-400 mb-1">
-                        Site description
-                      </label>
-                      <textarea
-                        id="siteDescription"
-                        rows={3}
-                        className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary"
-                        value={generalSettings.siteDescription}
-                        onChange={(e) => setGeneralSettings({...generalSettings, siteDescription: e.target.value})}
-                      ></textarea>
-                    </div>
+        <Section title="Payments" description="ITEC Pay channels used for track purchases.">
+          <Row label="MTN Mobile Money / Spenn">
+            <StatusPill ok={services.payments.mtn} />
+          </Row>
+          <Row label="Airtel Money">
+            <StatusPill ok={services.payments.airtel} />
+          </Row>
+          <Row label="Card (Visa / Mastercard)">
+            <StatusPill ok={services.payments.card} />
+          </Row>
+          <Row
+            label="Payment confirmation webhook"
+            hint={paymentsReady && !services.payments.callbackSecret ? 'Without it, payments are confirmed only by polling.' : undefined}
+          >
+            <StatusPill ok={services.payments.callbackSecret} />
+          </Row>
+        </Section>
 
-                    <div>
-                      <label htmlFor="contactEmail" className="block text-sm font-medium text-gray-400 mb-1">
-                        Contact email
-                      </label>
-                      <input
-                        type="email"
-                        id="contactEmail"
-                        className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary"
-                        value={generalSettings.contactEmail}
-                        onChange={(e) => setGeneralSettings({...generalSettings, contactEmail: e.target.value})}
-                      />
-                    </div>
-
-                    <div className="flex items-center">
-                      <input
-                        type="checkbox"
-                        id="maintenanceMode"
-                        className="h-4 w-4 text-primary focus:ring-primary border-gray-700 rounded bg-gray-800"
-                        checked={generalSettings.maintenanceMode}
-                        onChange={(e) => setGeneralSettings({...generalSettings, maintenanceMode: e.target.checked})}
-                      />
-                      <label htmlFor="maintenanceMode" className="ml-2 block text-sm text-gray-400">
-                        Enable maintenance mode
-                      </label>
-                    </div>
-
-                    <div className="pt-4">
-                      <button
-                        type="submit"
-                        className="px-4 py-2 bg-primary hover:bg-primary/80 text-on-flame rounded-full transition-colors"
-                      >
-                        Save general settings
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              )}
-
-              {/* Security Settings */}
-              {activeTab === 'security' && (
-                <form onSubmit={handleSaveSecurity}>
-                  <div className="space-y-6">
-                    <div className="flex items-center">
-                      <input
-                        type="checkbox"
-                        id="twoFactorAuth"
-                        className="h-4 w-4 text-primary focus:ring-primary border-gray-700 rounded bg-gray-800"
-                        checked={securitySettings.twoFactorAuth}
-                        onChange={(e) => setSecuritySettings({...securitySettings, twoFactorAuth: e.target.checked})}
-                      />
-                      <label htmlFor="twoFactorAuth" className="ml-2 block text-sm text-gray-400">
-                        Require two-Factor authentication for admins
-                      </label>
-                    </div>
-
-                    <div>
-                      <label htmlFor="passwordMinLength" className="block text-sm font-medium text-gray-400 mb-1">
-                        Minimum password length
-                      </label>
-                      <input
-                        type="number"
-                        id="passwordMinLength"
-                        min="6"
-                        max="20"
-                        className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary"
-                        value={securitySettings.passwordMinLength}
-                        onChange={(e) => setSecuritySettings({...securitySettings, passwordMinLength: parseInt(e.target.value) || 8})}
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="sessionTimeout" className="block text-sm font-medium text-gray-400 mb-1">
-                        Session Timeout (minutes)
-                      </label>
-                      <input
-                        type="number"
-                        id="sessionTimeout"
-                        min="5"
-                        max="120"
-                        className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary"
-                        value={securitySettings.sessionTimeout}
-                        onChange={(e) => setSecuritySettings({...securitySettings, sessionTimeout: parseInt(e.target.value) || 30})}
-                      />
-                    </div>
-
-                    <div className="pt-4">
-                      <button
-                        type="submit"
-                        className="px-4 py-2 bg-primary hover:bg-primary/80 text-on-flame rounded-full transition-colors"
-                      >
-                        Save security settings
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              )}
-
-              {/* Notification Settings */}
-              {activeTab === 'notifications' && (
-                <form onSubmit={handleSaveNotifications}>
-                  <div className="space-y-6">
-                    <div className="flex items-center">
-                      <input
-                        type="checkbox"
-                        id="emailNotifications"
-                        className="h-4 w-4 text-primary focus:ring-primary border-gray-700 rounded bg-gray-800"
-                        checked={notificationSettings.emailNotifications}
-                        onChange={(e) => setNotificationSettings({...notificationSettings, emailNotifications: e.target.checked})}
-                      />
-                      <label htmlFor="emailNotifications" className="ml-2 block text-sm text-gray-400">
-                        Enable email notifications
-                      </label>
-                    </div>
-
-                    <div className="flex items-center">
-                      <input
-                        type="checkbox"
-                        id="userReports"
-                        className="h-4 w-4 text-primary focus:ring-primary border-gray-700 rounded bg-gray-800"
-                        checked={notificationSettings.userReports}
-                        onChange={(e) => setNotificationSettings({...notificationSettings, userReports: e.target.checked})}
-                      />
-                      <label htmlFor="userReports" className="ml-2 block text-sm text-gray-400">
-                        Send user reports daily
-                      </label>
-                    </div>
-
-                    <div className="flex items-center">
-                      <input
-                        type="checkbox"
-                        id="systemAlerts"
-                        className="h-4 w-4 text-primary focus:ring-primary border-gray-700 rounded bg-gray-800"
-                        checked={notificationSettings.systemAlerts}
-                        onChange={(e) => setNotificationSettings({...notificationSettings, systemAlerts: e.target.checked})}
-                      />
-                      <label htmlFor="systemAlerts" className="ml-2 block text-sm text-gray-400">
-                        System alerts and updates
-                      </label>
-                    </div>
-
-                    <div className="pt-4">
-                      <button
-                        type="submit"
-                        className="px-4 py-2 bg-primary hover:bg-primary/80 text-on-flame rounded-full transition-colors"
-                      >
-                        Save notification settings
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              )}
-
-              {/* Integrations Settings */}
-              {activeTab === 'integrations' && (
-                <div className="space-y-6">
-                  <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <h3 className="font-medium text-white">Spotify integration</h3>
-                        <p className="text-gray-500 text-sm mt-1">Connect with Spotify for cross-platform sharing</p>
-                      </div>
-                      <button className="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm transition-colors">
-                        Configure
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <h3 className="font-medium text-white">Apple Music integration</h3>
-                        <p className="text-gray-500 text-sm mt-1">Sync with Apple Music library</p>
-                      </div>
-                      <button className="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm transition-colors">
-                        Configure
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <h3 className="font-medium text-white">Google Analytics</h3>
-                        <p className="text-gray-500 text-sm mt-1">Track user engagement and platform metrics</p>
-                      </div>
-                      <button className="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm transition-colors">
-                        Configure
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <h3 className="font-medium text-white">Payment gateway</h3>
-                        <p className="text-gray-500 text-sm mt-1">Configure subscription payments</p>
-                      </div>
-                      <button className="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm transition-colors">
-                        Configure
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Platform Information */}
-          <div className="card-bg rounded-2xl p-4 sm:p-6">
-            <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Platform information</h2>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-              <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                <div className="text-gray-400 text-sm mb-1">Version</div>
-                <div className="text-xl font-bold text-white">v2.1.4</div>
-              </div>
-              
-              <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                <div className="text-gray-400 text-sm mb-1">Last deployment</div>
-                <div className="text-xl font-bold text-white">Dec 8, 2025</div>
-              </div>
-              
-              <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                <div className="text-gray-400 text-sm mb-1">Uptime</div>
-                <div className="text-xl font-bold text-white">99.98%</div>
-              </div>
-              
-              <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                <div className="text-gray-400 text-sm mb-1">Database size</div>
-                <div className="text-xl font-bold text-white">2.4 GB</div>
-              </div>
-              
-              <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                <div className="text-gray-400 text-sm mb-1">Active connections</div>
-                <div className="text-xl font-bold text-white">1,248</div>
-              </div>
-              
-              <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                <div className="text-gray-400 text-sm mb-1">API Requests (24h)</div>
-                <div className="text-xl font-bold text-white">1.2M</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <Section title="Services" description="External services the platform depends on.">
+          <Row label="Email (SendGrid)" hint="Welcome emails, password resets, sign-in codes.">
+            <StatusPill ok={services.email} />
+          </Row>
+          <Row label="File storage (AWS S3)">
+            <StatusPill ok={services.storage} />
+          </Row>
+          <Row label="CDN (CloudFront)">
+            <StatusPill ok={services.cdn} />
+          </Row>
+          <Row label="AI music assistant (Gemini)">
+            <StatusPill ok={services.ai} />
+          </Row>
+          <Row label="Push notifications">
+            <StatusPill ok={services.pushNotifications} />
+          </Row>
+          {status.contact.frontendUrl && (
+            <Row label="Website address">
+              <span className="text-sm text-gray-300">{status.contact.frontendUrl}</span>
+            </Row>
+          )}
+        </Section>
+      </div>
+    </div>
   )
 }

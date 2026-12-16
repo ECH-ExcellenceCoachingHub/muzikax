@@ -17,9 +17,9 @@ interface ChartStats {
   fastestRisingTrack: any;
   topCountry: string;
   avgChartVelocity: number;
-  fraudAttemptsDetected: number;
-  cacheHitRate: number;
-  websocketConnections: number;
+  /** From /api/admin/system-status; null when it could not be loaded */
+  cacheConnected: boolean | null;
+  websocketConnections: number | null;
 }
 
 export default function ChartsAnalyticsPage() {
@@ -58,6 +58,23 @@ export default function ChartsAnalyticsPage() {
 
       // Calculate stats
       calculateStats(metaData, globalCharts.charts, trending.charts);
+
+      // Live system numbers (non-fatal if unavailable)
+      try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/system-status`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('accessToken')}` }
+        });
+        if (res.ok) {
+          const status = await res.json();
+          setStats((prev) => prev && {
+            ...prev,
+            cacheConnected: !!status.cache?.connected,
+            websocketConnections: status.websocket?.connections ?? 0
+          });
+        }
+      } catch (statusError) {
+        console.warn("System status unavailable:", statusError);
+      }
     } catch (error) {
       console.error("Error fetching analytics:", error);
     } finally {
@@ -94,9 +111,8 @@ export default function ChartsAnalyticsPage() {
       fastestRisingTrack: fastestRising,
       topCountry: meta.availableCountries[0] || "RW",
       avgChartVelocity: avgVelocity,
-      fraudAttemptsDetected: Math.floor(Math.random() * 50), // Placeholder - would come from fraud detection logs
-      cacheHitRate: 85 + Math.random() * 10, // Placeholder - would come from Redis stats
-      websocketConnections: Math.floor(Math.random() * 20) + 5, // Placeholder
+      cacheConnected: null,
+      websocketConnections: null,
     });
   };
 
@@ -124,20 +140,20 @@ export default function ChartsAnalyticsPage() {
           color="from-blue-500 to-blue-600"
         />
         <StatCard
-          title="Cache Hit Rate"
-          value={`${stats?.cacheHitRate.toFixed(1)}%`}
+          title="Redis Cache"
+          value={stats?.cacheConnected == null ? "—" : stats.cacheConnected ? "Connected" : "Offline"}
           icon=""
           color="from-green-500 to-green-600"
         />
         <StatCard
-          title="Fraud Attempts Blocked"
-          value={stats?.fraudAttemptsDetected.toString() || "0"}
+          title="Avg Chart Velocity"
+          value={stats ? stats.avgChartVelocity.toFixed(1) : "—"}
           icon=""
           color="from-red-500 to-red-600"
         />
         <StatCard
           title="Active Connections"
-          value={stats?.websocketConnections.toString() || "0"}
+          value={stats?.websocketConnections == null ? "—" : stats.websocketConnections.toString()}
           icon=""
           color="from-purple-500 to-purple-600"
         />
@@ -248,14 +264,14 @@ export default function ChartsAnalyticsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <HealthIndicator
               label="Redis Cache"
-              status={stats!.cacheHitRate > 80 ? "healthy" : "warning"}
-              healthyText="Operating optimally"
-              warningText="Consider increasing TTL"
+              status={stats?.cacheConnected ? "healthy" : "warning"}
+              healthyText="Connected"
+              warningText={stats?.cacheConnected === false ? "Not connected: data is read from the database" : "Status unavailable"}
             />
             <HealthIndicator
               label="WebSocket Server"
-              status={stats!.websocketConnections > 0 ? "healthy" : "warning"}
-              healthyText={`${stats!.websocketConnections} active connections`}
+              status={(stats?.websocketConnections ?? 0) > 0 ? "healthy" : "warning"}
+              healthyText={`${stats?.websocketConnections ?? 0} active connections`}
               warningText="No active connections"
             />
             <HealthIndicator

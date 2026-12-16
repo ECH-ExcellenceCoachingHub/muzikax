@@ -73,8 +73,11 @@ interface GeographicData {
   totalPlays: number;
 }
 
+const RANGE_DAYS: Record<string, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 }
+
 export default function AnalyticsPage() {
   const [timeRange, setTimeRange] = useState('30d')
+  const [periodChange, setPeriodChange] = useState<{ users: number | null; creators: number | null; tracks: number | null; plays: number | null } | null>(null)
   const [userGrowth, setUserGrowth] = useState<UserGrowthData[]>([])
   const [contentStats, setContentStats] = useState<ContentStat[]>([])
   const [topCreators, setTopCreators] = useState<TopCreator[]>([])
@@ -96,10 +99,11 @@ export default function AnalyticsPage() {
 
   // Access control is handled once in src/app/admin/layout.tsx.
   useEffect(() => {
-    fetchAnalyticsData()
-  }, [])
+    fetchAnalyticsData(timeRange)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeRange])
 
-  const fetchAnalyticsData = async () => {
+  const fetchAnalyticsData = async (range: string = timeRange) => {
     try {
       setLoading(true)
       
@@ -120,7 +124,7 @@ export default function AnalyticsPage() {
             'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
           }
         }),
-        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/analytics`, {
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/analytics?range=${range}`, {
           headers: {
             'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
           }
@@ -130,22 +134,27 @@ export default function AnalyticsPage() {
             'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
           }
         }),
-        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/play-history?days=30`, {
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/play-history?days=${RANGE_DAYS[range] || 30}`, {
           headers: {
             'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
           }
         })
       ]);
       
-      if (!platformStatsResponse.ok || !userStatsResponse.ok || !contentStatsResponse.ok || !analyticsResponse.ok || !geographicResponse.ok) {
+      // The headline numbers are required; every other section degrades on its own
+      if (!analyticsResponse.ok) {
         throw new Error('Failed to fetch analytics data')
       }
-      
-      const platformStats = await platformStatsResponse.json();
-      const userStats = await userStatsResponse.json();
-      const contentStatsData = await contentStatsResponse.json();
+      setError('')
+      const readJson = async (r: Response, fallback: any) => {
+        try { return r.ok ? await r.json() : fallback } catch { return fallback }
+      }
+      const platformStats = await readJson(platformStatsResponse, { userGrowth: [], topCreators: [], contentStats: [] });
+      const userStats = await readJson(userStatsResponse, { userRoles: [], creatorTypes: [] });
+      const contentStatsData = await readJson(contentStatsResponse, { tracksByType: [], tracksByGenre: [], mostPlayedTracks: [] });
       const analyticsData = await analyticsResponse.json();
-      const geographicDataRes = await geographicResponse.json();
+      const geographicDataRes = await readJson(geographicResponse, geographicData);
+      setPeriodChange(analyticsData.period?.change || null);
       
       // Fetch play history separately (non-critical)
       let playHistoryData: PlayHistoryData[] = [];
@@ -157,14 +166,14 @@ export default function AnalyticsPage() {
         console.warn('Could not fetch play history:', e);
       }
       
-      setUserGrowth(platformStats.userGrowth);
-      setTopCreators(platformStats.topCreators);
-      setContentStats(platformStats.contentStats);
-      setUserRoles(userStats.userRoles);
-      setCreatorTypes(userStats.creatorTypes);
-      setTracksByType(contentStatsData.tracksByType);
-      setTracksByGenre(contentStatsData.tracksByGenre);
-      setMostPlayedTracks(contentStatsData.mostPlayedTracks);
+      setUserGrowth(platformStats.userGrowth || []);
+      setTopCreators(platformStats.topCreators || []);
+      setContentStats(platformStats.contentStats || []);
+      setUserRoles(userStats.userRoles || []);
+      setCreatorTypes(userStats.creatorTypes || []);
+      setTracksByType(contentStatsData.tracksByType || []);
+      setTracksByGenre(contentStatsData.tracksByGenre || []);
+      setMostPlayedTracks(contentStatsData.mostPlayedTracks || []);
       setPlayHistory(playHistoryData);
       setTotalUsers(analyticsData.totalUsers);
       setTotalCreators(analyticsData.totalCreators);
@@ -182,16 +191,16 @@ export default function AnalyticsPage() {
   }
 
   // Prepare data for charts
-  const userRoleColors = ['#FF6A1A', '#FF6A1A', '#6366F1'];
+  const userRoleColors = ['#FF6A1A', '#3B82F6', '#8B5CF6'];
   const creatorTypeColors = ['#3DD68C', '#8B5CF6', '#EC4899'];
   const trackTypeColors = ['#3B82F6', '#3DD68C', '#FF5A4E', '#FF6A1A', '#8B5CF6'];
 
   // Stats cards data
   const statsCards = [
-    { title: 'Total Users', value: totalUsers.toLocaleString(), change: '+12%', icon: 'users', color: 'from-primary to-primary' },
-    { title: 'Total Creators', value: totalCreators.toLocaleString(), change: '+8%', icon: 'creator', color: 'from-primary-light to-primary-light' },
-    { title: 'Total Tracks', value: totalTracks.toLocaleString(), change: '+15%', icon: 'music', color: 'from-[#6366F1] to-[#6366F1]' },
-    { title: 'Total Plays', value: totalPlays.toLocaleString(), change: '+18%', icon: 'play', color: 'from-[#3DD68C] to-[#3DD68C]' },
+    { title: 'Total Users', value: totalUsers.toLocaleString(), change: periodChange?.users, icon: 'users', color: 'from-primary to-primary' },
+    { title: 'Total Creators', value: totalCreators.toLocaleString(), change: periodChange?.creators, icon: 'creator', color: 'from-primary-light to-primary-light' },
+    { title: 'Total Tracks', value: totalTracks.toLocaleString(), change: periodChange?.tracks, icon: 'music', color: 'from-[#6366F1] to-[#6366F1]' },
+    { title: 'Total Plays', value: totalPlays.toLocaleString(), change: periodChange?.plays, icon: 'play', color: 'from-[#3DD68C] to-[#3DD68C]' },
   ];
 
   // Calculate total unique plays from most played tracks
@@ -223,12 +232,18 @@ export default function AnalyticsPage() {
           {/* Stats Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
             {statsCards.map((stat, index) => (
-              <div key={index} className="card-bg rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-primary/50 hover:bg-gradient-to-br hover:from-gray-900/70 hover:to-gray-900/50 hover:shadow-xl ">
+              <div key={index} className="admin-panel rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-primary/50 hover:bg-gradient-to-br hover:from-gray-900/70 hover:to-gray-900/50 hover:shadow-xl ">
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="text-gray-400 text-xs sm:text-sm mb-1">{stat.title}</p>
                     <p className="text-xl sm:text-2xl font-bold text-white">{stat.value}</p>
-                    <p className="text-xs sm:text-sm text-green-500 mt-1">{stat.change} from last period</p>
+                    {stat.change === undefined ? null : stat.change === null ? (
+                      <p className="text-xs sm:text-sm text-gray-500 mt-1">No earlier data to compare</p>
+                    ) : (
+                      <p className={`text-xs sm:text-sm mt-1 ${stat.change > 0 ? 'text-green-500' : stat.change < 0 ? 'text-red-400' : 'text-gray-400'}`}>
+                        {stat.change > 0 ? '+' : ''}{stat.change}% vs previous period
+                      </p>
+                    )}
                   </div>
                   <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-gradient-to-br ${stat.color} flex items-center justify-center`}>
                     <div className="text-white">
@@ -259,7 +274,7 @@ export default function AnalyticsPage() {
               </div>
             ))}
             {/* Unique Listeners Card */}
-            <div className="card-bg rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-primary/50 hover:bg-gradient-to-br hover:from-gray-900/70 hover:to-gray-900/50 hover:shadow-xl ">
+            <div className="admin-panel rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-primary/50 hover:bg-gradient-to-br hover:from-gray-900/70 hover:to-gray-900/50 hover:shadow-xl ">
               <div className="flex justify-between items-start">
                 <div>
                   <p className="text-gray-400 text-xs sm:text-sm mb-1">Unique listeners</p>
@@ -278,7 +293,7 @@ export default function AnalyticsPage() {
           </div>
 
           {/* Plays Over Time Chart */}
-          <div className="card-bg rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8">
+          <div className="admin-panel rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8">
             <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Plays & unique listeners over time</h2>
             
             <div className="chart-container">
@@ -348,7 +363,7 @@ export default function AnalyticsPage() {
           {/* Charts Row 1 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
             {/* User Growth Chart */}
-            <div className="card-bg rounded-2xl p-4 sm:p-6">
+            <div className="admin-panel rounded-2xl p-4 sm:p-6">
               <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">User growth</h2>
               
               <div className="chart-container">
@@ -397,7 +412,7 @@ export default function AnalyticsPage() {
             </div>
 
             {/* User Roles Distribution */}
-            <div className="card-bg rounded-2xl p-4 sm:p-6">
+            <div className="admin-panel rounded-2xl p-4 sm:p-6">
               <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">User roles distribution</h2>
               
               <div className="chart-container">
@@ -442,7 +457,7 @@ export default function AnalyticsPage() {
           {/* Charts Row 2 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
             {/* Content Types */}
-            <div className="card-bg rounded-2xl p-4 sm:p-6">
+            <div className="admin-panel rounded-2xl p-4 sm:p-6">
               <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Content distribution by type</h2>
               
               <div className="chart-container">
@@ -477,7 +492,7 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Top Creators */}
-            <div className="card-bg rounded-2xl p-4 sm:p-6">
+            <div className="admin-panel rounded-2xl p-4 sm:p-6">
               <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Top creators by plays</h2>
               
               <div className="chart-container">
@@ -522,7 +537,7 @@ export default function AnalyticsPage() {
           {/* Bottom Section - Most Played Tracks and Creator Types */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
             {/* Most Played Tracks */}
-            <div className="card-bg rounded-2xl p-4 sm:p-6">
+            <div className="admin-panel rounded-2xl p-4 sm:p-6">
               <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Most played tracks</h2>
               
               {loading ? (
@@ -574,7 +589,7 @@ export default function AnalyticsPage() {
             </div>
 
             {/* Creator Types Distribution */}
-            <div className="card-bg rounded-2xl p-4 sm:p-6">
+            <div className="admin-panel rounded-2xl p-4 sm:p-6">
               <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Creator types distribution</h2>
               
               <div className="chart-container">
@@ -617,7 +632,7 @@ export default function AnalyticsPage() {
           </div>
 
           {/* Geographic Distribution */}
-          <div className="card-bg rounded-2xl p-4 sm:p-6">
+          <div className="admin-panel rounded-2xl p-4 sm:p-6">
             <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Geographic distribution of listeners</h2>
             
             <div className="chart-container">

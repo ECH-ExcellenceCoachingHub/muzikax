@@ -89,10 +89,15 @@ export const uploadToS3 = async (file: File, uploadUrl: string, onProgress?: (pr
 export const uploadToCloudFront = async (file: File, onProgress?: (progress: number) => void) => {
   const formData = new FormData();
   formData.append('file', file);
+  // The endpoint requires login
+  const accessToken = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
 
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${process.env.NEXT_PUBLIC_API_URL}/api/upload/upload-cloudfront`);
+    if (accessToken) {
+      xhr.setRequestHeader('Authorization', `Bearer ${accessToken}`);
+    }
 
     if (onProgress) {
       xhr.upload.onprogress = (event) => {

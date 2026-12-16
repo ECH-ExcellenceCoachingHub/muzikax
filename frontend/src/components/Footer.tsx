@@ -118,6 +118,7 @@ export default function Footer() {
               <Link href="/terms" className="hover:text-text-primary transition-colors">{t('termsOfUse')}</Link>
               <Link href="/privacy" className="hover:text-text-primary transition-colors">{t('privacyPolicy')}</Link>
               <Link href="/copyright" className="hover:text-text-primary transition-colors">{t('copyright')}</Link>
+              <a href="mailto:info@muzikax.com" className="hover:text-text-primary transition-colors">info@muzikax.com</a>
               <a href="tel:+250793828834" className="hover:text-text-primary transition-colors tabular-nums">+250 793 828 834</a>
             </div>
           </div>

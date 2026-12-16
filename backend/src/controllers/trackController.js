@@ -8,7 +8,7 @@ const Track_1 = require("../models/Track");
 const ListenerGeography_1 = require("../models/ListenerGeography");
 const User_1 = require("../models/User");
 const geoip = require('geoip-lite');
-const { handlePlaybackError } = require("../../cleanup_invalid_tracks");
+const { isValidObjectId } = require("mongoose");
 const { deleteFromS3, getDownloadSignedUrl, signTrackUrls } = require("../utils/s3");
 const redisCache = require('../utils/redisCache');
 
@@ -1031,43 +1031,33 @@ exports.getTracksFromFollowedArtists = getTracksFromFollowedArtists;
 
 // Handle playback error and remove invalid tracks
 const handleInvalidTrack = async (req, res) => {
+    // Public endpoint called by the web player when a track fails to play.
+    // It used to delete the track whenever a URL check failed, so anyone (or a
+    // passing network glitch) could remove tracks. Now it only flags the track
+    // so an admin can review it; deleting is done through DELETE /api/tracks/:id.
     try {
         const { id: trackId } = req.params;
-        
-        if (!trackId) {
-            res.status(400).json({ message: 'Track ID is required' });
+        if (!isValidObjectId(trackId)) {
+            res.status(400).json({ message: 'Invalid track ID' });
             return;
         }
-        
-        console.log(`Processing invalid track report for track ID: ${trackId}`);
-        
-        // Use the cleanup utility to handle the invalid track
-        const result = await handlePlaybackError(trackId);
-        
-        if (result.success) {
-            res.json({
-                message: 'Invalid track removed from database',
-                trackTitle: result.trackTitle,
-                removed: true
-            });
-        } else if (result.error) {
-            res.status(500).json({
-                message: 'Error processing invalid track',
-                error: result.error
-            });
-        } else {
-            res.json({
-                message: result.message || 'Track validation completed',
-                trackTitle: result.trackTitle,
-                removed: false
-            });
+        const track = await Track_1.findByIdAndUpdate(trackId, {
+            $inc: { playbackErrorReports: 1 },
+            $set: { lastPlaybackErrorAt: new Date() }
+        }, { new: true }).select('title playbackErrorReports');
+        if (!track) {
+            res.status(404).json({ message: 'Track not found' });
+            return;
         }
-    } catch (error) {
-        console.error('Error in handleInvalidTrack:', error);
-        res.status(500).json({ 
-            message: 'Internal server error',
-            error: error.message 
+        res.json({
+            message: 'Playback problem reported for review',
+            trackTitle: track.title,
+            removed: false,
+            flagged: true
         });
+    } catch (error) {
+        console.error('Invalid track report error:', error);
+        res.status(500).json({ message: 'Internal server error' });
     }
 };
 exports.handleInvalidTrack = handleInvalidTrack;

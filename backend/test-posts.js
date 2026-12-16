@@ -3,7 +3,7 @@ const Post = require('./src/models/Post');
 const User = require('./src/models/User').default;
 
 // MongoDB connection
-mongoose.connect('mongodb+srv://hashimuimfuransa:hashimu@cluster0.qzuhv97.mongodb.net/muzikax?retryWrites=true&w=majority&appName=Cluster0');
+require('dotenv').config(); mongoose.connect(process.env.MONGO_URI);
 
 async function testPostFunctionality() {
   try {

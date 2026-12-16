@@ -86,6 +86,8 @@ const updateUser = async (req, res) => {
         if (password) {
             const salt = await bcryptjs_1.genSalt(10);
             user.password = await bcryptjs_1.hash(password, salt);
+            // Sign the user out everywhere after an admin sets their password
+            user.tokenVersion = (user.tokenVersion || 0) + 1;
         }
         const updatedUser = await user.save();
         // Calculate following count from the following array

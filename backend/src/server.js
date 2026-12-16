@@ -1,5 +1,8 @@
 require('dotenv').config();
 
+// Refuse to start without real JWT secrets (no guessable fallback)
+require('./utils/jwt').assertJwtSecrets();
+
 const { initChartAggregator } = require('./jobs/chartAggregator');
 const { initializeScheduledJobs } = require('./jobs/scheduledEmailJobs');
 const redisCache = require('./utils/redisCache');

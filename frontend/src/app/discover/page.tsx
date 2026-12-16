@@ -56,7 +56,7 @@ export default function DiscoverPage() {
     {
       id: "traditional",
       name: "Traditional/Folk",
-      description: "Ancient musical traditions preserved through generations, featuring traditional instruments and cultural storytelling that connects modern audiences to Rwanda's heritage.",
+      description: "Ancient musical traditions preserved through generations, featuring traditional instruments and cultural storytelling that connects modern audiences to Africa's heritage.",
       icon: "",
       color: "from-green-500 to-teal-500",
       artists: 45,

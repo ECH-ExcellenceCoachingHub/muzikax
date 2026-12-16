@@ -11,7 +11,7 @@ const getRecommendedPlaylists = async (req, res) => {
       .populate('userId', 'name role')
       .populate({
         path: 'tracks',
-        select: 'title creatorId plays coverURL audioURL',
+        select: 'title creatorId plays coverURL audioURL paymentType price',
         populate: {
           path: 'creatorId',
           select: 'name'
@@ -50,7 +50,7 @@ const getRecommendedPlaylists = async (req, res) => {
       name: { $not: { $regex: /^(dox|test|mock|sample|demo)/i } } // Filter out test playlists
     })
       .populate('userId', 'name role')
-      .populate('tracks', 'title creatorId plays coverURL audioURL')
+      .populate('tracks', 'title creatorId plays coverURL audioURL paymentType price')
       .sort({ createdAt: -1 });
 
     // Include fan playlists in recent as well, prioritizing admin
@@ -146,7 +146,7 @@ const getPublicPlaylistById = async (req, res) => {
       .populate('userId', 'name role')
       .populate({
         path: 'tracks',
-        select: 'title creatorId plays coverURL audioURL duration likes',
+        select: 'title creatorId plays coverURL audioURL paymentType price duration likes',
         populate: {
           path: 'creatorId',
           select: 'name'

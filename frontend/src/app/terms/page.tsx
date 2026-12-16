@@ -7,16 +7,16 @@ export default function TermsOfUse() {
   const [activeSection, setActiveSection] = useState("acceptance");
 
   const sections = [
-    { id: "acceptance", title: "Acceptance of Terms" },
-    { id: "use-of-service", title: "Use of Service" },
-    { id: "user-content", title: "User Content" },
-    { id: "intellectual-property", title: "Intellectual Property" },
-    { id: "prohibited-activities", title: "Prohibited Activities" },
-    { id: "account-security", title: "Account Security" },
+    { id: "acceptance", title: "Acceptance of terms" },
+    { id: "use-of-service", title: "Use of service" },
+    { id: "user-content", title: "User content" },
+    { id: "intellectual-property", title: "Intellectual property" },
+    { id: "prohibited-activities", title: "Prohibited activities" },
+    { id: "account-security", title: "Account security" },
     { id: "termination", title: "Termination" },
-    { id: "disclaimer", title: "Disclaimer of Warranties" },
-    { id: "limitation", title: "Limitation of Liability" },
-    { id: "changes", title: "Changes to Terms" },
+    { id: "disclaimer", title: "Disclaimer of warranties" },
+    { id: "limitation", title: "Limitation of liability" },
+    { id: "changes", title: "Changes to terms" },
   ];
 
   const scrollToSection = (sectionId: string) => {
@@ -30,11 +30,13 @@ export default function TermsOfUse() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Terms of use</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl text-text-secondary max-w-3xl mx-auto">
               Last Updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
           </div>
@@ -189,7 +191,7 @@ export default function TermsOfUse() {
                   If you have any questions about these Terms of Use, please contact us:
                 </p>
                 <div className="bg-gray-700/50 rounded-lg p-6">
-                  <p className="text-gray-300"><strong>Email:</strong> legal@muzikax.com</p>
+                  <p className="text-gray-300"><strong>Email:</strong> <a href="mailto:info@muzikax.com" className="text-flame-text hover:underline">info@muzikax.com</a></p>
                   <p className="text-gray-300 mt-2"><strong>Address:</strong> Kigali, Rwanda</p>
                 </div>
               </div>

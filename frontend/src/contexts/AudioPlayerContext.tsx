@@ -149,7 +149,39 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     }
     return url;
   };
-  
+
+  // Paid tracks arrive with a 40 s preview URL. If the signed-in user owns or
+  // bought the track, the server hands back the full audio and we swap it in.
+  const unlockedTracksRef = useRef<Set<string>>(new Set());
+  const unlockFullAudio = async (track: Track, audio: HTMLAudioElement) => {
+    if (track.paymentType !== 'paid') return;
+    const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
+    const trackId = track.id || (track as any)._id;
+    if (!token || !trackId) return;
+    try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+      const res = await fetch(`${apiUrl}/api/tracks/${trackId}/full-audio`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) return; // not bought: keep the preview
+      const data = await res.json();
+      // Ignore if the user has moved on to another track meanwhile
+      if (!data.audioURL || audioRef.current !== audio) return;
+
+      unlockedTracksRef.current.add(trackId);
+      setHasReachedTimeLimit(false);
+      const resumeAt = audio.currentTime;
+      const wasPlaying = !audio.paused;
+      audio.src = getProxiedUrl(data.audioURL);
+      audio.addEventListener('loadedmetadata', () => {
+        audio.currentTime = resumeAt;
+        if (wasPlaying) audio.play().catch(() => {});
+      }, { once: true });
+    } catch {
+      // Network error: the preview keeps playing
+    }
+  };
+
   // Initialize redirect status on context creation
   useEffect(() => {
     // Update last active time
@@ -360,9 +392,6 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   }, [currentTrack, isMinimized, router]);
 
   const playTrack = (track: Track, contextPlaylist?: Track[], albumContext?: { albumId: string, tracks: Track[] }, isCycling: boolean = false) => {
-    // Open the external redirect link in a new tab every time play is clicked
-    window.open('//djxh1.com/4/10541499?var=muzikax_play_button', '_blank');
-    
     console.log('PLAY TRACK CALLED with track:', track);
     console.log('Current track before playTrack:', currentTrack);
     console.log('Current track index before playTrack:', currentTrackIndex);
@@ -488,6 +517,8 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     audioRef.current = audio;
     // Route through the shared sound engine (EQ/effects persist across tracks)
     getSoundEngine().attach(audio);
+    // Swap the paid-track preview for the full audio if the user bought it
+    unlockFullAudio(track, audio);
     
     // Set initial volume
     audio.volume = volume;
@@ -527,7 +558,7 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
         
         // Check if this is a paid beat and has reached the 40-second limit
         // Use the track variable instead of currentTrackRef.current since it's updated after this event
-        if (track?.paymentType === 'paid' && audio.currentTime >= 40) {
+        if (track?.paymentType === 'paid' && !unlockedTracksRef.current.has(track.id) && audio.currentTime >= 40) {
           if (!hasReachedTimeLimit) {
             setHasReachedTimeLimit(true);
             audio.pause();
@@ -1063,6 +1094,8 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     audioRef.current = audio;
     // Route through the shared sound engine (EQ/effects persist across tracks)
     getSoundEngine().attach(audio);
+    // Swap the paid-track preview for the full audio if the user bought it
+    unlockFullAudio(track, audio);
     
     // Set up event listeners
     audio.onplay = () => {

@@ -400,7 +400,7 @@ async function getCountryCharts(countryCode, timeWindow = 'weekly', limit = 50) 
       isPublic: { $ne: false }
     })
     .populate('creatorId', 'name avatar whatsappContact')
-    .select('title genre type coverURL audioURL plays likes shares reposts playlistAdditions creatorId createdAt')
+    .select('title genre type coverURL audioURL paymentType price plays likes shares reposts playlistAdditions creatorId createdAt')
     .lean();
     
     console.log(`   🎵 Retrieved ${tracks.length} track details`);

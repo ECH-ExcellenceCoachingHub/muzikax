@@ -1,6 +1,7 @@
 const express = require('express');
 const {
   getAdminAnalytics,
+  getSystemStatus,
   searchUsers,
   getPlatformStats,
   getUserStats,
@@ -49,6 +50,9 @@ router.use(protect, (req, res, next) => {
   console.log('Protect middleware passed for protected routes');
   admin(req, res, next);
 });
+
+// Read-only configuration / health overview (settings page, charts page)
+router.get('/system-status', getSystemStatus);
 
 // Get admin dashboard analytics
 router.route('/analytics')

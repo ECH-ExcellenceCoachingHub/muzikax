@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
+import { useToast } from '../../../contexts/ToastContext'
 
 interface ContactMessage {
   _id: string;
@@ -16,6 +17,7 @@ interface ContactMessage {
 }
 
 export default function AdminMessages() {
+  const { showError, showSuccess } = useToast()
   const { isAuthenticated, userRole } = useAuth();
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [loading, setLoading] = useState(true);
@@ -103,16 +105,16 @@ export default function AdminMessages() {
       );
 
       if (response.ok) {
-        alert('Reply sent successfully!');
+        showSuccess('Reply sent successfully!');
         setReplyText('');
         setSelectedMessage(null);
         fetchMessages();
       } else {
-        alert('Failed to send reply');
+        showError('Failed to send reply');
       }
     } catch (err) {
       console.error('Error:', err);
-      alert('Error sending reply');
+      showError('Error sending reply');
     } finally {
       setIsSubmittingReply(false);
     }

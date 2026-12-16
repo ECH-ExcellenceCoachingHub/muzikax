@@ -12,7 +12,7 @@ export default function FAQPage() {
 
   const faqCategories = [
     {
-      title: "Getting Started",
+      title: "Getting started",
       icon: "",
       questions: [
         {
@@ -30,7 +30,7 @@ export default function FAQPage() {
       ]
     },
     {
-      title: "For Artists & Creators",
+      title: "For artists & creators",
       icon: "",
       questions: [
         {
@@ -52,7 +52,7 @@ export default function FAQPage() {
       ]
     },
     {
-      title: "Technical Support",
+      title: "Technical support",
       icon: "",
       questions: [
         {
@@ -70,7 +70,7 @@ export default function FAQPage() {
       ]
     },
     {
-      title: "Account & Privacy",
+      title: "Account & privacy",
       icon: "",
       questions: [
         {
@@ -88,7 +88,7 @@ export default function FAQPage() {
       ]
     },
     {
-      title: "Subscriptions & Payments",
+      title: "Subscriptions & payments",
       icon: "",
       questions: [
         {
@@ -108,20 +108,22 @@ export default function FAQPage() {
   ];
 
   const quickLinks = [
-    { title: "Terms of Use", href: "/terms", icon: "" },
-    { title: "Privacy Policy", href: "/privacy", icon: "" },
-    { title: "Contact Support", href: "/contact", icon: "" },
+    { title: "Terms of use", href: "/terms", icon: "" },
+    { title: "Privacy policy", href: "/privacy", icon: "" },
+    { title: "Contact support", href: "/contact", icon: "" },
     { title: "About MuzikaX", href: "/about", icon: "ℹ️" }
   ];
 
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Frequently asked questions</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl text-text-secondary max-w-3xl mx-auto">
               Find answers to common questions about MuzikaX. Can't find what you're looking for?
             </p>
             <div className="mt-4">

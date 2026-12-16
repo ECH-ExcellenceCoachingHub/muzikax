@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../../contexts/AuthContext'
 import notificationService from '../../../services/notificationService'
+import { useToast } from '../../../contexts/ToastContext'
 
 interface Notification {
   _id: string
@@ -29,6 +30,7 @@ interface User {
 }
 
 export default function AdminNotificationsPage() {
+  const { showSuccess } = useToast()
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [users, setUsers] = useState<User[]>([])
   const [filteredUsers, setFilteredUsers] = useState<User[]>([])
@@ -171,7 +173,7 @@ export default function AdminNotificationsPage() {
         setSendToAllUsers(false)
         
         // Show success and refresh notifications
-        alert('Notification sent successfully!')
+        showSuccess('Notification sent successfully!')
         setCurrentPage(1) // Reset to first page
         
         // Refetch notifications
@@ -213,7 +215,7 @@ export default function AdminNotificationsPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             {/* Send Notification Form */}
-            <div className="card-bg rounded-2xl p-6">
+            <div className="admin-panel rounded-2xl p-6">
               <h2 className="text-xl font-bold text-white mb-6">Send notification</h2>
               
               <form onSubmit={handleSendNotification} className="space-y-6">
@@ -339,7 +341,7 @@ export default function AdminNotificationsPage() {
             </div>
 
             {/* Sent Notifications */}
-            <div className="card-bg rounded-2xl p-6">
+            <div className="admin-panel rounded-2xl p-6">
               <h2 className="text-xl font-bold text-white mb-6">Sent notifications</h2>
               
               {loading ? (

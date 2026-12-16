@@ -28,7 +28,7 @@ export default function ArtistSpotlightPage() {
   const featuredArtists: ArtistSpotlight[] = [
     {
       id: "bruce-melody",
-      name: "Bruce Melody",
+      name: "Bruce melody",
       genre: "Afrobeats, Hip-Hop",
       bio: "Bruce Melody is one of Rwanda's most influential contemporary artists, known for his unique blend of traditional Rwandan sounds with modern Afrobeats and hip-hop. His music addresses social issues while celebrating Rwandan culture, making him a voice for his generation.",
       achievements: [
@@ -66,7 +66,7 @@ export default function ArtistSpotlightPage() {
     },
     {
       id: "king-james",
-      name: "King James",
+      name: "King james",
       genre: "Afrobeats, R&B",
       bio: "King James has established himself as Rwanda's premier Afrobeats artist, with a smooth vocal style that blends seamlessly with infectious rhythms. His romantic ballads and upbeat anthems have earned him a devoted fanbase across Africa and beyond.",
       achievements: [
@@ -104,7 +104,7 @@ export default function ArtistSpotlightPage() {
     },
     {
       id: "miss-shanel",
-      name: "Miss Shanel",
+      name: "Miss shanel",
       genre: "Afropop, Dancehall",
       bio: "Miss Shanel brings fierce energy and unapologetic confidence to Rwanda's music scene. Known for her powerful vocals and commanding stage presence, she's breaking barriers as one of the country's leading female artists in a traditionally male-dominated industry.",
       achievements: [
@@ -147,11 +147,13 @@ export default function ArtistSpotlightPage() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Artist spotlight</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl text-text-secondary max-w-3xl mx-auto">
               In-depth interviews and stories from rwanda's most influential music creators
             </p>
           </div>

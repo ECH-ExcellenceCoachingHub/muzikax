@@ -9,23 +9,23 @@ export default function HelpPage() {
   const helpCategories = [
     {
       id: "general",
-      title: "General Help",
+      title: "General help",
       icon: "",
       items: [
         {
-          title: "Getting Started with MuzikaX",
+          title: "Getting started with MuzikaX",
           description: "Learn the basics of using MuzikaX, from creating an account to exploring music.",
           link: "/faq",
           linkText: "View FAQ"
         },
         {
-          title: "Navigating the Platform",
+          title: "Navigating the platform",
           description: "Understand how to navigate through different sections like Explore, Charts, Playlists, and Community.",
           link: "/explore",
           linkText: "Start Exploring"
         },
         {
-          title: "Account Settings",
+          title: "Account settings",
           description: "Manage your profile, privacy settings, notification preferences, and account security.",
           link: "/settings",
           linkText: "Go to Settings"
@@ -34,29 +34,29 @@ export default function HelpPage() {
     },
     {
       id: "listeners",
-      title: "For Listeners",
+      title: "For listeners",
       icon: "",
       items: [
         {
-          title: "Creating & Managing Playlists",
+          title: "Creating & managing playlists",
           description: "Learn how to create, edit, and share your custom playlists with friends.",
           link: "/playlists",
           linkText: "View Playlists"
         },
         {
-          title: "Discovering New Music",
+          title: "Discovering new music",
           description: "Find new tracks, artists, and albums based on your listening preferences.",
           link: "/discover",
           linkText: "Discover Music"
         },
         {
-          title: "Using the Audio Player",
+          title: "Using the audio player",
           description: "Master the audio player features including shuffle, repeat, queue, and stem playback.",
           link: "/faq",
           linkText: "Read Guide"
         },
         {
-          title: "Offline Listening",
+          title: "Offline listening",
           description: "Download your favorite tracks for offline listening with a premium subscription.",
           link: "/premium",
           linkText: "Learn About Premium"
@@ -65,29 +65,29 @@ export default function HelpPage() {
     },
     {
       id: "artists",
-      title: "For Artists & Creators",
+      title: "For artists & creators",
       icon: "",
       items: [
         {
-          title: "Uploading Your Music",
+          title: "Uploading your music",
           description: "Step-by-step guide to uploading tracks, albums, and beats to MuzikaX.",
           link: "/upload",
           linkText: "Upload Music"
         },
         {
-          title: "Artist Dashboard",
+          title: "Artist dashboard",
           description: "Access analytics, track performance, and manage your artist profile.",
           link: "/dashboard",
           linkText: "View Dashboard"
         },
         {
-          title: "Monetization & Earnings",
+          title: "Monetization & earnings",
           description: "Understand how to earn money from your music and track your revenue.",
           link: "/monetization",
           linkText: "Learn More"
         },
         {
-          title: "Stem Separation & Processing",
+          title: "Stem separation & processing",
           description: "Learn about our AI-powered stem separation technology and how to use it.",
           link: "/faq",
           linkText: "Read Guide"
@@ -96,29 +96,29 @@ export default function HelpPage() {
     },
     {
       id: "technical",
-      title: "Technical Support",
+      title: "Technical support",
       icon: "",
       items: [
         {
-          title: "Troubleshooting Playback Issues",
+          title: "Troubleshooting playback issues",
           description: "Solve common audio playback problems and improve streaming quality.",
           link: "/faq",
           linkText: "View Solutions"
         },
         {
-          title: "Browser Compatibility",
+          title: "Browser compatibility",
           description: "Check supported browsers and optimize your browsing experience.",
           link: "/faq",
           linkText: "Learn More"
         },
         {
-          title: "Mobile App Usage",
+          title: "Mobile app usage",
           description: "Tips for using MuzikaX on mobile devices and adding to home screen.",
           link: "/faq",
           linkText: "Read Guide"
         },
         {
-          title: "Report a Bug",
+          title: "Report a bug",
           description: "Found an issue? Report it to our technical team for quick resolution.",
           link: "/contact",
           linkText: "Report Bug"
@@ -127,29 +127,29 @@ export default function HelpPage() {
     },
     {
       id: "billing",
-      title: "Billing & Subscriptions",
+      title: "Billing & subscriptions",
       icon: "",
       items: [
         {
-          title: "Premium Subscription Plans",
+          title: "Premium subscription plans",
           description: "Compare our subscription tiers and find the perfect plan for you.",
           link: "/premium",
           linkText: "View Plans"
         },
         {
-          title: "Payment Methods",
+          title: "Payment methods",
           description: "Accepted payment methods and how to update your billing information.",
           link: "/settings",
           linkText: "Update Payment"
         },
         {
-          title: "Refund Policy",
+          title: "Refund policy",
           description: "Understand our refund policy and how to request a refund.",
           link: "/faq",
           linkText: "Read Policy"
         },
         {
-          title: "Cancel Subscription",
+          title: "Cancel subscription",
           description: "Learn how to cancel your subscription and what happens to your data.",
           link: "/settings",
           linkText: "Manage Subscription"
@@ -158,29 +158,29 @@ export default function HelpPage() {
     },
     {
       id: "safety",
-      title: "Safety & Privacy",
+      title: "Safety & privacy",
       icon: "",
       items: [
         {
-          title: "Privacy Settings",
+          title: "Privacy settings",
           description: "Control who can see your profile, playlists, and listening activity.",
           link: "/settings",
           linkText: "Privacy Settings"
         },
         {
-          title: "Account Security",
+          title: "Account security",
           description: "Enable two-factor authentication and secure your account.",
           link: "/settings",
           linkText: "Security Settings"
         },
         {
-          title: "Report Inappropriate Content",
+          title: "Report inappropriate content",
           description: "Learn how to report content that violates our community guidelines.",
           link: "/contact",
           linkText: "Report Content"
         },
         {
-          title: "Data Protection",
+          title: "Data protection",
           description: "Understand how we protect your personal data and comply with regulations.",
           link: "/privacy",
           linkText: "Privacy Policy"
@@ -190,10 +190,10 @@ export default function HelpPage() {
   ];
 
   const quickActions = [
-    { title: "Search Help Articles", icon: "", action: "search", href: "/search" },
-    { title: "Contact Support", icon: "", action: "contact", href: "/contact" },
+    { title: "Search help articles", icon: "", action: "search", href: "/search" },
+    { title: "Contact support", icon: "", action: "contact", href: "/contact" },
     { title: "View FAQ", icon: "", action: "faq", href: "/faq" },
-    { title: "Community Forum", icon: "", action: "community", href: "/community" }
+    { title: "Community forum", icon: "", action: "community", href: "/community" }
   ];
 
   const currentCategory = helpCategories.find(cat => cat.id === activeCategory);
@@ -201,11 +201,13 @@ export default function HelpPage() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Help center</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl text-text-secondary max-w-3xl mx-auto">
               Find answers, guides, and support for everything MuzikaX
             </p>
             <div className="mt-6 max-w-2xl mx-auto">
@@ -213,7 +215,7 @@ export default function HelpPage() {
                 href="/search" 
                 className="w-full bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-6 py-4 flex items-center gap-3 hover:bg-white/30 transition-all duration-300"
               >
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
                 <span className="text-white/80">Search help articles...</span>

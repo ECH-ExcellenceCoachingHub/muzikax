@@ -3,6 +3,9 @@ const axios = require('axios');
 
 const router = express.Router();
 
+// Only our own storage may be fetched (see utils/audioUrlAllowlist.js)
+const { isOwnStorageUrl: isAllowedAudioUrl } = require('../utils/audioUrlAllowlist');
+
 /**
  * Audio Proxy Route
  * Proxies audio requests to bypass CORS restrictions
@@ -10,21 +13,25 @@ const router = express.Router();
  */
 router.get('/', async (req, res) => {
   const { url } = req.query;
-  
+
   if (!url || typeof url !== 'string') {
     return res.status(400).json({ error: 'URL is required' });
   }
-  
+
+  if (!isAllowedAudioUrl(url)) {
+    return res.status(403).json({ error: 'URL is not allowed' });
+  }
+
   try {
-    console.log('📦 Proxying audio request:', url);
-    
     const response = await axios.get(url, {
       responseType: 'stream',
       headers: {
         'Range': req.headers.range || 'bytes=0-',
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
       },
-      timeout: 30000
+      timeout: 30000,
+      // A redirect could point anywhere, bypassing the host check above
+      maxRedirects: 0
     });
     
     // Add CORS headers to allow frontend access

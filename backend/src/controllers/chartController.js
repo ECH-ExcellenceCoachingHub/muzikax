@@ -84,7 +84,7 @@ const getGlobalCharts = async (req, res) => {
       .limit(limit)
       .populate({
         path: 'trackId',
-        select: 'title genre type coverURL audioURL plays likes shares reposts playlistAdditions creatorId',
+        select: 'title genre type coverURL audioURL paymentType price plays likes shares reposts playlistAdditions creatorId',
         populate: {
           path: 'creatorId',
           select: 'name avatar whatsappContact'
@@ -368,7 +368,7 @@ const getTrendingCharts = async (req, res) => {
     const Track = require('../models/Track');
     const top = rows.slice(0, limit);
     const tracks = await Track.find({ _id: { $in: top.map(r => r._id) }, isPublic: { $ne: false } })
-      .select('title genre type coverURL audioURL plays likes shares creatorId createdAt')
+      .select('title genre type coverURL audioURL paymentType price plays likes shares creatorId createdAt')
       .populate('creatorId', 'name avatar whatsappContact')
       .lean();
     const byId = new Map(tracks.map(t => [String(t._id), t]));

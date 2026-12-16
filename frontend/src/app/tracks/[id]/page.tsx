@@ -71,6 +71,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         track.artist,
         track.genre || '',
         'Rwandan music',
+        'African music',
         'Afrobeats',
         'African music',
         'Music streaming'

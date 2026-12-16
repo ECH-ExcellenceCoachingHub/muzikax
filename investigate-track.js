@@ -3,7 +3,7 @@ const mongoose = require('./backend/node_modules/mongoose');
 async function investigateOriginalTrack() {
   try {
     // Connect to MongoDB using the production URI
-    const mongoUri = 'mongodb+srv://hashimuimfuransa:hashimu@cluster0.qzuhv97.mongodb.net/muzikax?retryWrites=true&w=majority&appName=Cluster0';
+    require('dotenv').config({ path: require('path').join(__dirname, 'backend', '.env') }); const mongoUri = process.env.MONGO_URI;
     await mongoose.connect(mongoUri);
     console.log('Connected to MongoDB Atlas');
     

@@ -22,7 +22,7 @@ export default function GuidesPage() {
   const guides: Guide[] = [
     {
       id: "music-discovery",
-      title: "How to Discover New Music on MuzikaX",
+      title: "How to discover new music on MuzikaX",
       description: "Master the art of finding hidden gems and emerging artists through our platform's powerful discovery tools and personalized recommendations.",
       category: "Discovery",
       difficulty: "Beginner",
@@ -54,7 +54,7 @@ Enable notifications for new releases from your favorite artists and labels. Thi
     },
     {
       id: "playlist-creation",
-      title: "Creating the Perfect Playlist",
+      title: "Creating the perfect playlist",
       description: "Learn professional playlist curation techniques to create engaging collections that tell compelling musical stories and keep listeners coming back.",
       category: "Curation",
       difficulty: "Intermediate",
@@ -86,7 +86,7 @@ Update playlists to keep them fresh and relevant. Remove tracks that no longer f
     },
     {
       id: "artist-promotion",
-      title: "Promoting Your Music Effectively",
+      title: "Promoting your music effectively",
       description: "Comprehensive strategies for independent artists to maximize their reach, build authentic audiences, and achieve sustainable growth in today's digital music landscape.",
       category: "Marketing",
       difficulty: "Advanced",
@@ -125,7 +125,7 @@ Sustainable promotion focuses on cultivating lasting relationships with fans, in
     },
     {
       id: "audio-quality",
-      title: "Improving Audio Quality for Streaming",
+      title: "Improving audio quality for streaming",
       description: "Technical guide to optimizing your music's sound quality for digital distribution, ensuring your artistic vision translates effectively across all streaming platforms.",
       category: "Production",
       difficulty: "Intermediate",
@@ -171,11 +171,13 @@ Proper tagging, consistent naming conventions, and organized project files strea
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Music guides & resources</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl text-text-secondary max-w-3xl mx-auto">
               Expert guides to help you discover, create, and share music more effectively
             </p>
           </div>
@@ -278,7 +280,7 @@ Proper tagging, consistent naming conventions, and organized project files strea
 
               {selectedGuide.steps && (
                 <div className="mt-8">
-                  <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Key Steps:</h3>
+                  <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Key steps:</h3>
                   <ol className="space-y-3">
                     {selectedGuide.steps.map((step, index) => (
                       <li key={index} className="flex items-start">
@@ -294,7 +296,7 @@ Proper tagging, consistent naming conventions, and organized project files strea
 
               {selectedGuide.tips && (
                 <div className="mt-8">
-                  <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Pro Tips:</h3>
+                  <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Pro tips:</h3>
                   <ul className="space-y-2">
                     {selectedGuide.tips.map((tip, index) => (
                       <li key={index} className="flex items-start">

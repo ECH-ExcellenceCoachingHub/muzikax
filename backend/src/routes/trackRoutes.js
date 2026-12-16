@@ -22,6 +22,11 @@ const {
   uploadWithStemSeparation,
   streamTrackAudio  // ← NEW
 } = require('../controllers/stemController');
+const {
+  streamPreview,
+  getFullAudio,
+  requireFullAudioAccess
+} = require('../controllers/trackAudioController');
 
 const router = express.Router();
 
@@ -45,11 +50,15 @@ router.route('/upload').post(protect, creator, uploadTrack);
 router.route('/upload-with-stems').post(protect, creator, uploadWithStemSeparation);
 
 // Stem routes (MUST come before /:id)
-router.route('/:id/stems').get(getTrackStems);
-router.route('/:id/stems/:stemName').get(streamStem);
+router.route('/:id/stems').get(requireFullAudioAccess, getTrackStems);
+router.route('/:id/stems/:stemName').get(requireFullAudioAccess, streamStem);
 
 // NEW: Audio proxy route to bypass CORS
-router.route('/:id/stream').get(streamTrackAudio);
+router.route('/:id/stream').get(requireFullAudioAccess, streamTrackAudio);
+
+// Paid tracks: public preview clip, full audio for owner/admin/buyers
+router.route('/:id/preview').get(streamPreview);
+router.route('/:id/full-audio').get(protect, getFullAudio);
 
 // Track action routes
 router.route('/:id/play').put(incrementPlayCount);

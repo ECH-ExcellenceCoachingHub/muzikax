@@ -2,7 +2,15 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
 export interface ArtistEarnings {
   earnings: {
+    /** Track sales at list price */
+    grossSales: number;
+    /** What the artist receives: sales net of the payment gateway's commission */
     totalEarnings: number;
+    totalPaid: number;
+    totalApproved: number;
+    /** Requested but not yet approved (already reserved from the balance) */
+    totalPending: number;
+    /** Paid out + approved */
     totalWithdrawn: number;
     availableBalance: number;
     completedTransactions: number;
@@ -17,9 +25,10 @@ export interface ArtistEarnings {
     buyerId: {
       _id: string;
       name: string;
-      email: string;
     };
     amount: number;
+    /** Amount after the gateway commission */
+    netValue: number;
     completedDate: string;
   }>;
   withdrawalHistory: Withdrawal[];
@@ -68,7 +77,9 @@ export interface AllWithdrawalsResponse {
 
 export interface EarningsDashboard {
   summary: {
+    /** Net of the gateway commission */
     totalPlatformEarnings: number;
+    grossSales: number;
     totalWithdrawn: number;
     totalApprovedPending: number;
     totalPendingRequests: number;

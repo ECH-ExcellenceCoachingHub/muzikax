@@ -7,14 +7,14 @@ export default function CopyrightPage() {
   const [activeSection, setActiveSection] = useState("overview");
 
   const sections = [
-    { id: "overview", title: "Copyright Overview" },
-    { id: "user-content", title: "User-Generated Content" },
-    { id: "platform-content", title: "Platform Content" },
+    { id: "overview", title: "Copyright overview" },
+    { id: "user-content", title: "User-Generated content" },
+    { id: "platform-content", title: "Platform content" },
     { id: "licensing", title: "Licensing" },
-    { id: "dmca", title: "DMCA Policy" },
-    { id: "report-violation", title: "Reporting Violations" },
+    { id: "dmca", title: "DMCA policy" },
+    { id: "report-violation", title: "Reporting violations" },
     { id: "permissions", title: "Permissions" },
-    { id: "contact", title: "Contact Information" },
+    { id: "contact", title: "Contact information" },
   ];
 
   const scrollToSection = (sectionId: string) => {
@@ -28,14 +28,16 @@ export default function CopyrightPage() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Copyright policy</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl text-text-secondary max-w-3xl mx-auto">
               Understanding copyright protections and responsibilities on MuzikaX
             </p>
-            <p className="text-lg text-white/80 mt-4">
+            <p className="text-lg text-text-secondary mt-4">
               Last Updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
           </div>
@@ -183,7 +185,7 @@ export default function CopyrightPage() {
                 <div className="bg-gray-700/50 rounded-lg p-6">
                   <h3 className="font-semibold mb-2 text-text-primary">Copyright agent</h3>
                   <p className="text-gray-300"><strong>Name:</strong> MuzikaX copyright agent</p>
-                  <p className="text-gray-300"><strong>Email:</strong> copyright@muzikax.com</p>
+                  <p className="text-gray-300"><strong>Email:</strong> <a href="mailto:info@muzikax.com" className="text-flame-text hover:underline">info@muzikax.com</a></p>
                   <p className="text-gray-300"><strong>Address:</strong> Kigali, Rwanda</p>
                 </div>
                 

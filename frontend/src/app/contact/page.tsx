@@ -63,7 +63,7 @@ export default function ContactPage() {
     },
     {
       title: t('pressMedia'),
-      email: "press@muzikax.com",
+      email: "info@muzikax.com",
       description: t('pressMediaDesc')
     }
   ];
@@ -90,11 +90,13 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">{t('contactUsTitle')}</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl text-text-secondary max-w-3xl mx-auto">
               {t('contactUsSubtitle')}
             </p>
           </div>
@@ -231,7 +233,7 @@ export default function ContactPage() {
                 {contactMethods.map((method, index) => (
                   <div key={index} className="p-4 bg-gray-700/30 rounded-lg">
                     <h3 className="font-semibold mb-2 text-text-primary">{method.title}</h3>
-                    <p className="text-primary mb-2">{method.email}</p>
+                    <a href={`mailto:${method.email}`} className="block text-flame-text font-semibold hover:underline mb-2">{method.email}</a>
                     <p className="text-gray-400 text-sm">{method.description}</p>
                   </div>
                 ))}

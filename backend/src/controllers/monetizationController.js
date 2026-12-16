@@ -122,31 +122,31 @@ exports.checkMonetizationStatus = checkMonetizationStatus;
 // Update earnings (called when tracks are played)
 const updateEarnings = async (creatorId, playCount = 1) => {
     try {
-        const monetization = await Monetization.findOne({ 
+        // Only plays that passed fraud detection count (the caller passes 0 otherwise)
+        if (!(playCount > 0)) return;
+
+        const monetization = await Monetization.findOne({
             userId: creatorId,
-            status: 'approved' 
-        });
-        
+            status: 'approved'
+        }).select('_id earningsRate platformCommission').lean();
+
         if (!monetization) {
             // Creator is not monetized, no earnings to update
             return;
         }
-        
+
         // Calculate earnings: (plays / 1000) * earningsRate * (100 - commission) / 100
-        const earningsPer1000 = monetization.earningsRate;
-        const commission = monetization.platformCommission;
-        const artistPercentage = (100 - commission) / 100;
-        
-        const newEarnings = (playCount / 1000) * earningsPer1000 * artistPercentage;
-        
-        monetization.pendingEarnings += newEarnings;
-        monetization.totalEarnings += newEarnings;
-        
-        await monetization.save();
-        
-        console.log(`Updated earnings for creator ${creatorId}: +$${newEarnings.toFixed(2)}`);
+        const artistPercentage = (100 - (monetization.platformCommission || 0)) / 100;
+        const newEarnings = (playCount / 1000) * (monetization.earningsRate || 0) * artistPercentage;
+        if (!(newEarnings > 0)) return;
+
+        // Atomic $inc: concurrent plays used to read-modify-save and overwrite each other
+        await Monetization.updateOne(
+            { _id: monetization._id, status: 'approved' },
+            { $inc: { pendingEarnings: newEarnings, totalEarnings: newEarnings } }
+        );
     } catch (error) {
-        console.error('Error updating earnings:', error);
+        console.error('Update earnings error:', error.message);
     }
 };
 exports.updateEarnings = updateEarnings;

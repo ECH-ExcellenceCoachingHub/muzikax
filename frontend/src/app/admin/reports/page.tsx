@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
 import ReportDetailsModal from '../../../components/ReportDetailsModal';
+import { useToast } from '../../../contexts/ToastContext'
 
 interface Report {
   _id: string;
@@ -26,6 +27,7 @@ interface Report {
 }
 
 export default function AdminReportsPage() {
+  const { showError, showSuccess } = useToast()
   const { isAuthenticated, userRole, isLoading } = useAuth();
   const [reports, setReports] = useState<Report[]>([]);
   const [loading, setLoading] = useState(true);
@@ -120,10 +122,10 @@ export default function AdminReportsPage() {
 
       // Refresh the reports list
       fetchReports();
-      alert('Report status updated successfully');
+      showSuccess('Report status updated successfully');
     } catch (err: any) {
       console.error('Error updating report status:', err);
-      alert(err.message || 'An error occurred while updating the report status');
+      showError(err.message || 'An error occurred while updating the report status');
     }
   };
 
@@ -158,7 +160,7 @@ export default function AdminReportsPage() {
         </div>
 
         {/* Filters */}
-        <div className="card-bg rounded-2xl p-6 mb-8">
+        <div className="admin-panel rounded-2xl p-6 mb-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">Status</label>
@@ -217,7 +219,7 @@ export default function AdminReportsPage() {
         </div>
 
         {/* Reports Table */}
-        <div className="card-bg rounded-2xl overflow-hidden">
+        <div className="admin-panel rounded-2xl overflow-hidden">
           {loading ? (
             <div className="p-8 text-center text-gray-400">Loading reports...</div>
           ) : reports.length === 0 ? (

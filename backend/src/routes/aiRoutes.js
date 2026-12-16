@@ -3,7 +3,39 @@ const router = express.Router();
 const geminiAIService = require('../services/geminiAIService');
 const Track = require('../models/Track');
 const Playlist = require('../models/Playlist');
-const { protect } = require('../utils/jwt');
+const { protect, verifyAccessToken } = require('../utils/jwt');
+const User = require('../models/User');
+
+const MAX_MESSAGE_CHARS = 1000;
+const MAX_HISTORY_MESSAGES = 10;
+const MAX_HISTORY_CHARS = 2000;
+
+/**
+ * Identify the signed-in user when a token is sent (needed for the assistant's
+ * memory) without requiring sign-in. Abuse is capped by the rate limit in app.js.
+ */
+router.use(async (req, _res, next) => {
+  try {
+    const header = req.headers.authorization || '';
+    if (!req.user && header.startsWith('Bearer ')) {
+      const decoded = verifyAccessToken(header.slice(7));
+      if (decoded) req.user = await User.findById(decoded.id).select('_id name role');
+    }
+  } catch (e) {
+    // Treat as anonymous
+  }
+  next();
+});
+
+/** Keep prompts small: bounded message and a short, sanitised history */
+const cleanHistory = (history) =>
+  (Array.isArray(history) ? history : [])
+    .slice(-MAX_HISTORY_MESSAGES)
+    .filter((m) => m && typeof m.content === 'string')
+    .map((m) => ({
+      role: m.role === 'assistant' ? 'assistant' : 'user',
+      content: m.content.slice(0, MAX_HISTORY_CHARS)
+    }));
 
 /**
  * POST /api/ai/chat
@@ -11,11 +43,15 @@ const { protect } = require('../utils/jwt');
  */
 router.post('/chat', async (req, res) => {
   try {
-    const { message, conversationHistory } = req.body;
-    const userId = req.user?._id; // From JWT if authenticated
+    const { message } = req.body;
+    const conversationHistory = cleanHistory(req.body.conversationHistory);
+    const userId = req.user?._id; // Set above when a valid token is sent
 
-    if (!message || typeof message !== 'string') {
+    if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Message is required' });
+    }
+    if (message.length > MAX_MESSAGE_CHARS) {
+      return res.status(400).json({ error: `Message is too long (max ${MAX_MESSAGE_CHARS} characters)` });
     }
 
     console.log('🎵 AI Chat Request:', message);
@@ -302,6 +338,11 @@ router.post('/create-playlist', protect, async (req, res) => {
 router.post('/recommend', async (req, res) => {
   try {
     const { query, mood, genre, timeOfDay, userId } = req.body;
+    for (const value of [query, mood, genre]) {
+      if (value !== undefined && (typeof value !== 'string' || value.length > MAX_MESSAGE_CHARS)) {
+        return res.status(400).json({ error: 'Invalid request' });
+      }
+    }
 
     // Analyze the query using AI
     const analysis = await geminiAIService.analyzeMusicQuery(

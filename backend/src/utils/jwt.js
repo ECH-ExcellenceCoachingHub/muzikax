@@ -39,39 +39,63 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.creatorType = exports.creator = exports.admin = exports.protect = exports.verifyRefreshToken = exports.verifyAccessToken = exports.generateRefreshToken = exports.generateAccessToken = void 0;
 var jwt = require("jsonwebtoken");
 var User_1 = require("../models/User");
+// Read a JWT secret from the environment. There is deliberately no fallback:
+// a guessable default would let anyone forge tokens (including admin ones).
+var WEAK_SECRETS = ['access_secret', 'refresh_secret', 'secret', 'changeme'];
+var warnedShort = {};
+var getSecret = function (name) {
+    var value = process.env[name];
+    if (!value || WEAK_SECRETS.includes(value)) {
+        throw new Error("".concat(name, " is not set (or uses a known default). Set it to a long random string."));
+    }
+    if (value.length < 32 && !warnedShort[name]) {
+        warnedShort[name] = true;
+        console.warn("⚠️ ".concat(name, " is shorter than 32 characters; use a longer random value."));
+    }
+    return value;
+};
+exports.getSecret = getSecret;
+// Tokens carry the user's tokenVersion ("tv"); tokens issued before tv existed count as 0
+exports.isTokenCurrent = function (decoded, user) {
+    return (decoded.tv || 0) === (user.tokenVersion || 0);
+};
+// Fail fast at startup instead of on the first login
+exports.assertJwtSecrets = function () {
+    getSecret('JWT_ACCESS_SECRET');
+    getSecret('JWT_REFRESH_SECRET');
+};
 // Generate access token
 var generateAccessToken = function (user) {
     var payload = {
         id: user._id,
         role: user.role,
-        creatorType: user.creatorType
+        creatorType: user.creatorType,
+        tv: user.tokenVersion || 0
     };
-    var secret = process.env['JWT_ACCESS_SECRET'] || 'access_secret';
+    var secret = getSecret('JWT_ACCESS_SECRET');
     var options = {
         expiresIn: process.env['JWT_ACCESS_EXPIRE'] || '15m'
     };
-    console.log('Generating access token with secret:', secret.substring(0, 10) + '...');
     return jwt.sign(payload, secret, options);
 };
 exports.generateAccessToken = generateAccessToken;
 // Generate refresh token
 var generateRefreshToken = function (user) {
     var payload = {
-        id: user._id
+        id: user._id,
+        tv: user.tokenVersion || 0
     };
-    var secret = process.env['JWT_REFRESH_SECRET'] || 'refresh_secret';
+    var secret = getSecret('JWT_REFRESH_SECRET');
     var options = {
         expiresIn: process.env['JWT_REFRESH_EXPIRE'] || '7d'
     };
-    console.log('Generating refresh token with secret:', secret.substring(0, 10) + '...');
     return jwt.sign(payload, secret, options);
 };
 exports.generateRefreshToken = generateRefreshToken;
 // Verify access token
 var verifyAccessToken = function (token) {
     try {
-        var secret = process.env['JWT_ACCESS_SECRET'] || 'access_secret';
-        console.log('Verifying access token with secret:', secret.substring(0, 10) + '...');
+        var secret = getSecret('JWT_ACCESS_SECRET');
         var decoded = jwt.verify(token, secret);
         console.log('Token verified successfully, user ID:', decoded.id);
         return decoded;
@@ -87,8 +111,7 @@ exports.verifyAccessToken = verifyAccessToken;
 // Verify refresh token
 var verifyRefreshToken = function (token) {
     try {
-        var secret = process.env['JWT_REFRESH_SECRET'] || 'refresh_secret';
-        console.log('Verifying refresh token with secret:', secret.substring(0, 10) + '...');
+        var secret = getSecret('JWT_REFRESH_SECRET');
         var decoded = jwt.verify(token, secret);
         console.log('Refresh token verified successfully');
         return decoded;
@@ -111,7 +134,6 @@ var protect = function (req, res, next) { return __awaiter(void 0, void 0, void 
                 _a.trys.push([1, 3, , 4]);
                 token = req.headers.authorization.split(' ')[1];
                 // Log token info for debugging
-                console.log('Token extracted from header:', token ? "".concat(token.substring(0, 10), "...") : 'No token');
                 if (!token) {
                     res.status(401).json({ message: 'Not authorized, token missing' });
                     return [2 /*return*/];
@@ -129,6 +151,11 @@ var protect = function (req, res, next) { return __awaiter(void 0, void 0, void 
                 console.log('User found from token:', user ? user._id : 'Not found');
                 if (!user) {
                     res.status(401).json({ message: 'Not authorized, user not found' });
+                    return [2 /*return*/];
+                }
+                // Token issued before the last password change: no longer valid
+                if (!(0, exports.isTokenCurrent)(decoded, user)) {
+                    res.status(401).json({ message: 'Session expired, please sign in again' });
                     return [2 /*return*/];
                 }
                 // Attach user to request object
@@ -155,7 +182,6 @@ var admin = function (req, res, next) {
     var _a;
     console.log('ADMIN MIDDLEWARE CALLED');
     console.log('Request URL:', req.originalUrl);
-    console.log('User in request:', req.user);
     if (req.user && req.user.role === 'admin') {
         console.log('Admin check passed');
         next();

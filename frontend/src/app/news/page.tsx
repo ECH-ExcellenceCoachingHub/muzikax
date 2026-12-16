@@ -22,7 +22,7 @@ export default function NewsPage() {
   const newsArticles: NewsArticle[] = [
     {
       id: "rwanda-music-festival",
-      title: "Rwanda Hosts Historic Pan-African Music Festival",
+      title: "Rwanda hosts historic Pan-African music festival",
       excerpt: "Kigali welcomed artists from 25 African countries for the largest music celebration the continent has ever seen, marking a milestone in regional cultural cooperation.",
       content: `Kigali transformed into a vibrant celebration of African musical diversity this weekend as the inaugural Pan-African Music Festival brought together over 200 artists from across the continent. The four-day event at the Kigali Convention Centre showcased the incredible range of African musical traditions while highlighting Rwanda's emergence as a continental cultural hub.
 
@@ -44,7 +44,7 @@ The success of this inaugural event has already sparked discussions about making
     },
     {
       id: "streaming-revenue",
-      title: "African Music Streaming Revenue Surpasses $100 Million Mark",
+      title: "African music streaming revenue surpasses $100 million mark",
       excerpt: "New industry report reveals African music streaming revenues have crossed the $100 million threshold for the first time, signaling major growth in the continent's digital music economy.",
       content: `The African music industry has reached a significant milestone, with streaming revenues surpassing $100 million annually for the first time according to new research from the African Music Business Association. This represents a 78% increase from the previous year and demonstrates the rapid digitization of music consumption across the continent.
 
@@ -73,7 +73,7 @@ Looking ahead, industry experts predict African streaming revenues could double 
     },
     {
       id: "artist-development-program",
-      title: "MuzikaX Launches Comprehensive Artist Development Initiative",
+      title: "MuzikaX launches comprehensive artist development initiative",
       excerpt: "New program aims to train 1,000 Rwandan artists in digital music business skills, production techniques, and international market navigation over the next two years.",
       content: `MuzikaX has announced an ambitious new initiative to strengthen Rwanda's music ecosystem through comprehensive artist development programming. The two-year program will provide training, mentorship, and resources to 1,000 emerging artists across various musical disciplines.
 
@@ -153,11 +153,13 @@ Initial pilot projects focusing on royal court music and regional folk tradition
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Music industry news</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl text-text-secondary max-w-3xl mx-auto">
               Stay updated with the latest developments in African music, industry trends, and cultural initiatives
             </p>
           </div>

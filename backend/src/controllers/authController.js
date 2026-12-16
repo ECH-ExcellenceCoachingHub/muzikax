@@ -14,7 +14,15 @@ const { requiresTwoFactor } = require("../config/twoFactor");
 // Register user
 const register = async (req, res) => {
     try {
-        const { name, email, password, role, creatorType } = req.body;
+        // Role and creatorType are deliberately NOT read from the body: every new
+        // account is a fan. Creators use the upgrade flow; admins are set by an admin.
+        const { name, email, password } = req.body;
+        if (typeof name !== 'string' || !name.trim() ||
+            typeof email !== 'string' || !email.trim() ||
+            typeof password !== 'string' || !password) {
+            res.status(400).json({ message: 'Name, email and password are required' });
+            return;
+        }
         // Check if user exists
         const userExists = await User_1.findOne({ email });
         if (userExists) {
@@ -29,8 +37,8 @@ const register = async (req, res) => {
             name,
             email,
             password: hashedPassword,
-            role: role || 'fan',
-            creatorType: role === 'creator' ? creatorType : null
+            role: 'fan',
+            creatorType: null
         });
         // Generate tokens
         const accessToken = (0, jwt_1.generateAccessToken)(user);
@@ -137,6 +145,11 @@ exports.register = register;
 const login = async (req, res) => {
     try {
         const { email, password } = req.body;
+        // Reject non-string input (e.g. {"$ne": null}) before it reaches the query
+        if (typeof email !== 'string' || typeof password !== 'string') {
+            res.status(400).json({ message: 'Email and password are required' });
+            return;
+        }
         // Find user
         const user = await User_1.findOne({ email }).select('+password');
         if (!user) {
@@ -221,7 +234,7 @@ const refreshToken = async (req, res) => {
             return;
         }
         const user = await User_1.findById(decoded.id);
-        if (!user) {
+        if (!user || !(0, jwt_1.isTokenCurrent)(decoded, user)) {
             res.status(401).json({ message: 'Invalid refresh token' });
             return;
         }
@@ -284,7 +297,11 @@ exports.getUserProfile = getUserProfile;
 const requestPasswordReset = async (req, res) => {
     try {
         const { email } = req.body;
-        
+        if (typeof email !== 'string' || !email.trim()) {
+            res.status(400).json({ message: 'Email is required' });
+            return;
+        }
+
         // Find user
         const user = await User_1.findOne({ email });
         if (!user) {
@@ -376,7 +393,7 @@ const resetPassword = async (req, res) => {
     try {
         const { token, newPassword } = req.body;
         
-        if (!token || !newPassword) {
+        if (typeof token !== 'string' || typeof newPassword !== 'string' || !token || !newPassword) {
             res.status(400).json({ message: 'Token and new password are required' });
             return;
         }
@@ -407,6 +424,8 @@ const resetPassword = async (req, res) => {
 
         // Update password and clear reset tokens
         user.password = hashedPassword;
+        // Sign out every device that used the old password
+        user.tokenVersion = (user.tokenVersion || 0) + 1;
         user.resetPasswordToken = undefined;
         user.resetPasswordExpires = undefined;
         await user.save();

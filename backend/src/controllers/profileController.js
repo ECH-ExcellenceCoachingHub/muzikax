@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.updateOwnProfile = void 0;
 const User_1 = require("../models/User");
 const bcrypt = require("bcryptjs");
+const { generateAccessToken, generateRefreshToken } = require("../utils/jwt");
 const mongoose_1 = require("mongoose");
 // Validate email format
 const isValidEmail = (email) => {
@@ -95,9 +96,16 @@ const updateOwnProfile = async (req, res) => {
             // Hash and set new password
             const salt = await bcrypt.genSalt(10);
             user.password = await bcrypt.hash(password, salt);
+            // Sign out other devices; this one gets fresh tokens below
+            user.tokenVersion = (user.tokenVersion || 0) + 1;
         }
         const updatedUser = await user.save();
+        const passwordChanged = !!password;
         res.json({
+            ...(passwordChanged ? {
+                accessToken: generateAccessToken(updatedUser),
+                refreshToken: generateRefreshToken(updatedUser)
+            } : {}),
             _id: updatedUser._id,
             name: updatedUser.name,
             email: updatedUser.email,

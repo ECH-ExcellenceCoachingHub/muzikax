@@ -22,7 +22,7 @@ export default function BlogPage() {
   const blogPosts: BlogPost[] = [
     {
       id: "1",
-      title: "The Rise of Rwandan Afrobeats: A Cultural Revolution",
+      title: "The rise of Rwandan Afrobeats: a cultural revolution",
       excerpt: "Exploring how Rwandan artists are reshaping the global Afrobeats landscape with unique sounds and storytelling that blend traditional rhythms with contemporary production.",
       content: `Rwanda's music scene is experiencing an unprecedented boom, with artists creating a distinctive sound that's capturing international attention. This movement goes beyond entertainment—it's a cultural renaissance that's putting Rwanda on the global music map.
 
@@ -42,7 +42,7 @@ Looking forward, the potential for Rwandan Afrobeats to influence global music t
     },
     {
       id: "2",
-      title: "How Technology is Transforming Music Distribution in Africa",
+      title: "How technology is transforming music distribution in Africa",
       excerpt: "Examining the digital revolution that's democratizing music distribution across Africa, enabling independent artists to reach global audiences without traditional gatekeepers.",
       content: `The music industry in Africa is undergoing a digital transformation that's fundamentally changing how artists connect with audiences. Traditional record label systems are being bypassed as technology creates new pathways for independent artists to thrive.
 
@@ -64,7 +64,7 @@ The future looks bright for African music distribution. As technology continues 
     },
     {
       id: "3",
-      title: "Building Sustainable Careers: A Guide for Emerging Artists",
+      title: "Building sustainable careers: a guide for emerging artists",
       excerpt: "Practical advice for musicians looking to build long-term, sustainable careers in today's competitive music industry landscape.",
       content: `Creating a sustainable career in music requires more than just talent—it demands strategic thinking, business acumen, and persistence. Today's successful artists are entrepreneurs who understand both their craft and the industry mechanics.
 
@@ -93,7 +93,7 @@ Remember that sustainable careers are built gradually. Focus on consistent growt
     },
     {
       id: "4",
-      title: "The Art of Music Production: From Bedroom to Studio",
+      title: "The art of music production: from bedroom to studio",
       excerpt: "A comprehensive guide to music production fundamentals, covering everything from basic equipment to advanced mixing techniques for aspiring producers.",
       content: `Music production has never been more accessible, yet the path from beginner to professional requires dedication and systematic learning. Today's bedroom producers have access to tools that were once only available in expensive professional studios.
 
@@ -134,11 +134,13 @@ The journey from bedroom producer to studio professional takes time and practice
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">MuzikaX blog</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl text-text-secondary max-w-3xl mx-auto">
               Insights, stories, and resources for music creators and enthusiasts
             </p>
           </div>

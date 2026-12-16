@@ -3,19 +3,13 @@ const Track = require('../models/Track');
 const User = require('../models/User');
 const { isValidObjectId } = require('mongoose');
 const itecPay = require('../services/itecPayService');
+const { toFetchableUrl } = require('../utils/trackPreview');
+const { feePercentFor, getArtistBalance, netValueOf } = require('../utils/earnings');
 
 const FRONTEND_URL = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/$/, '');
 const AMOUNT_TOLERANCE = 1; // RWF rounding
 // ITEC Pay deducts its commission, so the amount it reports can be the net amount.
-// Fees per ITEC Ltd's published rates: MTN, Airtel and Spenn 3%; Visa card 5%.
-const ITECPAY_FEE_PERCENT = {
-  mtn: Number(process.env.ITECPAY_FEE_PERCENT_MTN || 3),
-  airtel: Number(process.env.ITECPAY_FEE_PERCENT_AIRTEL || 3),
-  spenn: Number(process.env.ITECPAY_FEE_PERCENT_SPENN || 3),
-  card: Number(process.env.ITECPAY_FEE_PERCENT_CARD || 5)
-};
-
-const feePercentFor = (provider) => ITECPAY_FEE_PERCENT[provider] ?? ITECPAY_FEE_PERCENT.card;
+// Fee rates live in utils/earnings.js (shared with withdrawals).
 
 // Lowest amount the gateway may report for a genuine payment: price minus that channel's fee
 const minimumAcceptedAmount = (price, provider) =>
@@ -24,7 +18,8 @@ const minimumAcceptedAmount = (price, provider) =>
 const getDownloadLink = async (payment) => {
   if (payment.status !== 'completed') return null;
   const track = await Track.findById(payment.trackId).select('audioURL');
-  return track ? track.audioURL : null;
+  // Bucket objects are private: hand the buyer a signed link
+  return track ? toFetchableUrl(track.audioURL) : null;
 };
 
 const serializePayment = async (payment) => ({
@@ -260,15 +255,18 @@ const getUserPayments = async (req, res) => {
 const getSellerEarnings = async (req, res) => {
   try {
     const sellerId = req.user._id;
-    const completedPayments = await Payment.find({ sellerId, status: 'completed' })
-      .sort({ completedDate: -1 });
-
-    const totalEarnings = completedPayments.reduce((sum, p) => sum + p.amount, 0);
+    const [balance, recent] = await Promise.all([
+      getArtistBalance(sellerId),
+      Payment.find({ sellerId, status: 'completed' }).sort({ completedDate: -1 }).limit(10)
+    ]);
 
     res.status(200).json({
-      totalEarnings,
-      totalSales: completedPayments.length,
-      recentPayments: completedPayments.slice(0, 10)
+      // Net of the gateway commission: what the seller actually receives
+      totalEarnings: balance.totalEarnings,
+      grossSales: balance.grossSales,
+      availableBalance: balance.availableBalance,
+      totalSales: balance.completedTransactions,
+      recentPayments: recent.map((p) => ({ ...p.toObject(), netValue: netValueOf(p) }))
     });
   } catch (error) {
     console.error('Get seller earnings error:', error);

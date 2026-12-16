@@ -11,7 +11,7 @@ const getAllPlaylists = async (req, res) => {
     
     const playlists = await Playlist.find()
       .populate('userId', 'name email')
-      .populate('tracks', 'title creatorId plays coverURL audioURL')
+      .populate('tracks', 'title creatorId plays coverURL audioURL paymentType price')
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);
@@ -150,7 +150,7 @@ const searchTracks = async (req, res) => {
     
     const tracks = await Track.find(searchQuery)
       .populate('creatorId', 'name')
-      .select('title creatorId genre type plays coverURL audioURL')
+      .select('title creatorId genre type plays coverURL audioURL paymentType price')
       .sort({ createdAt: -1, plays: -1 })
       .limit(parseInt(limit));
     
@@ -169,7 +169,7 @@ const getRecommendedPlaylists = async (req, res) => {
       .populate('userId', 'name role')
       .populate({
         path: 'tracks',
-        select: 'title creatorId plays coverURL audioURL',
+        select: 'title creatorId plays coverURL audioURL paymentType price',
         populate: {
           path: 'creatorId',
           select: 'name'
@@ -227,7 +227,7 @@ const getRecommendedPlaylists = async (req, res) => {
     // Get recently created playlists
     const recentPlaylistsRaw = await Playlist.find({ isPublic: true })
       .populate('userId', 'name role')
-      .populate('tracks', 'title creatorId plays coverURL audioURL')
+      .populate('tracks', 'title creatorId plays coverURL audioURL paymentType price')
       .sort({ createdAt: -1 });
 
     // Include fan playlists in recent as well, prioritizing admin

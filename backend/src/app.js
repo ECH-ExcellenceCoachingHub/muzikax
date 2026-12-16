@@ -87,6 +87,11 @@ try {
 
 const app = express();
 
+// Behind Render's load balancer: take the client IP/protocol from X-Forwarded-*.
+// Without this req.ip is the proxy's address, so geo stats and per-IP fraud
+// checks see every listener as the same machine. TRUST_PROXY = number of proxy hops.
+app.set('trust proxy', Number(process.env.TRUST_PROXY || 1));
+
 
 
 // Middleware
@@ -159,8 +164,31 @@ const corsOptions = {
 app.use(cors(corsOptions));
 
 app.use(morgan('dev'));
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ limit: '50mb', extended: true }));
+// Files go straight to S3 or through multer; the largest JSON body is a ~80 KB video thumbnail
+app.use(express.json({ limit: '2mb' }));
+app.use(express.urlencoded({ limit: '2mb', extended: true }));
+
+// Never send the full audio of paid tracks to people who have not bought them
+app.use(require('./middleware/paidAudioGuard'));
+
+// Rate limits on abusable endpoints (see middleware/rateLimits.js)
+const limits = require('./middleware/rateLimits');
+app.use('/api/auth/login', limits.login);
+app.use('/api/auth/google', limits.login);
+app.use('/api/auth/register', limits.register);
+app.use('/api/auth/forgot-password', limits.passwordReset);
+app.use('/api/auth/reset-password', limits.passwordReset);
+app.use('/api/auth/2fa/verify', limits.otpVerify);
+app.use('/api/auth/2fa/request', limits.otpSend);
+app.use('/api/auth/2fa/resend', limits.otpSend);
+app.use('/api/auth/refresh-token', limits.refreshToken);
+app.use('/api/contact-messages/submit', limits.contact);
+app.use('/api/ai', limits.ai);
+app.use('/api/tracks/:id/play', limits.plays);
+app.use('/api/albums/:id/play', limits.plays);
+app.use('/api/upload', limits.uploads);
+app.use('/api/payments/request', limits.payments);
+app.use('/api/withdrawals/request', limits.withdrawals);
 
 // Routes
 app.use('/api/auth', authRoutes);

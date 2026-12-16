@@ -79,7 +79,7 @@ export default function AlbumsPage() {
             Albums
           </h1>
           <p className="text-gray-400 max-w-2xl">
-            Discover the latest albums from talented creators across Rwanda and beyond.
+            Discover the latest albums from talented creators across Africa and beyond.
           </p>
         </div>
 

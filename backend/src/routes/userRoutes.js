@@ -46,8 +46,6 @@ router.use((_req, _res, next) => {
 });
 // Test route
 router.get('/test', (req, res) => {
-    console.log('TEST ROUTE HIT - DIRECT LOG');
-    console.log('Request headers:', req.headers);
     res.json({ message: 'User routes are working' });
 });
 // Simple test route without authentication
@@ -60,42 +58,12 @@ router.get('/public-creators', (req, res, next) => {
     console.log('Public creators route hit, no auth required');
     (0, userController_1.getPublicCreators)(req, res).catch(next);
 });
-// Admin routes
-router.route('/')
-    .get(jwt_1.protect, jwt_1.admin, userController_1.getUsers);
-router.route('/:id')
-    .get(jwt_1.protect, jwt_1.admin, userController_1.getUserById)
-    .put(jwt_1.protect, jwt_1.admin, userController_1.updateUser)
-    .delete(jwt_1.protect, jwt_1.admin, userController_1.deleteUser);
-router.route('/:id/approve')
-    .put(jwt_1.protect, jwt_1.admin, userController_1.approveCreator);
 // Creator routes
 router.route('/analytics')
     .get(jwt_1.protect, jwt_1.creator, userController_1.getCreatorAnalytics);
-// User route for upgrading to creator
+// User route for upgrading to creator (users can upgrade themselves)
 router.route('/upgrade-to-creator')
-    .put((req, res, next) => {
-    console.log('Upgrade to creator route hit');
-    console.log('Request headers:', req.headers);
-    // Check if authorization header exists
-    if (!req.headers.authorization) {
-        console.log('No authorization header found');
-        return res.status(401).json({ message: 'Authorization header missing' });
-    }
-    (0, jwt_1.protect)(req, res, (err) => {
-        if (err) {
-            console.log('Protect middleware error:', err);
-            return next(err);
-        }
-        console.log('Protect middleware passed, calling upgradeToCreator');
-        console.log('User in request:', req.user);
-        (0, userController_1.upgradeToCreator)(req, res);
-        // Return undefined to satisfy TypeScript
-        return undefined;
-    });
-    // Return undefined to satisfy TypeScript
-    return undefined;
-}); // Users can upgrade themselves
+    .put(jwt_1.protect, userController_1.upgradeToCreator);
 // User route for updating own profile
 router.route('/me')
     .put(jwt_1.protect, userController_1.updateOwnProfile);
@@ -117,6 +85,18 @@ router.get('/:userId/following', userController_1.getUserFollowing);
 // Keep backward compatibility for authenticated user's own lists
 router.get('/my-followers', jwt_1.protect, userController_1.getUserFollowers);
 router.get('/my-following', jwt_1.protect, userController_1.getUserFollowing);
+
+// Admin routes. Registered LAST: "/:id" matches any single segment, so placed
+// earlier it swallowed /analytics, /me, /all, /my-followers... and answered
+// "Not authorized as admin" to everyone else.
+router.route('/')
+    .get(jwt_1.protect, jwt_1.admin, userController_1.getUsers);
+router.route('/:id')
+    .get(jwt_1.protect, jwt_1.admin, userController_1.getUserById)
+    .put(jwt_1.protect, jwt_1.admin, userController_1.updateUser)
+    .delete(jwt_1.protect, jwt_1.admin, userController_1.deleteUser);
+router.route('/:id/approve')
+    .put(jwt_1.protect, jwt_1.admin, userController_1.approveCreator);
 
 module.exports = router;
 //# sourceMappingURL=userRoutes.js.map

@@ -238,7 +238,7 @@ export default function AdminPlaylistMaker() {
             {/* Left Column - Search and Track Selection */}
             <div className="space-y-6">
               {/* Search Form */}
-              <div className="card-bg rounded-2xl p-4 sm:p-6">
+              <div className="admin-panel rounded-2xl p-4 sm:p-6">
                 <div className="flex justify-between items-center mb-4">
                   <h2 className="text-lg sm:text-xl font-bold text-white font-sans sm:font-display">Find tracks</h2>
                   {(searchQuery || searchGenre !== 'all' || searchType !== 'all') && (
@@ -332,7 +332,7 @@ export default function AdminPlaylistMaker() {
               </div>
 
               {/* Search Results */}
-              <div className="card-bg rounded-2xl p-4 sm:p-6">
+              <div className="admin-panel rounded-2xl p-4 sm:p-6">
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="text-lg font-bold text-white">
                     Search Results {searchResults.length > 0 && `(${searchResults.length})`}
@@ -441,7 +441,7 @@ export default function AdminPlaylistMaker() {
             {/* Right Column - Playlist Creation */}
             <div className="space-y-6">
               {/* Playlist Details */}
-              <div className="card-bg rounded-2xl p-4 sm:p-6">
+              <div className="admin-panel rounded-2xl p-4 sm:p-6">
                 <h2 className="text-lg sm:text-xl font-bold text-white mb-4 font-sans sm:font-display">Create playlist</h2>
                 
                 <div className="space-y-4">
@@ -490,7 +490,7 @@ export default function AdminPlaylistMaker() {
               </div>
 
               {/* Selected Tracks */}
-              <div className="card-bg rounded-2xl p-4 sm:p-6">
+              <div className="admin-panel rounded-2xl p-4 sm:p-6">
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="text-lg font-bold text-white">
                     Selected Tracks ({selectedTracks.length})

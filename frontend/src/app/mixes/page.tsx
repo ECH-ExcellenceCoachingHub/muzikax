@@ -152,7 +152,7 @@ export default function PopularMixes() {
                 {t('mixes') || 'Popular Mixes'}
               </h1>
               <p className="text-sm sm:text-base lg:text-lg text-gray-300 max-w-2xl mx-auto mb-4 sm:mb-6 md:mb-8 px-2">
-                Discover the best mixes from Rwandan dJs and music curators
+                Discover the best mixes from African DJs and music curators
               </p>
             </div>
           </div>
@@ -222,7 +222,7 @@ export default function PopularMixes() {
               {t('mixes') || 'Popular Mixes'}
             </h1>
             <p className="text-sm sm:text-base lg:text-lg text-gray-300 max-w-2xl mx-auto mb-4 sm:mb-6 md:mb-8 px-2">
-              Discover the best mixes from Rwandan dJs and music curators
+              Discover the best mixes from African DJs and music curators
             </p>
           </div>
         </div>

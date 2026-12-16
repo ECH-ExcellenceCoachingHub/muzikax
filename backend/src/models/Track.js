@@ -64,6 +64,21 @@ const TrackSchema = new mongoose_1.Schema({
         high: { type: String, default: '' },   // 320kbps ogg
         m4a: { type: String, default: '' }     // aac
     },
+    // Short clip of a paid track that anyone may hear (see utils/trackPreview.js).
+    // The full audioURL is only given to the owner, admins and buyers.
+    previewURL: {
+        type: String,
+        default: ''
+    },
+    // Listeners' players report tracks that fail to play. Reports only flag the
+    // track for an admin; they never delete it (that endpoint is public).
+    playbackErrorReports: {
+        type: Number,
+        default: 0
+    },
+    lastPlaybackErrorAt: {
+        type: Date
+    },
     coverURL: {
         type: String,
         default: ''
@@ -172,5 +187,15 @@ TrackSchema.index({ hasStems: 1 });
 TrackSchema.index({ stemProcessingStatus: 1 });
 TrackSchema.index({ isPublic: 1 });
 
+// Cut the preview of a paid track in the background once it is saved
+// (lazy require: utils/trackPreview requires this model)
+TrackSchema.post('save', function (doc) {
+    try {
+        require('../utils/trackPreview').queuePreview(doc);
+    }
+    catch (err) {
+        console.warn('Could not queue track preview:', err.message);
+    }
+});
 const TrackModel = mongoose_1.default.model('Track', TrackSchema);
 module.exports = TrackModel;

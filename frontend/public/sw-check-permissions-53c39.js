@@ -1,25 +1,12 @@
-function getYmid() {
-    try {
-        return new URL(location.href).searchParams.get('ymid');
-    } catch (e) {
-        console.warn(e);
-    }
-    return null;
-}
-function getVar() {
-    try {
-        return new URL(location.href).searchParams.get('var');
-    } catch (e) {
-        console.warn(e);
-    }
-    return null;
-}
-self.options = {
-    "domain": "p2pdh.com",
-    "resubscribeOnInstall": true,
-    "zoneId": 10541573,
-    "ymid": getYmid(),
-    "var": getVar()
-}
-self.lary = "";
-importScripts('https://p2pdh.com/act/files/sw.perm.check.min.js?r=sw');
+// Retired service worker. It replaces an old third-party ad worker that was
+// installed under this name: it removes itself and its caches, then reloads open tabs.
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.map((k) => caches.delete(k)));
+    await self.registration.unregister();
+    const clients = await self.clients.matchAll({ type: "window" });
+    clients.forEach((c) => c.navigate(c.url));
+  })());
+});

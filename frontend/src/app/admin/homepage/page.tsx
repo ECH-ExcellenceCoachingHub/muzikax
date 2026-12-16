@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../../contexts/AuthContext'
 import { convertImageUrl } from '../../../utils/imageUtils'
+import { useToast } from '../../../contexts/ToastContext'
 
 interface Slide {
   id: number
@@ -31,6 +32,7 @@ interface HomepageContent {
 }
 
 export default function HomepageManagement() {
+  const { showError, showSuccess } = useToast()
   const { isAuthenticated, userRole } = useAuth()
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -118,11 +120,11 @@ export default function HomepageManagement() {
       const data = await response.json()
       setContent(data)
       setSaving(false)
-      alert('Homepage content saved successfully!')
+      showSuccess('Homepage content saved successfully!')
     } catch (err) {
       console.error('Error saving homepage content:', err)
       setSaving(false)
-      alert('Failed to save homepage content')
+      showError('Failed to save homepage content')
     }
   }
 
@@ -192,10 +194,10 @@ export default function HomepageManagement() {
         link: '/',
         isActive: true
       })
-      alert('Slide added successfully!')
+      showSuccess('Slide added successfully!')
     } catch (err) {
       console.error('Error adding slide:', err)
-      alert('Failed to add slide')
+      showError('Failed to add slide')
     }
   }
 
@@ -217,10 +219,10 @@ export default function HomepageManagement() {
       const data = await response.json()
       setContent({ ...content, slides: data.slides })
       setEditingSlideId(null)
-      alert('Slide updated successfully!')
+      showSuccess('Slide updated successfully!')
     } catch (err) {
       console.error('Error updating slide:', err)
-      alert('Failed to update slide')
+      showError('Failed to update slide')
     }
   }
 
@@ -241,10 +243,10 @@ export default function HomepageManagement() {
       
       const data = await response.json()
       setContent({ ...content, slides: data.slides })
-      alert('Slide deleted successfully!')
+      showSuccess('Slide deleted successfully!')
     } catch (err) {
       console.error('Error deleting slide:', err)
-      alert('Failed to delete slide')
+      showError('Failed to delete slide')
     }
   }
 

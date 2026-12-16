@@ -8,41 +8,98 @@ const User_1 = require("../models/User");
 const Track_1 = require("../models/Track");
 const mongoose_1 = require("mongoose");
 // Get admin dashboard analytics
-const getAdminAnalytics = async (_req, res) => {
+const RANGE_DAYS = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
+
+// Percentage change between two periods; null when there is nothing to compare to
+const percentChange = (current, previous) =>
+    previous > 0 ? Math.round(((current - previous) / previous) * 1000) / 10 : (current > 0 ? null : 0);
+
+/**
+ * GET /api/admin/analytics?range=7d|30d|90d|1y
+ * Totals, activity in the selected period compared with the period before it,
+ * and counts of items waiting for an admin.
+ */
+const getAdminAnalytics = async (req, res) => {
     try {
-        // Get total users
-        const totalUsers = await User_1.countDocuments();
-        // Get total creators
-        const totalCreators = await User_1.countDocuments({ role: 'creator' });
-        // Get total admins
-        const totalAdmins = await User_1.countDocuments({ role: 'admin' });
-        // Get total tracks
-        const totalTracks = await Track_1.countDocuments();
-        // Get total plays
-        const allTracks = await Track_1.find({}, 'plays');
-        const totalPlays = allTracks.reduce((sum, track) => sum + track.plays, 0);
-        // Get trending tracks
-        const trendingTracks = await Track_1.find()
-            .sort({ plays: -1 })
-            .limit(5)
-            .populate('creatorId', 'name');
-        // Get recent users
-        const recentUsers = await User_1.find()
-            .select('-password')
-            .sort({ createdAt: -1 })
-            .limit(5);
+        const range = RANGE_DAYS[req.query.range] ? req.query.range : '30d';
+        const days = RANGE_DAYS[range];
+        const now = Date.now();
+        const periodStart = new Date(now - days * 864e5);
+        const previousStart = new Date(now - 2 * days * 864e5);
+        const inPeriod = { $gte: periodStart };
+        const inPrevious = { $gte: previousStart, $lt: periodStart };
+
+        const PlayHistory = require('../models/PlayHistory');
+        const Withdrawal = require('../models/Withdrawal');
+        const Monetization = require('../models/Monetization');
+        const Report = require('../models/Report');
+        const ContactMessage = require('../models/ContactMessage');
+
+        const [
+            totalUsers, totalCreators, totalAdmins, totalTracks, playsAgg,
+            newUsers, prevUsers, newCreators, prevCreators, newTracks, prevTracks,
+            periodPlays, prevPlays,
+            pendingWithdrawals, pendingMonetization, pendingReports, newMessages,
+            trendingTracks, recentUsers
+        ] = await Promise.all([
+            User_1.countDocuments(),
+            User_1.countDocuments({ role: 'creator' }),
+            User_1.countDocuments({ role: 'admin' }),
+            Track_1.countDocuments(),
+            // Sum in the database instead of loading every track into memory
+            Track_1.aggregate([{ $group: { _id: null, plays: { $sum: '$plays' } } }]),
+            User_1.countDocuments({ createdAt: inPeriod }),
+            User_1.countDocuments({ createdAt: inPrevious }),
+            User_1.countDocuments({ role: 'creator', createdAt: inPeriod }),
+            User_1.countDocuments({ role: 'creator', createdAt: inPrevious }),
+            Track_1.countDocuments({ createdAt: inPeriod }),
+            Track_1.countDocuments({ createdAt: inPrevious }),
+            PlayHistory.countDocuments({ timestamp: inPeriod }),
+            PlayHistory.countDocuments({ timestamp: inPrevious }),
+            Withdrawal.countDocuments({ status: 'pending' }),
+            Monetization.countDocuments({ status: 'pending' }),
+            Report.countDocuments({ status: 'pending' }),
+            ContactMessage.countDocuments({ status: 'new' }),
+            Track_1.find()
+                .sort({ plays: -1 })
+                .limit(5)
+                .select('title creatorId plays likes createdAt coverURL type')
+                .populate('creatorId', 'name'),
+            User_1.find()
+                .select('name email role creatorType createdAt avatar')
+                .sort({ createdAt: -1 })
+                .limit(5)
+        ]);
+
         res.json({
+            range,
             totalUsers,
             totalCreators,
             totalAdmins,
             totalTracks,
-            totalPlays,
+            totalPlays: (playsAgg[0] && playsAgg[0].plays) || 0,
+            period: {
+                newUsers, newCreators, newTracks, plays: periodPlays,
+                change: {
+                    users: percentChange(newUsers, prevUsers),
+                    creators: percentChange(newCreators, prevCreators),
+                    tracks: percentChange(newTracks, prevTracks),
+                    plays: percentChange(periodPlays, prevPlays)
+                }
+            },
+            pending: {
+                withdrawals: pendingWithdrawals,
+                monetization: pendingMonetization,
+                reports: pendingReports,
+                messages: newMessages
+            },
             trendingTracks: trendingTracks.map(track => ({
                 id: track._id,
                 title: track.title,
+                type: track.type,
                 creatorId: track.creatorId,
-                plays: track.plays,
-                likes: track.likes,
+                plays: track.plays || 0,
+                likes: track.likes || 0,
                 createdAt: track.createdAt
             })),
             recentUsers: recentUsers.map(user => ({
@@ -56,8 +113,8 @@ const getAdminAnalytics = async (_req, res) => {
         });
     }
     catch (error) {
-        console.error('Error in getAdminAnalytics:', error);
-        res.status(500).json({ message: error.message });
+        console.error('Admin analytics error:', error);
+        res.status(500).json({ message: 'Could not load analytics' });
     }
 };
 exports.getAdminAnalytics = getAdminAnalytics;
@@ -68,13 +125,15 @@ const searchUsers = async (req, res) => {
         const skip = (Number(page) - 1) * Number(limit);
         // Build search criteria
         const searchCriteria = {};
-        if (query) {
+        if (typeof query === 'string' && query.trim()) {
+            // Match the typed text literally (characters like "+" or "(" are not regex syntax here)
+            const literal = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             searchCriteria.$or = [
-                { name: { $regex: query, $options: 'i' } },
-                { email: { $regex: query, $options: 'i' } }
+                { name: { $regex: literal, $options: 'i' } },
+                { email: { $regex: literal, $options: 'i' } }
             ];
         }
-        if (role && role !== 'all') {
+        if (typeof role === 'string' && role !== 'all') {
             searchCriteria.role = role;
         }
         const users = await User_1.find(searchCriteria)
@@ -784,3 +843,57 @@ const getPlayHistory = async (req, res) => {
 exports.getPlayHistory = getPlayHistory;
 
 //# sourceMappingURL=adminController.js.map
+
+/**
+ * GET /api/admin/system-status
+ * Read-only view of how the platform is configured and what is running.
+ * Reports only whether each service is configured, never the secret values.
+ */
+const getSystemStatus = async (req, res) => {
+    try {
+        const mongoose = require('mongoose');
+        const redisCache = require('../utils/redisCache');
+        const { isTwoFactorEnabled } = require('../config/twoFactor');
+        const has = (...names) => names.every((n) => !!process.env[n]);
+        const io = req.app && req.app.io;
+
+        res.json({
+            environment: process.env.NODE_ENV || 'development',
+            uptimeSeconds: Math.round(process.uptime()),
+            nodeVersion: process.version,
+            database: { connected: mongoose.connection.readyState === 1 },
+            cache: { connected: !!redisCache.connected },
+            websocket: {
+                enabled: !!io,
+                connections: io && io.engine ? io.engine.clientsCount : 0
+            },
+            security: {
+                twoFactorEnabled: isTwoFactorEnabled(),
+                twoFactorScope: 'Artists only (admins are exempt)',
+                passwordMinLength: 8
+            },
+            services: {
+                email: has('SENDGRID_API_KEY'),
+                payments: {
+                    mtn: has('ITECPAY_API_KEY_MOBILE_MONEY'),
+                    airtel: has('ITECPAY_API_KEY_AIRTEL_MONEY'),
+                    card: has('ITECPAY_API_KEY_CARD'),
+                    callbackSecret: has('ITECPAY_CALLBACK_SECRET')
+                },
+                storage: has('AWS_ACCESS_KEY_ID', 'AWS_SECRET_ACCESS_KEY') || has('Access_Key_ID', 'Secret_Access_Key'),
+                cdn: has('CLOUDFRONT_DOMAIN'),
+                ai: has('GEMINI_API_KEY'),
+                googleLogin: has('GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'),
+                pushNotifications: has('VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY')
+            },
+            contact: {
+                frontendUrl: process.env.FRONTEND_URL || null
+            }
+        });
+    }
+    catch (error) {
+        console.error('System status error:', error);
+        res.status(500).json({ message: 'Could not load system status' });
+    }
+};
+exports.getSystemStatus = getSystemStatus;

@@ -47,10 +47,10 @@ OTPSchema.index({ email: 1, purpose: 1, expiresAt: -1 });
  * @returns {string} Generated OTP
  */
 OTPSchema.statics.generateOTP = function(length = 6) {
-  const digits = '0123456789';
+  // crypto.randomInt is unpredictable; Math.random() is not safe for sign-in codes
   let otp = '';
   for (let i = 0; i < length; i++) {
-    otp += digits[Math.floor(Math.random() * 10)];
+    otp += String(crypto.randomInt(0, 10));
   }
   return otp;
 };

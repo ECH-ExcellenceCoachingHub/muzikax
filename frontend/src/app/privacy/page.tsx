@@ -8,15 +8,15 @@ export default function PrivacyPolicy() {
 
   const sections = [
     { id: "introduction", title: "Introduction" },
-    { id: "information-collection", title: "Information We Collect" },
-    { id: "how-we-use", title: "How We Use Your Information" },
-    { id: "sharing-information", title: "Sharing Your Information" },
-    { id: "data-security", title: "Data Security" },
-    { id: "your-rights", title: "Your Rights" },
-    { id: "cookies", title: "Cookies and Tracking" },
+    { id: "information-collection", title: "Information we collect" },
+    { id: "how-we-use", title: "How we use your information" },
+    { id: "sharing-information", title: "Sharing your information" },
+    { id: "data-security", title: "Data security" },
+    { id: "your-rights", title: "Your rights" },
+    { id: "cookies", title: "Cookies and tracking" },
     { id: "children-privacy", title: "Children's Privacy" },
-    { id: "international-transfer", title: "International Data Transfer" },
-    { id: "changes-policy", title: "Changes to This Policy" },
+    { id: "international-transfer", title: "International data transfer" },
+    { id: "changes-policy", title: "Changes to this policy" },
   ];
 
   const scrollToSection = (sectionId: string) => {
@@ -30,14 +30,16 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Privacy policy</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl text-text-secondary max-w-3xl mx-auto">
               Protecting your personal information is our priority. This policy explains how we collect, use, and protect your data.
             </p>
-            <p className="text-lg text-white/80 mt-4">
+            <p className="text-lg text-text-secondary mt-4">
               Last Updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
           </div>
@@ -90,10 +92,10 @@ export default function PrivacyPolicy() {
                   We collect information you provide directly to us, including:
                 </p>
                 <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4 mb-6">
-                  <li><strong>Account Information:</strong> Name, email address, username, password, profile picture</li>
-                  <li><strong>Music Content:</strong> Uploaded tracks, albums, lyrics, artwork, and metadata</li>
+                  <li><strong>Account information:</strong> Name, email address, username, password, profile picture</li>
+                  <li><strong>Music content:</strong> Uploaded tracks, albums, lyrics, artwork, and metadata</li>
                   <li><strong>Communication:</strong> Messages, comments, feedback, and support requests</li>
-                  <li><strong>Payment Information:</strong> Billing details when purchasing premium features</li>
+                  <li><strong>Payment information:</strong> Billing details when purchasing premium features</li>
                   <li><strong>Preferences:</strong> Language settings, notification preferences, playlist information</li>
                 </ul>
 
@@ -102,10 +104,10 @@ export default function PrivacyPolicy() {
                   When you access our Services, we automatically collect certain information:
                 </p>
                 <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4 mb-6">
-                  <li><strong>Usage Data:</strong> Pages visited, features used, time spent, search queries</li>
-                  <li><strong>Device Information:</strong> IP address, browser type, operating system, device identifiers</li>
-                  <li><strong>Technical Data:</strong> Connection speed, mobile carrier, crash reports</li>
-                  <li><strong>Location Data:</strong> Approximate location based on IP address</li>
+                  <li><strong>Usage data:</strong> Pages visited, features used, time spent, search queries</li>
+                  <li><strong>Device information:</strong> IP address, browser type, operating system, device identifiers</li>
+                  <li><strong>Technical data:</strong> Connection speed, mobile carrier, crash reports</li>
+                  <li><strong>Location data:</strong> Approximate location based on IP address</li>
                 </ul>
 
                 <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">2.3 Information from Third Parties</h3>
@@ -125,12 +127,12 @@ export default function PrivacyPolicy() {
                   We use the information we collect for various purposes:
                 </p>
                 <ul className="list-disc list-inside text-gray-300 space-y-3 ml-4">
-                  <li><strong>Provide and Improve Services:</strong> Deliver music streaming, enable content sharing, personalize user experience</li>
-                  <li><strong>Account Management:</strong> Create and maintain your account, authenticate your identity</li>
+                  <li><strong>Provide and improve services:</strong> Deliver music streaming, enable content sharing, personalize user experience</li>
+                  <li><strong>Account management:</strong> Create and maintain your account, authenticate your identity</li>
                   <li><strong>Communication:</strong> Send service announcements, respond to inquiries, provide customer support</li>
                   <li><strong>Analytics:</strong> Understand usage patterns, improve platform performance, develop new features</li>
                   <li><strong>Security:</strong> Detect and prevent fraud, unauthorized access, and abusive behavior</li>
-                  <li><strong>Legal Compliance:</strong> Comply with applicable laws, regulations, and legal obligations</li>
+                  <li><strong>Legal compliance:</strong> Comply with applicable laws, regulations, and legal obligations</li>
                   <li><strong>Marketing:</strong> Send promotional communications (with your consent) and personalized recommendations</li>
                 </ul>
               </section>
@@ -204,10 +206,10 @@ export default function PrivacyPolicy() {
                   We use cookies and similar tracking technologies to enhance your experience:
                 </p>
                 <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4 mb-4">
-                  <li><strong>Essential Cookies:</strong> Necessary for basic platform functionality</li>
-                  <li><strong>Performance Cookies:</strong> Help us understand how users interact with our platform</li>
-                  <li><strong>Functional Cookies:</strong> Enable enhanced features and personalization</li>
-                  <li><strong>Advertising Cookies:</strong> Used to deliver relevant advertisements</li>
+                  <li><strong>Essential cookies:</strong> Necessary for basic platform functionality</li>
+                  <li><strong>Performance cookies:</strong> Help us understand how users interact with our platform</li>
+                  <li><strong>Functional cookies:</strong> Enable enhanced features and personalization</li>
+                  <li><strong>Advertising cookies:</strong> Used to deliver relevant advertisements</li>
                 </ul>
                 <p className="text-gray-300">
                   You can control cookie preferences through your browser settings. Note that disabling certain cookies may affect platform functionality.
@@ -242,15 +244,14 @@ export default function PrivacyPolicy() {
                   If you have any questions about this Privacy Policy, please contact us:
                 </p>
                 <div className="bg-gray-700/50 rounded-lg p-6">
-                  <p className="text-gray-300"><strong>Email:</strong> privacy@muzikax.com</p>
+                  <p className="text-gray-300"><strong>Email:</strong> <a href="mailto:support@muzikax.com" className="text-flame-text hover:underline">support@muzikax.com</a></p>
                   <p className="text-gray-300 mt-2"><strong>Address:</strong> Kigali, Rwanda</p>
-                  <p className="text-gray-300 mt-2"><strong>Data Protection Officer:</strong> dpo@muzikax.com</p>
                 </div>
                 
                 <div className="mt-6 p-4 bg-blue-900/20 border border-blue-700 rounded-lg">
                   <h3 className="font-semibold text-blue-300 mb-2 text-text-primary">Data subject requests</h3>
                   <p className="text-gray-300 text-sm">
-                    For requests regarding your personal data rights, please email privacy@muzikax.com with subject line "Data Subject Request".
+                    For requests regarding your personal data rights, please email support@muzikax.com with subject line "Data Subject Request".
                   </p>
                 </div>
               </div>

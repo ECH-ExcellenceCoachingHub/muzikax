@@ -22,7 +22,7 @@ export default function ResourcesPage() {
   const resources: Resource[] = [
     {
       id: "artist-contract-template",
-      title: "Artist Agreement Template",
+      title: "Artist agreement template",
       description: "Professional contract template for artists working with producers, collaborators, and distributors. Includes standard clauses for royalties, rights, and obligations.",
       category: "Legal",
       difficulty: "Beginner",
@@ -50,7 +50,7 @@ Always consult with a qualified entertainment lawyer before signing any contract
     },
     {
       id: "music-production-checklist",
-      title: "Music Production Workflow Checklist",
+      title: "Music production workflow checklist",
       description: "Step-by-step checklist for professional music production from initial concept to final master, ensuring quality control at every stage.",
       category: "Production",
       difficulty: "Intermediate",
@@ -100,7 +100,7 @@ Always consult with a qualified entertainment lawyer before signing any contract
     },
     {
       id: "social-media-strategy",
-      title: "Social Media Marketing Strategy Guide",
+      title: "Social media marketing strategy guide",
       description: "Complete framework for building and maintaining effective social media presence as a musician, including content calendars and engagement tactics.",
       category: "Marketing",
       difficulty: "Beginner",
@@ -140,7 +140,7 @@ Track key metrics including reach, engagement rate, follower growth, and convers
     },
     {
       id: "royalty-calculator",
-      title: "Music Royalty Calculator Tool",
+      title: "Music royalty calculator tool",
       description: "Interactive spreadsheet tool for calculating potential earnings from streaming, downloads, sync licensing, and live performances across different platforms and territories.",
       category: "Business",
       difficulty: "Intermediate",
@@ -181,7 +181,7 @@ Input your specific data points including current streaming numbers, average tic
     },
     {
       id: "home-studio-setup",
-      title: "Home Studio Equipment Guide",
+      title: "Home studio equipment guide",
       description: "Comprehensive guide to building professional-quality home recording setups at different budget levels, from beginner to advanced configurations.",
       category: "Production",
       difficulty: "Beginner",
@@ -231,7 +231,7 @@ Create separate areas for loud and quiet activities`,
     },
     {
       id: "copyright-registration",
-      title: "Copyright Registration Process Guide",
+      title: "Copyright registration process guide",
       description: "Step-by-step instructions for registering musical works with copyright offices, including international considerations and timeline expectations.",
       category: "Legal",
       difficulty: "Beginner",
@@ -280,11 +280,13 @@ Copyright duration varies by jurisdiction but typically lasts for the life of th
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-primary py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Artist resources</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl text-text-secondary max-w-3xl mx-auto">
               Professional tools, templates, and guides to help you succeed in the music industry
             </p>
           </div>

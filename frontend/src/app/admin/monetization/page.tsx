@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '../../../contexts/AuthContext'
+import { useToast } from '../../../contexts/ToastContext'
 import { 
   getPendingApplications,
   getAllMonetizationRecords,
@@ -14,6 +15,7 @@ import {
 } from '../../../services/monetizationService'
 
 export default function AdminMonetization() {
+  const { showError, showSuccess, showWarning } = useToast()
   const [pendingApps, setPendingApps] = useState<MonetizationRecord[]>([])
   const [allRecords, setAllRecords] = useState<MonetizationRecord[]>([])
   const [loading, setLoading] = useState(true)
@@ -93,9 +95,9 @@ export default function AdminMonetization() {
       ])
       setPendingApps(pendingData.records)
       setAllRecords(allData.records)
-      alert(`Payout ${status} successfully`)
+      showSuccess(`Payout ${status} successfully`)
     } catch (err: any) {
-      alert(err.message)
+      showError(err.message)
     }
   }
 
@@ -130,9 +132,9 @@ export default function AdminMonetization() {
       
       setShowApproveModal(false)
       setSelectedRecord(null)
-      alert('Application approved successfully')
+      showSuccess('Application approved successfully')
     } catch (err: any) {
-      alert(err.message)
+      showError(err.message)
     } finally {
       setActionLoading(false)
     }
@@ -143,7 +145,7 @@ export default function AdminMonetization() {
     if (!selectedRecord) return
 
     if (!rejectionReason.trim()) {
-      alert('Please provide a rejection reason')
+      showWarning('Please provide a rejection reason')
       return
     }
 
@@ -162,9 +164,9 @@ export default function AdminMonetization() {
       setShowRejectModal(false)
       setSelectedRecord(null)
       setRejectionReason('')
-      alert('Application rejected successfully')
+      showSuccess('Application rejected successfully')
     } catch (err: any) {
-      alert(err.message)
+      showError(err.message)
     } finally {
       setActionLoading(false)
     }
@@ -193,9 +195,9 @@ export default function AdminMonetization() {
       
       setShowEarningsModal(false)
       setSelectedRecord(null)
-      alert('Earnings configuration updated successfully')
+      showSuccess('Earnings configuration updated successfully')
     } catch (err: any) {
-      alert(err.message)
+      showError(err.message)
     } finally {
       setActionLoading(false)
     }
@@ -261,13 +263,13 @@ export default function AdminMonetization() {
               <h2 className="text-xl font-bold text-white mb-4">Pending applications</h2>
               
               {pendingApps.length === 0 ? (
-                <div className="card-bg rounded-2xl p-8 text-center">
+                <div className="admin-panel rounded-2xl p-8 text-center">
                   <p className="text-gray-400">No pending applications</p>
                 </div>
               ) : (
                 <div className="grid gap-4">
                   {pendingApps.map((record) => (
-                    <div key={record._id} className="card-bg rounded-2xl p-6 border border-gray-700/50">
+                    <div key={record._id} className="admin-panel rounded-2xl p-6 border border-gray-700/50">
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex-1">
                           <div className="flex items-center gap-3 mb-2">
@@ -396,7 +398,7 @@ export default function AdminMonetization() {
       {/* Approve Modal */}
       {showApproveModal && selectedRecord && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="card-bg rounded-2xl p-6 max-w-md w-full border border-gray-700/50">
+          <div className="admin-panel rounded-2xl p-6 max-w-md w-full border border-gray-700/50">
             <h3 className="text-xl font-bold text-white mb-4 font-display">Approve application</h3>
             <p className="text-gray-400 mb-4">
               Approve monetization for {selectedRecord.userId.name}
@@ -465,7 +467,7 @@ export default function AdminMonetization() {
       {/* Reject Modal */}
       {showRejectModal && selectedRecord && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="card-bg rounded-2xl p-6 max-w-md w-full border border-gray-700/50">
+          <div className="admin-panel rounded-2xl p-6 max-w-md w-full border border-gray-700/50">
             <h3 className="text-xl font-bold text-white mb-4 font-display">Reject application</h3>
             <p className="text-gray-400 mb-4">
               Reject monetization application for {selectedRecord.userId.name}
@@ -519,7 +521,7 @@ export default function AdminMonetization() {
       {/* Earnings Configuration Modal */}
       {showEarningsModal && selectedRecord && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="card-bg rounded-2xl p-6 max-w-md w-full border border-gray-700/50">
+          <div className="admin-panel rounded-2xl p-6 max-w-md w-full border border-gray-700/50">
             <h3 className="text-xl font-bold text-white mb-4 font-display">Update earnings configuration</h3>
             <p className="text-gray-400 mb-4">
               Update earnings settings for {selectedRecord.userId.name}

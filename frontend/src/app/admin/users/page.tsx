@@ -111,7 +111,7 @@ export default function UserManagementPage() {
     <div className="w-full">
 
       {/* Search and Filter Controls */}
-      <div className="card-bg rounded-2xl p-4 sm:p-6 mb-6">
+      <div className="admin-panel rounded-2xl p-4 sm:p-6 mb-6">
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="flex-1">
                 <label htmlFor="search" className="block text-sm font-medium text-gray-400 mb-1">
@@ -147,7 +147,7 @@ export default function UserManagementPage() {
           </div>
 
           {/* Users Table */}
-          <div className="card-bg rounded-2xl p-4 sm:p-6">
+          <div className="admin-panel rounded-2xl p-4 sm:p-6">
             {loading ? (
               <div className="flex justify-center items-center h-64">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
@@ -251,7 +251,7 @@ export default function UserManagementPage() {
             {/* Delete Confirmation Modal */}
             {showDeleteModal && userToDelete && (
               <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-                <div className="card-bg rounded-2xl p-6 max-w-md w-full mx-4">
+                <div className="admin-panel rounded-2xl p-6 max-w-md w-full mx-4">
                   <h3 className="text-xl font-bold text-white mb-2 font-display">Confirm deletion</h3>
                   <p className="text-gray-400 mb-6">
                     Are you sure you want to delete user <span className="text-white font-semibold">{userToDelete?.name}</span>? 

@@ -19,6 +19,11 @@ var UserSchema = new mongoose_1.Schema({
         required: true,
         minlength: 6
     },
+    // Bumped when the password changes: tokens issued before that stop working
+    tokenVersion: {
+        type: Number,
+        default: 0
+    },
     role: {
         type: String,
         enum: ['fan', 'creator', 'admin'],

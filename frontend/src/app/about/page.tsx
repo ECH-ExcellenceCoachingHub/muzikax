@@ -8,21 +8,21 @@ export default function AboutUs() {
 
   const teamMembers = [
     {
-      name: "Tuyizere Dieudonne",
+      name: "Tuyizere dieudonne",
       role: "Co-Founder & CEO",
       bio: "Passionate about Rwandan music and technology, bringing artists and fans together through innovative digital solutions. With over 8 years in tech entrepreneurship and a deep understanding of Rwanda's creative economy, he leads MuzikaX's vision of becoming Africa's premier music platform.",
       image: "/brand/avatar-placeholder.svg",
       social: { twitter: "https://twitter.com/tuyizered", linkedin: "https://linkedin.com/in/tuyizered" }
     },
     {
-      name: "Mugisha Jean Pierre",
+      name: "Mugisha jean pierre",
       role: "Co-Founder & Head of Artist Relations",
       bio: "Award-winning music artist with deep connections in Rwanda's music industry, helping artists thrive on digital platforms. As both creator and curator, he bridges the gap between traditional Rwandan music and modern digital distribution, ensuring authentic cultural representation.",
       image: "/brand/avatar-placeholder.svg",
       social: { twitter: "https://twitter.com/jeanpierrem", linkedin: "https://linkedin.com/in/jeanpierrem" }
     },
     {
-      name: "Umutesi Sarah",
+      name: "Umutesi sarah",
       role: "Chief Technology Officer",
       bio: "Former software engineer at leading tech companies, specializing in scalable music streaming architectures. Leads our engineering team in building robust, high-performance systems that deliver seamless music experiences to users across Africa.",
       image: "/brand/avatar-placeholder.svg",
@@ -33,22 +33,22 @@ export default function AboutUs() {
   const milestones = [
     {
       year: "2025",
-      title: "Project Inception",
-      description: "Tuyizere and Jean Pierre reunited with a shared vision to create a world-class music platform for Rwandan and African artists"
+      title: "Project inception",
+      description: "Tuyizere and Jean Pierre reunited with a shared vision to create a world-class music platform for artists across Africa"
     },
     {
       year: "2025",
-      title: "Platform Development",
-      description: "Started building the foundation of MuzikaX, combining technical expertise with deep understanding of Rwandan music culture"
+      title: "Platform development",
+      description: "Started building the foundation of MuzikaX, combining technical expertise with deep understanding of Rwandan and African music culture"
     },
     {
       year: "2025",
-      title: "Artist Partnerships",
+      title: "Artist partnerships",
       description: "Began forming partnerships with local artists and music communities to shape a platform that truly serves creators"
     },
     {
       year: "2025",
-      title: "Beta Launch",
+      title: "Beta launch",
       description: "Preparing for our initial beta release, focusing on delivering core features that empower artists and connect them with fans"
     }
   ];
@@ -56,11 +56,13 @@ export default function AboutUs() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Hero Section */}
-      <div className="bg-primary py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-20 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-text-primary">About MuzikaX</h1>
-            <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto">
+            <p className="text-xl md:text-2xl text-text-secondary max-w-3xl mx-auto">
               Connecting African music creators with fans worldwide
             </p>
           </div>
@@ -110,20 +112,20 @@ export default function AboutUs() {
               <div>
                 <h2 className="text-2xl font-bold mb-4 text-text-primary">Our mission</h2>
                 <p className="text-gray-300 text-lg leading-relaxed">
-                  To empower Rwandan and African music creators by providing them with a world-class digital platform that connects them directly with fans globally, while preserving and promoting the rich musical heritage of Rwanda and Africa.
+                  To empower African music creators, from Kigali to every corner of the continent, with a world-class digital platform that connects them directly with fans everywhere, while preserving and promoting Africa's rich musical heritage.
                 </p>
                 <div className="grid md:grid-cols-3 gap-6 mt-8">
                   <div className="bg-gray-700/30 p-6 rounded-lg">
                     <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">Artist empowerment</h3>
-                    <p className="text-gray-300">Providing tools and opportunities for Rwandan and African artists to showcase their talent and build sustainable careers.</p>
+                    <p className="text-gray-300">Providing tools and opportunities for artists across Africa to showcase their talent and build sustainable careers.</p>
                   </div>
                   <div className="bg-gray-700/30 p-6 rounded-lg">
                     <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">Cultural preservation</h3>
-                    <p className="text-gray-300">Celebrating and preserving Rwanda's and Africa's diverse musical traditions while fostering innovation.</p>
+                    <p className="text-gray-300">Celebrating and preserving Africa's diverse musical traditions while fostering innovation.</p>
                   </div>
                   <div className="bg-gray-700/30 p-6 rounded-lg">
                     <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">Global reach</h3>
-                    <p className="text-gray-300">Breaking geographical barriers to bring Rwandan and African music to audiences worldwide.</p>
+                    <p className="text-gray-300">Breaking geographical barriers to bring African music to audiences worldwide.</p>
                   </div>
                 </div>
               </div>
@@ -185,13 +187,13 @@ export default function AboutUs() {
                 Back in high school, both Tuyizere and Jean Pierre were active in their school's music scene—performing at events, organizing concerts, and dreaming of a day when Rwandan artists would have the global recognition they deserved. Their friendship was forged through late-night jam sessions and coding marathons, where they realized they could combine their talents to make a real difference.
               </p>
               <p className="text-gray-300 text-lg leading-relaxed mb-6">
-                After graduating, while Tuyizere pursued his career in software engineering and Jean Pierre honed his skills as a professional musician, they never lost sight of their shared dream. In 2025, they reunited with a bold vision: to create a world-class digital platform that would empower Rwandan and African artists to reach global audiences while preserving the authenticity of their musical heritage.
+                After graduating, while Tuyizere pursued his career in software engineering and Jean Pierre honed his skills as a professional musician, they never lost sight of their shared dream. In 2025, they reunited with a bold vision: to create a world-class digital platform that would empower artists across Africa to reach global audiences while preserving the authenticity of their musical heritage.
               </p>
               <p className="text-gray-300 text-lg leading-relaxed mb-6">
-                What started as a conversation between two friends has grown into a movement. Today, MuzikaX represents the perfect fusion of technical innovation and artistic passion. We're proud to support hundreds of artists in sharing their music globally while staying true to our mission of empowering creators and celebrating the rich musical traditions of Rwanda and Africa.
+                What started as a conversation between two friends has grown into a movement. Today, MuzikaX represents the perfect fusion of technical innovation and artistic passion. We're proud to support hundreds of artists in sharing their music globally while staying true to our mission of empowering creators and celebrating the rich musical traditions of Africa.
               </p>
               <p className="text-gray-300 text-lg leading-relaxed">
-                Our journey is just beginning, and we're excited to continue building bridges between artists and fans, technology and tradition, Rwanda and the world.
+                Our journey is just beginning, and we're excited to continue building bridges between artists and fans, technology and tradition, Africa and the world.
               </p>
             </div>
           </div>
@@ -265,7 +267,7 @@ export default function AboutUs() {
             <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
               <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Empowering local artists</h3>
               <p className="text-gray-300 mb-4">
-                We've helped over 200 Rwandan artists reach global audiences, providing them with tools to distribute their music professionally and earn sustainable income from their creative work.
+                We've helped over 200 artists reach global audiences, providing them with tools to distribute their music professionally and earn sustainable income from their creative work.
               </p>
               <div className="space-y-3">
                 <div className="flex items-center">
@@ -286,7 +288,7 @@ export default function AboutUs() {
             <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
               <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Cultural preservation</h3>
               <p className="text-gray-300 mb-4">
-                Beyond entertainment, we're actively preserving and promoting Rwanda's rich musical heritage by documenting traditional sounds, supporting cultural fusion projects, and educating global audiences about Rwandan music.
+                Beyond entertainment, we're actively preserving and promoting Africa's rich musical heritage, starting at home in Rwanda, by documenting traditional sounds, supporting cultural fusion projects, and educating global audiences about African music.
               </p>
               <div className="space-y-3">
                 <div className="flex items-center">
@@ -324,7 +326,7 @@ export default function AboutUs() {
                   <span className="text-2xl font-bold text-white"></span>
                 </div>
                 <h3 className="text-lg font-bold mb-2 text-text-primary">AI-Powered discovery</h3>
-                <p className="text-gray-300 text-sm">Intelligent recommendation algorithms that learn your taste while introducing you to authentic Rwandan and African artists.</p>
+                <p className="text-gray-300 text-sm">Intelligent recommendation algorithms that learn your taste while introducing you to authentic artists from across Africa.</p>
               </div>
               
               <div className="text-center">
@@ -367,7 +369,7 @@ export default function AboutUs() {
               <div>
                 <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Strategic partnerships</h3>
                 <p className="text-gray-300 mb-4">
-                  Collaborating with music institutions, cultural organizations, and technology partners to strengthen Rwanda's position in the global music industry.
+                  Collaborating with music institutions, cultural organizations, and technology partners to strengthen Africa's position in the global music industry.
                 </p>
                 <ul className="space-y-2 text-gray-300">
                   <li className="flex items-center">
@@ -389,7 +391,7 @@ export default function AboutUs() {
             <div className="text-center pt-6 border-t border-gray-700">
               <h3 className="text-lg font-bold mb-3 text-text-primary">Join our growing community</h3>
               <p className="text-gray-300 mb-4 max-w-2xl mx-auto">
-                Whether you're an artist looking to grow your career, a music enthusiast discovering new sounds, or a partner interested in supporting Rwanda's creative economy, there's a place for you in the MuzikaX community.
+                Whether you're an artist looking to grow your career, a music enthusiast discovering new sounds, or a partner interested in supporting Africa's creative economy, there's a place for you in the MuzikaX community.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link href="/artists" className="bg-primary text-on-flame px-6 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all inline-flex items-center justify-center">
