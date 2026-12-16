@@ -189,7 +189,7 @@ export default function ContentManagementPage() {
               {/* Search */}
               <div>
                 <label htmlFor="search" className="block text-sm font-medium text-gray-400 mb-1">
-                  Search Tracks
+                  Search tracks
                 </label>
                 <input
                   type="text"
@@ -204,7 +204,7 @@ export default function ContentManagementPage() {
               {/* Sort By */}
               <div>
                 <label htmlFor="sort-by" className="block text-sm font-medium text-gray-400 mb-1">
-                  Sort By
+                  Sort by
                 </label>
                 <select
                   id="sort-by"
@@ -212,9 +212,9 @@ export default function ContentManagementPage() {
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
                 >
-                  <option value="createdAt">Upload Date</option>
-                  <option value="plays">Play Count</option>
-                  <option value="likes">Like Count</option>
+                  <option value="createdAt">Upload date</option>
+                  <option value="plays">Play count</option>
+                  <option value="likes">Like count</option>
                   <option value="title">Title</option>
                 </select>
               </div>
@@ -222,7 +222,7 @@ export default function ContentManagementPage() {
               {/* Sort Order */}
               <div>
                 <label htmlFor="sort-order" className="block text-sm font-medium text-gray-400 mb-1">
-                  Sort Order
+                  Sort order
                 </label>
                 <select
                   id="sort-order"
@@ -238,7 +238,7 @@ export default function ContentManagementPage() {
               {/* Type Filter */}
               <div>
                 <label htmlFor="type-filter" className="block text-sm font-medium text-gray-400 mb-1">
-                  Filter by Type
+                  Filter by type
                 </label>
                 <select
                   id="type-filter"
@@ -246,7 +246,7 @@ export default function ContentManagementPage() {
                   value={typeFilter}
                   onChange={(e) => setTypeFilter(e.target.value)}
                 >
-                  <option value="all">All Types</option>
+                  <option value="all">All types</option>
                   <option value="song">Song</option>
                   <option value="beat">Beat</option>
                   <option value="mix">Mix</option>
@@ -256,7 +256,7 @@ export default function ContentManagementPage() {
               {/* Payment Type Filter */}
               <div>
                 <label htmlFor="payment-type-filter" className="block text-sm font-medium text-gray-400 mb-1">
-                  Payment Type
+                  Payment type
                 </label>
                 <select
                   id="payment-type-filter"
@@ -264,7 +264,7 @@ export default function ContentManagementPage() {
                   value={paymentTypeFilter}
                   onChange={(e) => setPaymentTypeFilter(e.target.value)}
                 >
-                  <option value="all">All Payment Types</option>
+                  <option value="all">All payment types</option>
                   <option value="free">Free</option>
                   <option value="paid">Paid</option>
                 </select>
@@ -281,7 +281,7 @@ export default function ContentManagementPage() {
                   value={genreFilter}
                   onChange={(e) => setGenreFilter(e.target.value)}
                 >
-                  <option value="all">All Genres</option>
+                  <option value="all">All genres</option>
                   <option value="afrobeat">Afrobeat</option>
                   <option value="hip-hop">Hip-Hop</option>
                   <option value="pop">Pop</option>
@@ -298,7 +298,7 @@ export default function ContentManagementPage() {
               {/* Creator Type Filter */}
               <div>
                 <label htmlFor="creator-type-filter" className="block text-sm font-medium text-gray-400 mb-1">
-                  Creator Type
+                  Creator type
                 </label>
                 <select
                   id="creator-type-filter"
@@ -306,7 +306,7 @@ export default function ContentManagementPage() {
                   value={creatorTypeFilter}
                   onChange={(e) => setCreatorTypeFilter(e.target.value)}
                 >
-                  <option value="all">All Creator Types</option>
+                  <option value="all">All creator types</option>
                   <option value="artist">Artist</option>
                   <option value="dj">DJ</option>
                   <option value="producer">Producer</option>
@@ -316,7 +316,7 @@ export default function ContentManagementPage() {
               {/* Play Count Filter */}
               <div>
                 <label htmlFor="play-count-filter" className="block text-sm font-medium text-gray-400 mb-1">
-                  Play Count
+                  Play count
                 </label>
                 <select
                   id="play-count-filter"
@@ -324,7 +324,7 @@ export default function ContentManagementPage() {
                   value={playCountFilter}
                   onChange={(e) => setPlayCountFilter(e.target.value)}
                 >
-                  <option value="all">All Play Counts</option>
+                  <option value="all">All play counts</option>
                   <option value="high">High (&gt;1000 plays)</option>
                   <option value="medium">Medium (100-1000 plays)</option>
                   <option value="low">Low (&lt;100 plays)</option>
@@ -335,7 +335,7 @@ export default function ContentManagementPage() {
               {/* Like Count Filter */}
               <div>
                 <label htmlFor="like-count-filter" className="block text-sm font-medium text-gray-400 mb-1">
-                  Like Count
+                  Like count
                 </label>
                 <select
                   id="like-count-filter"
@@ -343,7 +343,7 @@ export default function ContentManagementPage() {
                   value={likeCountFilter}
                   onChange={(e) => setLikeCountFilter(e.target.value)}
                 >
-                  <option value="all">All Like Counts</option>
+                  <option value="all">All like counts</option>
                   <option value="popular">Popular (&gt;100 likes)</option>
                   <option value="moderate">Moderate (10-100 likes)</option>
                   <option value="low">Low (&lt;10 likes)</option>
@@ -353,7 +353,7 @@ export default function ContentManagementPage() {
               {/* Date From */}
               <div>
                 <label htmlFor="date-from" className="block text-sm font-medium text-gray-400 mb-1">
-                  Uploaded After
+                  Uploaded after
                 </label>
                 <input
                   type="date"
@@ -367,7 +367,7 @@ export default function ContentManagementPage() {
               {/* Date To */}
               <div>
                 <label htmlFor="date-to" className="block text-sm font-medium text-gray-400 mb-1">
-                  Uploaded Before
+                  Uploaded before
                 </label>
                 <input
                   type="date"
@@ -398,7 +398,7 @@ export default function ContentManagementPage() {
                 }}
                 className="w-full sm:w-auto px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors"
               >
-                Reset All Filters
+                Reset all filters
               </button>
             </div>
           </div>
@@ -535,7 +535,7 @@ export default function ContentManagementPage() {
       {showDeleteModal && trackToDelete && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="card-bg rounded-2xl p-6 max-w-md w-full mx-4">
-            <h3 className="text-xl font-bold text-white mb-2">Confirm Deletion</h3>
+            <h3 className="text-xl font-bold text-white mb-2 font-display">Confirm deletion</h3>
             <p className="text-gray-400 mb-4">
               Are you sure you want to delete the track <span className="text-white font-semibold">{trackToDelete.title}</span>? 
               This action cannot be undone and will permanently remove the track from the platform.
@@ -543,7 +543,7 @@ export default function ContentManagementPage() {
             
             <div className="mb-6">
               <label htmlFor="deletion-reason" className="block text-sm font-medium text-gray-400 mb-2">
-                Reason for Deletion
+                Reason for deletion
               </label>
               <textarea
                 id="deletion-reason"
@@ -566,7 +566,7 @@ export default function ContentManagementPage() {
                 className="w-full sm:flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors"
                 disabled={!deletionReason.trim()}
               >
-                Delete Track
+                Delete track
               </button>
             </div>
           </div>

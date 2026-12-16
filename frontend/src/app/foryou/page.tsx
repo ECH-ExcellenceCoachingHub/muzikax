@@ -237,7 +237,7 @@ export default function ForYouPage() {
               <FaArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-xl font-black text-text-primary">For You</h1>
+              <h1 className="text-xl font-black text-text-primary">For you</h1>
               <p className="text-xs text-gray-400">Your recommendations</p>
             </div>
           </div>
@@ -247,7 +247,7 @@ export default function ForYouPage() {
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
           <div>
-            <h1 className="text-3xl font-bold mb-2 text-text-primary">For You</h1>
+            <h1 className="text-3xl font-bold mb-2 text-text-primary">For you</h1>
             <p className="text-gray-400">Personalized recommendations based on your listening habits</p>
           </div>
           
@@ -257,25 +257,25 @@ export default function ForYouPage() {
             <div className="flex bg-gray-800 rounded-lg p-1">
               <button 
                 onClick={() => setFilterBy('music')}
-                className={`px-3 py-1 rounded-md text-sm transition-colors ${filterBy === 'music' ? 'bg-primary text-white' : 'text-gray-300 hover:text-white'}`}
+                className={`px-3 py-1 rounded-md text-sm transition-colors ${filterBy === 'music' ? 'bg-primary text-on-flame' : 'text-gray-300 hover:text-white'}`}
               >
                 Music
               </button>
               <button 
                 onClick={() => setFilterBy('beats')}
-                className={`px-3 py-1 rounded-md text-sm transition-colors ${filterBy === 'beats' ? 'bg-primary text-white' : 'text-gray-300 hover:text-white'}`}
+                className={`px-3 py-1 rounded-md text-sm transition-colors ${filterBy === 'beats' ? 'bg-primary text-on-flame' : 'text-gray-300 hover:text-white'}`}
               >
                 Beats
               </button>
               <button 
                 onClick={() => setFilterBy('mixes')}
-                className={`px-3 py-1 rounded-md text-sm transition-colors ${filterBy === 'mixes' ? 'bg-primary text-white' : 'text-gray-300 hover:text-white'}`}
+                className={`px-3 py-1 rounded-md text-sm transition-colors ${filterBy === 'mixes' ? 'bg-primary text-on-flame' : 'text-gray-300 hover:text-white'}`}
               >
                 Mixes
               </button>
               <button 
                 onClick={() => setFilterBy('all')}
-                className={`px-3 py-1 rounded-md text-sm transition-colors ${filterBy === 'all' ? 'bg-primary text-white' : 'text-gray-300 hover:text-white'}`}
+                className={`px-3 py-1 rounded-md text-sm transition-colors ${filterBy === 'all' ? 'bg-primary text-on-flame' : 'text-gray-300 hover:text-white'}`}
               >
                 All
               </button>
@@ -289,9 +289,9 @@ export default function ForYouPage() {
               onChange={(e) => setSortBy(e.target.value as any)}
               className="bg-gray-800 text-white rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             >
-              <option value="new_and_popular">New & Popular</option>
-              <option value="popular">Most Popular</option>
-              <option value="recent">Most Recent</option>
+              <option value="new_and_popular">New & popular</option>
+              <option value="popular">Most popular</option>
+              <option value="recent">Most recent</option>
               <option value="alphabetical">Alphabetical</option>
             </select>
           </div>

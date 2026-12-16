@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Offline - MuzikaX</title>
   <style>
+    @font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Unbounded'; src: url('/fonts/Unbounded-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    h1 { font-family: 'Unbounded', 'Arial Black', system-ui, sans-serif; font-weight: 600; }
     * {
       margin: 0;
       padding: 0;
@@ -12,9 +16,9 @@
     }
     
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
-      color: #ffffff;
+      font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0E0D0C 0%, #0E0D0C 100%);
+      color: #F4EEE6;
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -48,16 +52,13 @@
     h1 {
       font-size: 2rem;
       margin-bottom: 15px;
-      background: linear-gradient(90deg, #FF4D67, #FF6B8A);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: #F4EEE6;
     }
     
     p {
       font-size: 1.1rem;
       line-height: 1.6;
-      color: #a0a0a0;
+      color: #A79E93;
       margin-bottom: 30px;
     }
     
@@ -66,17 +67,17 @@
       align-items: center;
       gap: 10px;
       padding: 12px 24px;
-      background: rgba(255, 77, 103, 0.1);
-      border: 1px solid rgba(255, 77, 103, 0.3);
+      background: rgba(255, 106, 26, 0.1);
+      border: 1px solid rgba(255, 106, 26, 0.3);
       border-radius: 50px;
       font-size: 0.95rem;
-      color: #FF4D67;
+      color: #FF6A1A;
     }
     
     .status-dot {
       width: 8px;
       height: 8px;
-      background: #FF4D67;
+      background: #FF6A1A;
       border-radius: 50%;
       animation: blink 1.5s ease-in-out infinite;
     }
@@ -93,20 +94,20 @@
     .retry-button {
       margin-top: 30px;
       padding: 15px 40px;
-      background: linear-gradient(90deg, #FF4D67, #FF6B8A);
-      color: white;
+      background: #FF6A1A;
+      color: #0E0D0C;
       border: none;
       border-radius: 50px;
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(255, 77, 103, 0.3);
+      box-shadow: 0 4px 15px rgba(255, 106, 26, 0.3);
     }
     
     .retry-button:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(255, 77, 103, 0.4);
+      box-shadow: 0 6px 20px rgba(255, 106, 26, 0.4);
     }
     
     .retry-button:active {
@@ -120,7 +121,7 @@
       <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 01-1.414-2.83m-1.414 5.658a9 9 0 01-2.167-3.244m16.942-12.73a9 9 0 00-12.728 0m0 0l2.829 2.829m-2.829-2.829L3 3m5.658 16.942a9 9 0 01-2.83-1.414" />
     </svg>
     
-    <h1>You're Offline</h1>
+    <h1>You're offline</h1>
     <p>
       Don't worry! Your downloaded tracks are still available. 
       Connect to the internet to access all features.
@@ -128,11 +129,11 @@
     
     <div class="status">
       <span class="status-dot"></span>
-      <span>Offline Mode Active</span>
+      <span>Offline mode active</span>
     </div>
     
     <button class="retry-button" onclick="window.location.reload()">
-      Try Again
+      Try again
     </button>
   </div>
   

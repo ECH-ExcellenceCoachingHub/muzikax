@@ -477,7 +477,7 @@ const FullPagePlayer = () => {
   const generateAvatar = (name: string) => {
     const firstLetter = name.charAt(0).toUpperCase();
     return (
-      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+      <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center">
         <span className="text-lg font-bold text-white">{firstLetter}</span>
       </div>
     );
@@ -501,7 +501,7 @@ const FullPagePlayer = () => {
         <div className="mt-2">
           <button
             onClick={() => setReplyingTo(replyingTo === comment.id ? null : comment.id)}
-            className="text-xs text-primary hover:text-[#E67E00]"
+            className="text-xs text-primary hover:text-[#E5560A]"
           >
             {replyingTo === comment.id ? 'Cancel' : 'Reply'}
           </button>
@@ -521,9 +521,9 @@ const FullPagePlayer = () => {
               <button
                 onClick={() => handleAddReply(comment.id, comment.username)}
                 disabled={!replyText.trim() || !isAuthenticated}
-                className="bg-primary hover:bg-[#E67E00] text-white px-3 py-1 rounded text-sm disabled:opacity-50"
+                className="bg-primary hover:bg-[#E5560A] text-on-flame px-3 py-1 rounded text-sm disabled:opacity-50"
               >
-                Post Reply
+                Post reply
               </button>
               <button
                 onClick={() => {
@@ -602,7 +602,7 @@ const FullPagePlayer = () => {
           </button>
           
           <div className="flex flex-col items-center">
-            <h1 className="text-sm font-semibold tracking-wide text-text-primary">NOW PLAYING</h1>
+            <h1 className="text-sm font-semibold tracking-wide text-text-primary font-sans">Now playing</h1>
             <p className="text-[10px] text-gray-500 mt-0.5">{currentTrack.artist}</p>
           </div>
 
@@ -654,7 +654,7 @@ const FullPagePlayer = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
                 </svg>
               </div>
-              <span className="font-medium">Report Track</span>
+              <span className="font-medium">Report track</span>
             </button>
             <button
               onClick={(e) => {
@@ -669,7 +669,7 @@ const FullPagePlayer = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"/>
                 </svg>
               </div>
-              <span className="font-medium">Create Playlist</span>
+              <span className="font-medium">Create playlist</span>
             </button>
             <button
               onClick={(e) => {
@@ -684,7 +684,7 @@ const FullPagePlayer = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
                 </svg>
               </div>
-              <span className="font-medium">Full Screen Mode</span>
+              <span className="font-medium">Full screen mode</span>
             </button>
             <div className="border-t border-white/10 my-2"></div>
             <button
@@ -700,7 +700,7 @@ const FullPagePlayer = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
               </div>
-              <span className="font-medium">Close Player</span>
+              <span className="font-medium">Close player</span>
             </button>
           </div>
         )}
@@ -756,11 +756,11 @@ const FullPagePlayer = () => {
                         
                         return paymentType === 'paid' ? (
                           <span className="px-3 py-1 bg-green-600 text-white text-sm font-bold rounded-full">
-                            PAID BEAT
+                            Paid beat
                           </span>
                         ) : (
                           <span className="px-3 py-1 bg-blue-600 text-white text-sm font-bold rounded-full">
-                            FREE BEAT
+                            Free beat
                           </span>
                         );
                       })()}
@@ -771,7 +771,7 @@ const FullPagePlayer = () => {
                   {/* Current Playlist Indicator */}
                   {currentPlaylistName && (
                     <div className="mt-2 flex flex-wrap justify-center gap-2">
-                      <div className="px-3 py-1 bg-gradient-to-r from-primary to-primary-light text-white text-sm font-bold rounded-full flex items-center">
+                      <div className="px-3 py-1 bg-primary text-on-flame text-sm font-bold rounded-full flex items-center">
                         <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                           <path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z" />
                         </svg>
@@ -789,11 +789,11 @@ const FullPagePlayer = () => {
                   >
                     {/* Progress fill with gradient */}
                     <div 
-                      className="h-full bg-gradient-to-r from-primary to-primary-light rounded-full relative transition-all duration-150 ease-linear"
+                      className="h-full bg-primary rounded-full relative transition-all duration-150 ease-linear"
                       style={{ width: `${duration > 0 ? (progress / duration) * 100 : 0}%` }}
                     >
                       {/* Glow on progress bar */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-primary to-primary-light blur-sm opacity-50"></div>
+                      <div className="absolute inset-0 bg-primary blur-sm opacity-50"></div>
                     </div>
                     
                     {/* Hover thumb */}
@@ -824,7 +824,7 @@ const FullPagePlayer = () => {
                   {/* Play / Pause - Large Center Button */}
                   <button
                     onClick={togglePlayPause}
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white shadow-[0_8px_32px_rgba(255, 140, 0,0.5),0_0_60px_rgba(255, 140, 0,0.3)] hover:shadow-[0_12px_48px_rgba(255, 140, 0,0.7),0_0_80px_rgba(255, 140, 0,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 touch-manipulation relative overflow-hidden"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-primary flex items-center justify-center text-on-flame shadow-[0_8px_32px_rgba(255, 140, 0,0.5),0_0_60px_rgba(255, 140, 0,0.3)] hover:shadow-[0_12px_48px_rgba(255, 140, 0,0.7),0_0_80px_rgba(255, 140, 0,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 touch-manipulation relative overflow-hidden"
                   >
                     {/* Pulse animation when playing */}
                     {isPlaying && (
@@ -924,7 +924,7 @@ const FullPagePlayer = () => {
                         <path fillRule="evenodd" d="M3 5a2 2-0 012-2h10a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm11 1H6v8l4-2 4 2V6z" clipRule="evenodd"></path>
                       </svg>
                     </div>
-                    <span className="truncate">Create Playlist</span>
+                    <span className="truncate">Create playlist</span>
                   </button>
 
                   <button
@@ -1093,11 +1093,11 @@ const FullPagePlayer = () => {
                               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                             </svg>
                           </div>
-                          <span className="font-medium">Buy Now</span>
-                          <span className="text-xs opacity-75">Paid Beat</span>
+                          <span className="font-medium">Buy now</span>
+                          <span className="text-xs opacity-75">Paid beat</span>
                           {currentTrack.price && (
                             <span className="text-xs text-yellow-400 font-medium">
-                              {currentTrack.price.toLocaleString()} {currentTrack.currency || 'RWF'}
+                              {currentTrack.currency || 'RWF'} {currentTrack.price.toLocaleString('en-US')}
                             </span>
                           )}
                         </button>
@@ -1126,7 +1126,7 @@ const FullPagePlayer = () => {
                             </svg>
                           </div>
                           <span className="font-medium">Download</span>
-                          <span className="text-xs opacity-75">Free Beat</span>
+                          <span className="text-xs opacity-75">Free beat</span>
                         </button>
                       );
                     })()
@@ -1198,7 +1198,7 @@ const FullPagePlayer = () => {
                       <svg className="w-4 h-4 mr-1 text-primary" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                         <path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z" />
                       </svg>
-                      <span>Album Mode</span>
+                      <span>Album mode</span>
                     </div>
                   )}
                   
@@ -1206,18 +1206,18 @@ const FullPagePlayer = () => {
                     onClick={() => router.push('/favorites')}
                     className="px-3 py-2 sm:px-4 sm:py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm transition-colors touch-manipulation"
                   >
-                    View Favorites
+                    View favorites
                   </button>
                   <button 
                     onClick={() => router.push('/playlists')}
                     className="px-3 py-2 sm:px-4 sm:py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm transition-colors touch-manipulation"
                   >
-                    View Playlist
+                    View playlist
                   </button>
                 </div>
                 
                 {/* Queue Section */}
-                <div className={`mt-6 sm:mt-8 bg-gray-800/70 backdrop-blur-sm rounded-2xl w-full max-w-2xl overflow-hidden transition-all duration-500 border border-white/10 shadow-xl ${isQueueExpanded ? 'p-4 sm:p-5 ring-1 ring-primary/20 shadow-lg shadow-primary/10' : 'p-3'}`}>
+                <div className={`mt-6 sm:mt-8 bg-gray-800/70 backdrop-blur-sm rounded-2xl w-full max-w-2xl overflow-hidden transition-all duration-500 border border-white/10 shadow-xl ${isQueueExpanded ? 'p-4 sm:p-5 ring-1 ring-primary/20 shadow-lg ' : 'p-3'}`}>
                   <div 
                     className={`flex justify-between items-center px-1 w-full gap-2 cursor-pointer transition-all duration-300 rounded-lg ${!isQueueExpanded ? 'hover:bg-white/10' : 'mb-3'}`}
                     onClick={() => setIsQueueExpanded(!isQueueExpanded)}
@@ -1229,7 +1229,7 @@ const FullPagePlayer = () => {
                         </svg>
                       </div>
                       <div className="flex flex-col">
-                        <h3 className="font-bold text-base sm:text-lg truncate text-text-primary">Up Next</h3>
+                        <h3 className="font-bold text-base sm:text-lg truncate text-text-primary">Up next</h3>
                         {!isQueueExpanded && <span className="text-[10px] sm:text-xs text-gray-500">{queue?.length || 0} tracks in queue</span>}
                       </div>
                       <svg 
@@ -1254,7 +1254,7 @@ const FullPagePlayer = () => {
                           }}
                           className="text-xs text-gray-400 hover:text-white bg-gray-700 hover:bg-gray-600 px-2 py-1 rounded"
                         >
-                          <span className="hidden sm:inline">Add Recommendations</span>
+                          <span className="hidden sm:inline">Add recommendations</span>
                           <span className="sm:hidden">+ Recs</span>
                         </button>
                         <button 
@@ -1352,9 +1352,9 @@ const FullPagePlayer = () => {
                               setToast({message: 'No recommendations available', type: 'error'});
                             }
                           }}
-                          className="w-full mt-2 py-2.5 bg-gradient-to-r from-primary to-primary-light hover:scale-[1.02] active:scale-[0.98] rounded-lg text-white text-sm sm:text-base font-medium transition-all shadow-lg shadow-primary/20 touch-manipulation"
+                          className="w-full mt-2 py-2.5 bg-primary hover:scale-[1.02] active:scale-[0.98] rounded-lg text-on-flame text-sm sm:text-base font-medium transition-all shadow-lg  touch-manipulation"
                         >
-                          Discover & Add Recommendations
+                          Discover & add recommendations
                         </button>
                       </div>
                     )}
@@ -1362,7 +1362,7 @@ const FullPagePlayer = () => {
                 </div>
 
                 {/* Popular Playlist Section */}
-                <div className={`mt-6 sm:mt-8 bg-gray-800/70 backdrop-blur-sm rounded-2xl w-full max-w-2xl overflow-hidden transition-all duration-500 border border-white/10 shadow-xl ${isPopularExpanded ? 'p-4 sm:p-5 ring-1 ring-primary-light/20 shadow-lg shadow-primary-light/10' : 'p-3'}`}>
+                <div className={`mt-6 sm:mt-8 bg-gray-800/70 backdrop-blur-sm rounded-2xl w-full max-w-2xl overflow-hidden transition-all duration-500 border border-white/10 shadow-xl ${isPopularExpanded ? 'p-4 sm:p-5 ring-1 ring-primary-light/20 shadow-lg ' : 'p-3'}`}>
                   <div 
                     className={`flex justify-between items-center px-1 w-full gap-2 cursor-pointer transition-all duration-300 rounded-lg ${!isPopularExpanded ? 'hover:bg-white/10' : 'mb-3'}`}
                     onClick={() => setIsPopularExpanded(!isPopularExpanded)}
@@ -1374,7 +1374,7 @@ const FullPagePlayer = () => {
                         </svg>
                       </div>
                       <div className="flex flex-col">
-                        <h3 className="font-bold text-base sm:text-lg truncate text-text-primary">Popular This Month</h3>
+                        <h3 className="font-bold text-base sm:text-lg truncate text-text-primary">Popular this month</h3>
                         {!isPopularExpanded && <span className="text-[10px] sm:text-xs text-gray-500">Trending tracks this month</span>}
                       </div>
                       <svg 
@@ -1476,7 +1476,7 @@ const FullPagePlayer = () => {
             <div className="lg:col-span-1 space-y-3 sm:space-y-4 md:space-y-6">
               {/* Uploaded By Section */}
               <div className="bg-gray-800/50 rounded-xl p-3 sm:p-4 md:p-6">
-                <h3 className="text-xl font-bold mb-4 text-text-primary">Uploaded By</h3>
+                <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Uploaded by</h3>
                 
                 {loadingCreator ? (
                   <div className="flex items-center justify-center py-4">
@@ -1551,9 +1551,9 @@ const FullPagePlayer = () => {
                     {/* View Full Profile Button */}
                     <button
                       onClick={() => router.push(`/artists/${creator._id}`)}
-                      className="w-full mt-4 py-2 bg-primary hover:bg-[#E67E00] rounded-lg text-white font-medium transition-colors"
+                      className="w-full mt-4 py-2 bg-primary hover:bg-[#E5560A] rounded-lg text-on-flame font-medium transition-colors"
                     >
-                      View Full Profile
+                      View full profile
                     </button>
                   </div>
                 ) : (
@@ -1564,17 +1564,17 @@ const FullPagePlayer = () => {
               {/* Track Description & Collaborators Section */}
               {(currentTrack.description || (currentTrack.collaborators && currentTrack.collaborators.length > 0)) && (
                 <div className="bg-gray-800/50 rounded-xl p-3 sm:p-4 md:p-6">
-                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-text-primary">
+                  <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-text-primary font-display">
                     <svg className="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                     </svg>
-                    Track Info
+                    Track info
                   </h3>
                   
                   {/* Track Description */}
                   {currentTrack.description && (
                     <div className="mb-4">
-                      <h4 className="text-sm font-semibold text-gray-300 mb-2 uppercase tracking-wider">About This Track</h4>
+                      <h4 className="text-xs font-extrabold text-text-muted mb-2 uppercase tracking-[0.12em]">About this track</h4>
                       <p className="text-gray-300 leading-relaxed whitespace-pre-wrap">{currentTrack.description}</p>
                     </div>
                   )}
@@ -1582,7 +1582,7 @@ const FullPagePlayer = () => {
                   {/* Collaborators */}
                   {currentTrack.collaborators && currentTrack.collaborators.length > 0 && (
                     <div>
-                      <h4 className="text-sm font-semibold text-gray-300 mb-3 uppercase tracking-wider flex items-center gap-2">
+                      <h4 className="text-xs font-extrabold text-text-muted mb-3 uppercase tracking-[0.12em] flex items-center gap-2">
                         <svg className="w-4 h-4 text-primary-light" fill="currentColor" viewBox="0 0 20 20">
                           <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
                         </svg>
@@ -1606,7 +1606,7 @@ const FullPagePlayer = () => {
               
               {/* Comments Section */}
               <div className="bg-gray-800/50 rounded-xl p-3 sm:p-4 md:p-6">
-                <h3 className="text-xl font-bold mb-4 text-text-primary">Comments</h3>
+                <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Comments</h3>
                 
                 {/* Add Comment Form */}
                 <div className="mb-6">
@@ -1620,9 +1620,9 @@ const FullPagePlayer = () => {
                   <button
                     onClick={handleAddComment}
                     disabled={!comment.trim() || !isAuthenticated}
-                    className="bg-primary hover:bg-[#E67E00] text-white px-4 py-3 rounded-lg disabled:opacity-50 touch-manipulation w-full sm:w-auto"
+                    className="bg-primary hover:bg-[#E5560A] text-on-flame px-4 py-3 rounded-full disabled:opacity-50 touch-manipulation w-full sm:w-auto"
                   >
-                    Post Comment
+                    Post comment
                   </button>
                 </div>
                 

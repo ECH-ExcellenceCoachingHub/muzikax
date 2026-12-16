@@ -280,10 +280,10 @@ Copyright duration varies by jurisdiction but typically lasts for the life of th
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-16">
+      <div className="bg-primary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Artist Resources</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Artist resources</h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Professional tools, templates, and guides to help you succeed in the music industry
             </p>
@@ -300,7 +300,7 @@ Copyright duration varies by jurisdiction but typically lasts for the life of th
               onClick={() => setActiveCategory(category)}
               className={`px-6 py-2 rounded-full font-medium transition-all ${
                 activeCategory === category
-                  ? "bg-primary text-white"
+                  ? "bg-primary text-on-flame"
                   : "bg-gray-800 text-gray-300 hover:bg-gray-700"
               }`}
             >
@@ -414,9 +414,9 @@ Copyright duration varies by jurisdiction but typically lasts for the life of th
                   <a
                     href={selectedResource.downloadUrl}
                     download
-                    className="flex-1 bg-gradient-to-r from-primary to-primary-light text-white px-6 py-3 rounded-lg font-semibold hover:from-primary hover:to-primary-light transition-all text-center"
+                    className="flex-1 bg-primary text-on-flame px-6 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all text-center"
                   >
-                    Download Resource
+                    Download resource
                   </a>
                 )}
                 
@@ -427,18 +427,18 @@ Copyright duration varies by jurisdiction but typically lasts for the life of th
                     rel="noopener noreferrer"
                     className="flex-1 border border-gray-600 text-gray-300 px-6 py-3 rounded-lg font-semibold hover:bg-gray-700/50 transition-colors text-center"
                   >
-                    Visit External Resource
+                    Visit external resource
                   </a>
                 )}
                 
                 <button className="flex-1 border border-gray-600 text-gray-300 px-6 py-3 rounded-lg font-semibold hover:bg-gray-700/50 transition-colors">
-                  Save for Later
+                  Save for later
                 </button>
               </div>
 
               {/* Related Resources */}
               <div className="mt-12 pt-8 border-t border-gray-700">
-                <h3 className="text-xl font-bold mb-4 text-text-primary">Related Resources</h3>
+                <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Related resources</h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   {resources
                     .filter(r => r.category === selectedResource.category && r.id !== selectedResource.id)
@@ -473,34 +473,34 @@ Copyright duration varies by jurisdiction but typically lasts for the life of th
 
         {/* Resource Categories Overview */}
         <div className="mt-16 bg-gradient-to-r from-primary/10 to-primary-light/10 rounded-xl p-8 border border-primary/20">
-          <h2 className="text-2xl font-bold mb-6 text-center text-text-primary">Resource Categories</h2>
+          <h2 className="text-2xl font-bold mb-6 text-center text-text-primary">Resource categories</h2>
           <div className="grid md:grid-cols-4 gap-6">
             <div className="text-center">
               <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">⚖️</span>
+                <span className="text-2xl"></span>
               </div>
-              <h3 className="font-semibold mb-2 text-text-primary">Legal Templates</h3>
+              <h3 className="font-semibold mb-2 text-text-primary">Legal templates</h3>
               <p className="text-gray-300 text-sm">Contracts, agreements, and legal documents for professional music business</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🎛️</span>
+                <span className="text-2xl"></span>
               </div>
-              <h3 className="font-semibold mb-2 text-text-primary">Production Tools</h3>
+              <h3 className="font-semibold mb-2 text-text-primary">Production tools</h3>
               <p className="text-gray-300 text-sm">Workflows, checklists, and guides for professional music creation</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">📢</span>
+                <span className="text-2xl"></span>
               </div>
-              <h3 className="font-semibold mb-2 text-text-primary">Marketing Guides</h3>
+              <h3 className="font-semibold mb-2 text-text-primary">Marketing guides</h3>
               <p className="text-gray-300 text-sm">Strategies and tactics for building your audience and brand presence</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">💼</span>
+                <span className="text-2xl"></span>
               </div>
-              <h3 className="font-semibold mb-2 text-text-primary">Business Resources</h3>
+              <h3 className="font-semibold mb-2 text-text-primary">Business resources</h3>
               <p className="text-gray-300 text-sm">Financial tools, calculators, and business planning materials</p>
             </div>
           </div>

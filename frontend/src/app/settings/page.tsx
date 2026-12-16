@@ -31,13 +31,13 @@ export default function SettingsPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-4 text-text-primary">Please Log In</h2>
+          <h2 className="text-2xl font-bold mb-4 text-text-primary">Please log in</h2>
           <p className="text-gray-400 mb-6">You need to be logged in to view settings</p>
           <button
             onClick={() => router.push('/auth/login')}
-            className="inline-block bg-primary hover:bg-primary/80 text-white py-2 px-6 rounded-lg transition-colors"
+            className="inline-block bg-primary hover:bg-primary/80 text-on-flame py-2 px-6 rounded-full transition-colors"
           >
-            Go to Login
+            Log in
           </button>
         </div>
       </div>
@@ -75,7 +75,7 @@ export default function SettingsPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
             </div>
-            <h2 className="text-xl font-bold text-text-primary">Account Settings</h2>
+            <h2 className="text-xl font-bold text-text-primary">Account settings</h2>
           </div>
 
           <div className="space-y-4">
@@ -85,13 +85,13 @@ export default function SettingsPage() {
               className="w-full p-4 rounded-xl flex items-center justify-between group mx-surface"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
                   <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                   </svg>
                 </div>
                 <div className="text-left">
-                  <p className="font-semibold text-white">Edit Profile</p>
+                  <p className="font-semibold text-white">Edit profile</p>
                   <p className="text-xs text-gray-400">Update your profile information</p>
                 </div>
               </div>
@@ -106,13 +106,13 @@ export default function SettingsPage() {
               className="w-full p-4 rounded-xl flex items-center justify-between group mx-surface"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
                   <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
                 <div className="text-left">
-                  <p className="font-semibold text-white">Email Notifications</p>
+                  <p className="font-semibold text-white">Email notifications</p>
                   <p className="text-xs text-gray-400">Manage email preferences</p>
                 </div>
               </div>
@@ -124,13 +124,13 @@ export default function SettingsPage() {
             {/* Privacy */}
             <div className="p-4 bg-gray-800/50 rounded-xl opacity-50 cursor-not-allowed">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#10B981] to-[#059669] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#3DD68C] to-[#059669] flex items-center justify-center">
                   <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
                 </div>
                 <div>
-                  <p className="font-semibold text-white">Privacy Settings</p>
+                  <p className="font-semibold text-white">Privacy settings</p>
                   <p className="text-xs text-gray-400">Coming soon</p>
                 </div>
               </div>
@@ -147,7 +147,7 @@ export default function SettingsPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
                 </svg>
               </div>
-              <h2 className="text-xl font-bold text-text-primary">Creator Settings</h2>
+              <h2 className="text-xl font-bold text-text-primary">Creator settings</h2>
             </div>
 
             <div className="space-y-4">
@@ -178,13 +178,13 @@ export default function SettingsPage() {
                 className="w-full p-4 rounded-xl flex items-center justify-between group mx-surface"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
                     <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                     </svg>
                   </div>
                   <div className="text-left">
-                    <p className="font-semibold text-white">Analytics Dashboard</p>
+                    <p className="font-semibold text-white">Analytics dashboard</p>
                     <p className="text-xs text-gray-400">View detailed statistics</p>
                   </div>
                 </div>
@@ -204,7 +204,7 @@ export default function SettingsPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
               </svg>
             </div>
-            <h2 className="text-xl font-bold text-text-primary">Danger Zone</h2>
+            <h2 className="text-xl font-bold text-text-primary">Danger zone</h2>
           </div>
 
           <div className="space-y-4">
@@ -220,7 +220,7 @@ export default function SettingsPage() {
                   </svg>
                 </div>
                 <div className="text-left">
-                  <p className="font-semibold text-white">Log Out</p>
+                  <p className="font-semibold text-white">Log out</p>
                   <p className="text-xs text-gray-400">Sign out of your account</p>
                 </div>
               </div>
@@ -236,7 +236,7 @@ export default function SettingsPage() {
       {showLogoutModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-gray-900 rounded-2xl p-6 max-w-sm w-full border border-gray-700">
-            <h3 className="text-xl font-bold mb-2 text-text-primary">Log Out?</h3>
+            <h3 className="text-xl font-bold mb-2 text-text-primary font-display">Log Out?</h3>
             <p className="text-gray-400 mb-6">Are you sure you want to log out of your account?</p>
             
             <div className="flex gap-3">
@@ -251,7 +251,7 @@ export default function SettingsPage() {
                 onClick={handleLogout}
                 className="flex-1 px-4 py-2 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-lg hover:opacity-90 transition-opacity"
               >
-                Log Out
+                Log out
               </button>
             </div>
           </div>

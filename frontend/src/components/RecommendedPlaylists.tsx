@@ -159,7 +159,7 @@ export default function RecommendedPlaylists({
           <h2 className={`font-bold ${
             titleSize === 'sm' ? 'text-base sm:text-lg' : 
             titleSize === 'md' ? 'text-xl' : 'text-2xl'
-          } ${titleClassName} text-text-primary`}>{t('recommendedPlaylists')}</h2>
+          } ${titleClassName} text-text-primary font-sans`}>{t('recommendedPlaylists')}</h2>
         </div>
         <div className="flex space-x-4 overflow-x-auto pb-4">
           {[...Array(5)].map((_, index) => (
@@ -186,7 +186,7 @@ export default function RecommendedPlaylists({
         <h2 className={`font-bold ${
             titleSize === 'sm' ? 'text-base sm:text-lg' : 
             titleSize === 'md' ? 'text-xl' : 'text-xl sm:text-2xl'
-          } ${titleClassName} text-text-primary`}>{t('recommendedPlaylists')}</h2>
+          } ${titleClassName} text-text-primary font-sans`}>{t('recommendedPlaylists')}</h2>
         <button 
           onClick={handleViewAll}
           className="text-primary hover:text-primary/80 text-sm font-medium transition-colors"
@@ -216,7 +216,7 @@ export default function RecommendedPlaylists({
                     className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                  <div className="w-full h-full bg-primary flex items-center justify-center">
                     <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
                     </svg>

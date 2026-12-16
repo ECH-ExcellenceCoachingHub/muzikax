@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 /** Shared typography for section titles — use these everywhere a section is labelled. */
-export const SECTION_TITLE_CLASS = 'text-lg sm:text-xl font-bold tracking-tight text-text-primary';
+// Brand heading-2: Unbounded 600, 22px / 28px (20px on small screens; never smaller)
+export const SECTION_TITLE_CLASS = 'font-display font-semibold text-[20px] leading-[26px] sm:text-[22px] sm:leading-[28px] text-text-primary';
 export const SECTION_LINK_CLASS =
-  'text-xs font-semibold uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors duration-200';
+  // Brand: flame used as text ("See all") is flame-text, sentence case
+  'text-sm font-bold text-flame-text hover:underline underline-offset-4 transition-colors duration-200';
 
 /**
  * The one section header used across the app, so every section title reads identically.

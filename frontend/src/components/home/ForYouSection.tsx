@@ -90,14 +90,14 @@ export default function ForYouSection({ tracks, rawTracks }: ForYouSectionProps)
   return (
     <section className="w-full px-4 md:px-8 lg:px-12 xl:px-16 2xl:px-24 py-2 sm:py-4 lg:py-6 overflow-x-hidden border-t border-white/5">
       <div className="flex items-center justify-between mb-2 md:mb-4">
-        <h2 className="text-lg md:text-xl lg:text-2xl font-bold text-text-primary">
-          For You
+        <h2 className="text-lg md:text-xl lg:text-2xl font-bold text-text-primary font-sans md:font-display">
+          For you
         </h2>
         <a
           href="/foryou"
           className="text-xs font-semibold uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors duration-200"
         >
-          See All
+          See all
         </a>
       </div>
 
@@ -113,7 +113,7 @@ export default function ForYouSection({ tracks, rawTracks }: ForYouSectionProps)
               {track.coverImage && track.coverImage.trim() !== '' ? (
                 <img src={track.coverImage} alt={track.title} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                <div className="w-full h-full bg-primary flex items-center justify-center">
                   <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z" />
                   </svg>
@@ -193,7 +193,7 @@ export default function ForYouSection({ tracks, rawTracks }: ForYouSectionProps)
                 {track.coverImage && track.coverImage.trim() !== '' ? (
                   <img src={track.coverImage} alt={track.title} className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.04] scanline-overlay" />
                 ) : (
-                  <div className="w-full aspect-square bg-gradient-to-br from-primary to-primary-light flex items-center justify-center neon-glow">
+                  <div className="w-full aspect-square bg-primary flex items-center justify-center neon-glow">
                     <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z" />
                     </svg>
@@ -202,7 +202,7 @@ export default function ForYouSection({ tracks, rawTracks }: ForYouSectionProps)
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--card-bg)] via-[var(--card-bg)]/40 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center gap-2 backdrop-blur-sm">
                   <button
                     onClick={() => handlePlayTrack(track.id, track)}
-                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-full gradient-primary flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 fab-spring shadow-2xl hover:shadow-primary/50 pulse-ring"
+                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-full gradient-primary flex items-center justify-center text-on-flame opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 fab-spring shadow-2xl  pulse-ring"
                   >
                     {currentTrack?.id === track.id && isPlaying ? (
                       <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 20 20">

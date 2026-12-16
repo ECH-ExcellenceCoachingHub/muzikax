@@ -32,13 +32,13 @@ export default function TopArtistsSection({ creators, loading }: TopArtistsSecti
           viewport={{ once: true }}
           className="text-xl md:text-2xl lg:text-3xl xl:text-4xl font-black text-text-primary"
         >
-          🎤 Top Artists
+          Top Artists
         </motion.h2>
         <Link
           href="/explore?tab=creators"
           className="text-gold-400 hover:text-gold-300 text-xs md:text-sm lg:text-base font-semibold transition-all hover:underline flex items-center gap-1 group"
         >
-          View All
+          See all
           <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
           </svg>

@@ -130,7 +130,7 @@ const AlbumDetailClient = ({ album }: AlbumDetailClientProps) => {
       {/* Album Header Controls */}
       <div className="flex flex-wrap gap-4 mb-8">
         <button 
-          className="flex-1 sm:flex-none px-6 sm:px-8 py-3 gradient-primary rounded-full text-white font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+          className="flex-1 sm:flex-none px-6 sm:px-8 py-3 gradient-primary rounded-full text-on-flame font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
           onClick={handlePlayAlbum}
         >
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -156,7 +156,7 @@ const AlbumDetailClient = ({ album }: AlbumDetailClientProps) => {
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
           </svg>
-          Add All to Queue
+          Add all to queue
         </button>
       </div>
       
@@ -179,7 +179,7 @@ const AlbumDetailClient = ({ album }: AlbumDetailClientProps) => {
                     className="w-full h-full rounded object-cover shadow-lg"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-primary to-primary-light rounded flex items-center justify-center">
+                  <div className="w-full h-full bg-primary rounded flex items-center justify-center">
                     <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                       <path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z" />
                     </svg>

@@ -30,10 +30,10 @@ export default function TermsOfUse() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-16">
+      <div className="bg-primary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Terms of Use</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Terms of use</h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Last Updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
@@ -46,7 +46,7 @@ export default function TermsOfUse() {
           {/* Table of Contents - Sticky sidebar */}
           <div className="lg:w-1/4">
             <div className="sticky top-24 bg-gray-800/50 backdrop-blur-lg rounded-xl p-6 border border-gray-700">
-              <h2 className="text-lg font-semibold mb-4 text-text-primary">Table of Contents</h2>
+              <h2 className="text-lg font-semibold mb-4 text-text-primary font-sans">Table of contents</h2>
               <nav className="space-y-2">
                 {sections.map((section) => (
                   <button
@@ -54,7 +54,7 @@ export default function TermsOfUse() {
                     onClick={() => scrollToSection(section.id)}
                     className={`block text-left w-full px-3 py-2 rounded-lg transition-all ${
                       activeSection === section.id
-                        ? "bg-primary text-white"
+                        ? "bg-primary text-on-flame"
                         : "text-gray-300 hover:text-white hover:bg-gray-700/50"
                     }`}
                   >
@@ -82,7 +82,7 @@ export default function TermsOfUse() {
               <section id="use-of-service" className="mb-12 scroll-mt-24">
                 <h2 className="text-2xl font-bold mb-4 text-text-primary">2. Use of Service</h2>
                 <p className="text-gray-300 mb-4">
-                  MuzikaX provides a digital music ecosystem connecting Rwandan music creators with fans worldwide. The Service includes:
+                  MuzikaX provides a digital music ecosystem connecting African music creators with fans worldwide. The Service includes:
                 </p>
                 <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4">
                   <li>Music streaming and discovery platform</li>
@@ -95,12 +95,12 @@ export default function TermsOfUse() {
 
               <section id="user-content" className="mb-12 scroll-mt-24">
                 <h2 className="text-2xl font-bold mb-4 text-text-primary">3. User Content</h2>
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">3.1 Content Ownership</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">3.1 Content Ownership</h3>
                 <p className="text-gray-300 mb-4">
                   You retain all ownership rights to the content you upload, including music, lyrics, images, and other materials ("User Content"). By uploading content to MuzikaX, you grant us a worldwide, non-exclusive, royalty-free license to use, reproduce, distribute, display, and perform your content solely for the purpose of operating and promoting the Service.
                 </p>
                 
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">3.2 Content Responsibility</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">3.2 Content Responsibility</h3>
                 <p className="text-gray-300">
                   You are solely responsible for all User Content you post. You represent and warrant that:
                 </p>
@@ -132,9 +132,9 @@ export default function TermsOfUse() {
                   <li>Infringing upon copyrights, trademarks, or other intellectual property rights</li>
                   <li>Harassing, abusing, or harming other users</li>
                   <li>Uploading malicious software or harmful content</li>
-                  <li>Attempting to gain unauthorized access to the Service</li>
-                  <li>Using the Service for any illegal or unauthorized purpose</li>
-                  <li>Interfering with or disrupting the Service</li>
+                  <li>Attempting to gain unauthorized access to the service</li>
+                  <li>Using the service for any illegal or unauthorized purpose</li>
+                  <li>Interfering with or disrupting the service</li>
                 </ul>
               </section>
 
@@ -184,7 +184,7 @@ export default function TermsOfUse() {
 
               {/* Contact Information */}
               <div className="mt-12 pt-8 border-t border-gray-700">
-                <h2 className="text-2xl font-bold mb-4 text-text-primary">Contact Us</h2>
+                <h2 className="text-2xl font-bold mb-4 text-text-primary">Contact us</h2>
                 <p className="text-gray-300 mb-4">
                   If you have any questions about these Terms of Use, please contact us:
                 </p>

@@ -133,7 +133,7 @@ export default function AlbumsManagementPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="search" className="block text-sm font-medium text-gray-400 mb-1">
-                  Search Albums
+                  Search albums
                 </label>
                 <input
                   type="text"
@@ -155,7 +155,7 @@ export default function AlbumsManagementPage() {
                   value={genreFilter}
                   onChange={(e) => setGenreFilter(e.target.value)}
                 >
-                  <option value="all">All Genres</option>
+                  <option value="all">All genres</option>
                   <option value="afrobeat">Afrobeat</option>
                   <option value="hip-hop">Hip-Hop</option>
                   <option value="pop">Pop</option>
@@ -178,7 +178,7 @@ export default function AlbumsManagementPage() {
                   }}
                   className="w-full sm:w-auto px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors"
                 >
-                  Reset Filters
+                  Reset filters
                 </button>
               </div>
             </div>
@@ -299,7 +299,7 @@ export default function AlbumsManagementPage() {
       {showDeleteModal && albumToDelete && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="card-bg rounded-2xl p-6 max-w-md w-full mx-4">
-            <h3 className="text-xl font-bold text-white mb-2">Confirm Deletion</h3>
+            <h3 className="text-xl font-bold text-white mb-2 font-display">Confirm deletion</h3>
             <p className="text-gray-400 mb-4">
               Are you sure you want to delete the album{' '}
               <span className="text-white font-semibold">{albumToDelete.title}</span>{' '}
@@ -308,7 +308,7 @@ export default function AlbumsManagementPage() {
                   
             <div className="mb-6">
               <label htmlFor="deletion-reason" className="block text-sm font-medium text-gray-400 mb-2">
-                Reason for Deletion
+                Reason for deletion
               </label>
               <textarea
                 id="deletion-reason"
@@ -335,7 +335,7 @@ export default function AlbumsManagementPage() {
                 className="w-full sm:flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors"
                 disabled={!deletionReason.trim()}
               >
-                Delete Album
+                Delete album
               </button>
             </div>
           </div>

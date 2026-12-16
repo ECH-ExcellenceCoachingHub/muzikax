@@ -31,13 +31,14 @@ import CapacitorProvider from "../components/CapacitorProvider";
 const ADMIN_ROUTES = ['/admin'];
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'),
+  // Always the production domain, so og:image / twitter:image never resolve to localhost.
+  metadataBase: new URL('https://www.muzikax.com'),
   title: {
-    template: '%s | MuzikaX - Rwanda & African Artists Music Platform',
-    default: "MuzikaX - Rwanda & African Artists Music Platform",
+    template: '%s | MuzikaX',
+    default: "MuzikaX: Africa's sound. Worldwide.",
   },
-  description: "Connecting Rwandan and African music creators with fans worldwide. Discover, stream, and share the best of Rwandan and African music on MuzikaX. Free music streaming platform with artist resources, industry news, and educational content.",
-  keywords: ["Rwandan music", "African music", "Afrobeats", "Music streaming", "Rwandan artists", "Music platform", "Digital music", "Free music", "Online radio", "Music discovery", "Artist resources", "Music education", "African culture", "Music industry news"],
+  description: "Hear the next hit first, from Kigali and across Africa. Stream free, buy beats in RWF and support the artists who make it.",
+  keywords: ["Rwandan music", "African music", "Afrobeats", "Music streaming", "Rwandan artists", "African artists", "Kigali", "Music platform", "Digital music", "Free music", "Online radio", "Music discovery", "Artist resources", "Music education", "African culture", "Music industry news"],
   authors: [{ name: "MuzikaX Team" }],
   creator: "MuzikaX Team",
   publisher: "MuzikaX",
@@ -57,22 +58,22 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.muzikax.com/",
     siteName: "MuzikaX",
-    title: "MuzikaX - Rwanda & African Artists Music Platform",
-    description: "Connecting Rwandan and African music creators with fans worldwide. Discover unique African music, artist resources, and industry insights.",
+    title: "MuzikaX: Africa's sound. Worldwide.",
+    description: "Hear the next hit first, from Kigali and across Africa. Stream free, buy beats in RWF and support the artists who make it.",
     images: [
       {
-        url: "/app.png",
+        url: "https://www.muzikax.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "MuzikaX - Rwanda's Digital Music Ecosystem",
+        alt: "MuzikaX: Africa's sound. Worldwide.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MuzikaX - Rwanda & African Artists Music Platform",
-    description: "Connecting Rwandan and African music creators with fans worldwide. Free music streaming with artist resources and industry news.",
-    images: ["/app.png"],
+    title: "MuzikaX: Africa's sound. Worldwide.",
+    description: "Hear the next hit first, from Kigali and across Africa. Stream African music free.",
+    images: ["https://www.muzikax.com/og-image.png"],
     creator: "@muzikax",
   },
   robots: {
@@ -91,15 +92,14 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/app.png' },
-      { url: '/app.png', sizes: '16x16', type: 'image/png' },
-      { url: '/app.png', sizes: '32x32', type: 'image/png' },
-      { url: '/app.png', sizes: '192x192', type: 'image/png' },
-      { url: '/app.png', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
     ],
     apple: [
-      { url: '/app.png', sizes: '180x180', type: 'image/png' },
-      { url: '/app.png', sizes: '512x512', type: 'image/png' },
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
   },
 };
@@ -108,7 +108,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
-  themeColor: '#000000',
+  themeColor: '#0E0D0C',
 };
 
 export default function RootLayout({
@@ -122,21 +122,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Google Fonts - Inter and Poppins */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
+        {/* Brand fonts (self-hosted from the brand kit; @font-face in globals.css) */}
+        <link rel="preload" href="/fonts/Manrope-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/Manrope-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/Unbounded-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         
         {/* Essential scripts only - removed ad redirect scripts */}
         <meta name="application-name" content="MuzikaX" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="MuzikaX" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="MuzikaX is Rwanda's premier digital music platform connecting African artists with global audiences. Discover unique African music, access artist resources, read industry news, and explore educational content." />
-        <meta name="keywords" content="Rwandan music, African music, Afrobeats, Music streaming, Rwandan artists, Music platform, Digital music, Free music, Online radio, Music discovery, Artist resources, Music education, African culture, Music industry news" />
+        <meta name="theme-color" content="#0E0D0C" />
+        <meta name="keywords" content="Rwandan music, African music, Afrobeats, Music streaming, Rwandan artists, African artists, Kigali, Music platform, Digital music, Free music, Online radio, Music discovery, Artist resources, Music education, African culture, Music industry news" />
         <meta name="pushsdk" content="dd3dba6d9211c567d19da6eb4f51db7e" />
         <meta name="google-adsense-account" content="ca-pub-5073101063025875" />
         <script
@@ -176,7 +172,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col text-white w-full max-w-full overflow-x-hidden bg-background">
+      <body className="min-h-screen flex flex-col text-text-primary font-sans w-full max-w-full overflow-x-hidden bg-background">
         {/* Structured Data for Rich Snippets */}
         <Script
           id="root-structured-data"
@@ -243,6 +239,8 @@ export default function RootLayout({
                                         <main className="flex-1 w-full">
                                           {children}
                                         </main>
+                                        {/* Inside the wrapper so the footer follows the sidebar's width */}
+                                        <Footer />
                                       </SidebarLayoutWrapper>
                                     </div>
                                     <ModernAudioPlayer />
@@ -250,7 +248,6 @@ export default function RootLayout({
                                     {/* AI Assistant - Hidden on production (still in development) */}
                                     {process.env.NEXT_PUBLIC_SHOW_AI_ASSISTANT === 'true' && <AIMusicAssistant />}
                                     {process.env.NEXT_PUBLIC_SHOW_AI_ASSISTANT === 'true' && <AIPopup />}
-                                    <Footer />
                                   </div>
                                 </OfflineProvider>
                               </PaymentProvider>

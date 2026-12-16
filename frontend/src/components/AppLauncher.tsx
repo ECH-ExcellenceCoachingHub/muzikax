@@ -59,7 +59,7 @@ export default function AppLauncher() {
       <div className="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black" />
       
       {/* Pulsing Glow Effect */}
-      <div className={`absolute w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-gradient-to-r from-pink-500/30 to-red-500/30 blur-3xl transition-all duration-1000 ${
+      <div className={`absolute w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-primary/10 blur-3xl transition-all duration-1000 ${
         isAnimating ? 'scale-150 opacity-50' : 'scale-100 opacity-30'
       }`} />
       
@@ -83,16 +83,15 @@ export default function AppLauncher() {
           <div className="mt-6 sm:mt-8 flex justify-center">
             <div className="relative w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14">
               <div className="absolute inset-0 border-2 sm:border-4 border-gray-800 rounded-full"></div>
-              <div className="absolute inset-0 border-2 sm:border-4 border-transparent border-t-pink-500 border-r-pink-500 rounded-full animate-spin"></div>
+              <div className="absolute inset-0 border-2 sm:border-4 border-transparent border-t-primary border-r-primary rounded-full animate-spin"></div>
             </div>
           </div>
           
           {/* App Name - Responsive Text */}
-          <h1 className="mt-4 sm:mt-6 text-2xl sm:text-3xl md:text-4xl font-bold tracking-wider text-center w-full text-text-primary">
-            MUZIKAX
-          </h1>
+          <h1 className="sr-only font-sans">MuzikaX</h1>
+          <img src="/brand/muzikax-wordmark-bone.svg" alt="" aria-hidden="true" className="mt-5 sm:mt-6 h-6 sm:h-8 w-auto mx-auto" />
           <p className="mt-2 text-sm sm:text-base md:text-lg text-gray-400 text-center w-full px-2">
-            Rwanda&apos;s Digital Music Ecosystem
+            Africa&apos;s sound. Worldwide.
           </p>
         </div>
       </div>

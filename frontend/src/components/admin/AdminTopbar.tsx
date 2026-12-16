@@ -82,7 +82,7 @@ export default function AdminTopbar({
             )}
           </nav>
 
-          <h1 className="truncate text-lg font-bold text-white sm:text-xl">{title}</h1>
+          <h1 className="truncate text-lg font-bold text-white sm:text-xl font-sans sm:font-display">{title}</h1>
           <p className="hidden truncate text-sm text-gray-500 sm:block">{description}</p>
         </div>
 
@@ -106,7 +106,7 @@ export default function AdminTopbar({
             aria-haspopup="menu"
             aria-expanded={menuOpen}
           >
-            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-primary to-primary-light text-sm font-bold text-white">
+            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary text-sm font-bold text-on-flame">
               {user?.avatar ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={user.avatar} alt="" className="h-full w-full object-cover" />

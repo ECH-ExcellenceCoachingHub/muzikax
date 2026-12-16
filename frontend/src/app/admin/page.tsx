@@ -77,7 +77,7 @@ export default function AdminDashboard() {
     { title: 'Total Users', value: analytics.totalUsers.toString(), change: '+12%', icon: 'users', color: 'from-primary to-primary' },
     { title: 'Active Creators', value: analytics.totalCreators.toString(), change: '+8%', icon: 'creator', color: 'from-primary-light to-primary-light' },
     { title: 'Total Tracks', value: analytics.totalTracks.toString(), change: '+15%', icon: 'music', color: 'from-[#6366F1] to-[#6366F1]' },
-    { title: 'Total Plays', value: analytics.totalPlays.toLocaleString(), change: '+18%', icon: 'play', color: 'from-[#10B981] to-[#10B981]' }
+    { title: 'Total Plays', value: analytics.totalPlays.toLocaleString(), change: '+18%', icon: 'play', color: 'from-[#3DD68C] to-[#3DD68C]' }
   ] : []
 
   return (
@@ -92,7 +92,7 @@ export default function AdminDashboard() {
                   type="button"
                   className={`px-2 py-1 sm:px-3 sm:py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors ${
                     timeRange === range
-                      ? 'bg-primary text-white'
+                      ? 'bg-primary text-on-flame'
                       : 'text-gray-400 hover:text-white'
                   }`}
                   onClick={() => setTimeRange(range)}
@@ -106,7 +106,7 @@ export default function AdminDashboard() {
           {/* Stats Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
             {stats.map((stat, index) => (
-              <div key={index} className="card-bg rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-primary/50 hover:bg-gradient-to-br hover:from-gray-900/70 hover:to-gray-900/50 hover:shadow-xl hover:shadow-primary/10">
+              <div key={index} className="card-bg rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-primary/50 hover:bg-gradient-to-br hover:from-gray-900/70 hover:to-gray-900/50 hover:shadow-xl ">
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="text-gray-400 text-xs sm:text-sm mb-1">{stat.title}</p>
@@ -146,12 +146,12 @@ export default function AdminDashboard() {
           {/* Recent Users */}
           <div className="card-bg rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8">
             <div className="flex justify-between items-center mb-4 sm:mb-6">
-              <h2 className="text-lg sm:text-xl font-bold text-white">Recent Users</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-white font-sans sm:font-display">Recent users</h2>
               <button 
                 onClick={() => router.push('/admin/users')}
                 className="text-xs sm:text-sm text-primary hover:text-primary/80 transition-colors"
               >
-                View All Users
+                See all users
               </button>
             </div>
             
@@ -210,12 +210,12 @@ export default function AdminDashboard() {
           {/* Trending Tracks */}
           <div className="card-bg rounded-2xl p-4 sm:p-6">
             <div className="flex justify-between items-center mb-4 sm:mb-6">
-              <h2 className="text-lg sm:text-xl font-bold text-white">Trending Tracks</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-white font-sans sm:font-display">Trending tracks</h2>
               <button 
                 onClick={() => router.push('/admin/content')}
                 className="text-xs sm:text-sm text-primary hover:text-primary/80 transition-colors"
               >
-                View All Content
+                See all content
               </button>
             </div>
             

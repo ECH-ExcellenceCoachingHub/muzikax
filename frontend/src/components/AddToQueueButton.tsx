@@ -66,7 +66,7 @@ const AddToQueueButton = ({
 
   // Variant classes
   const variantClasses = {
-    primary: 'bg-primary hover:bg-[#E67E00] text-white',
+    primary: 'bg-primary hover:bg-[#E5560A] text-on-flame',
     secondary: 'bg-gray-800 hover:bg-gray-700 text-white',
     ghost: 'bg-transparent hover:bg-white/10 text-gray-400 hover:text-white'
   };
@@ -101,7 +101,7 @@ const AddToQueueButton = ({
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
           </svg>
           {showText && (
-            <span className="ml-2 text-sm">Add to Queue</span>
+            <span className="ml-2 text-sm">Add to queue</span>
           )}
         </>
       )}

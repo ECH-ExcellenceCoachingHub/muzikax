@@ -206,7 +206,7 @@ export default function ChartsPage() {
     id: t._id,
     title: t.title,
     artist: typeof t.creatorId === "object" && t.creatorId ? t.creatorId.name : t.artist || "Unknown Artist",
-    coverImage: t.coverURL || "/placeholder-playlist.png",
+    coverImage: t.coverURL || "/brand/cover-placeholder.svg",
     audioUrl: t.audioURL,
     creatorId: typeof t.creatorId === "object" && t.creatorId ? t.creatorId._id : undefined,
   });
@@ -236,7 +236,7 @@ export default function ChartsPage() {
       <div className="max-w-6xl mx-auto px-4 md:px-8 pt-20 md:pt-8">
         {/* Header */}
         <header className="flex flex-col gap-1 mb-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">MuzikaX Charts</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">MuzikaX charts</p>
           <div className="flex items-end justify-between gap-4">
             <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-text-primary">
               {chartType === "global" ? "Top 50" : scopeLabel}

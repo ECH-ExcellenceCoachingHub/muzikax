@@ -80,7 +80,7 @@ export default function FavoritesPage() {
       id: track.id || track._id,
       title: track.title,
       artist: track.artist,
-      coverImage: track.coverImage || track.coverURL || '/placeholder-track.png',
+      coverImage: track.coverImage || track.coverURL || '/brand/cover-placeholder.svg',
       audioUrl: track.audioUrl || track.audioURL || '',
       duration: typeof track.duration === 'string' ? parseInt(track.duration) : track.duration,
       plays: track.plays || 0,
@@ -219,7 +219,7 @@ export default function FavoritesPage() {
               </p>
               <button 
                 onClick={() => router.push('/explore')}
-                className="px-5 py-2.5 sm:px-6 sm:py-3 gradient-primary rounded-lg text-white font-medium hover:opacity-90 transition-opacity text-sm sm:text-base active:scale-95 touch-manipulation"
+                className="px-5 py-2.5 sm:px-6 sm:py-3 gradient-primary rounded-lg text-on-flame font-medium hover:opacity-90 transition-opacity text-sm sm:text-base active:scale-95 touch-manipulation"
               >
                 {t('explore') || 'Explore Music'}
               </button>
@@ -231,13 +231,13 @@ export default function FavoritesPage() {
                 <div key={track.id || track._id} className="card-bg rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5 flex items-center gap-3 sm:gap-4 transition-all hover:border-primary/50 hover:bg-gradient-to-br hover:from-gray-900/70 hover:to-gray-900/50 active:scale-[0.98]">
                   <div className="relative flex-shrink-0">
                     <img 
-                      src={track.coverImage || track.coverURL || '/placeholder-track.png'} 
+                      src={track.coverImage || track.coverURL || '/brand/cover-placeholder.svg'} 
                       alt={track.title} 
                       className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-lg object-cover"
                       onError={(e) => {
                         // Handle broken images gracefully
                         const target = e.target as HTMLImageElement;
-                        target.src = '/placeholder-track.png';
+                        target.src = '/brand/cover-placeholder.svg';
                       }}
                     />
                     <button 

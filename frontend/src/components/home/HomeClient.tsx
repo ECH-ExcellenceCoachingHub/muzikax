@@ -15,6 +15,7 @@ import RecentlyPlayed from "./RecentlyPlayed";
 import SectionHeader from "./SectionHeader";
 import TrendingVibesSection from "./TrendingVibesSection";
 import MixesHorizontalScroll from "../MixesHorizontalScroll";
+import WeaveCover from "../WeaveCover";
 
 /* ─────────────────────── Types ─────────────────────── */
 interface Track {
@@ -132,11 +133,7 @@ function Cover({
 }) {
   const [err, setErr] = useState(false);
   return err || !src ? (
-    <div
-      className={`flex items-center justify-center bg-gradient-to-br from-surface-elevated to-surface text-text-secondary text-xs font-semibold border border-surface-elevated ${className}`}
-    >
-      {initials(alt)}
-    </div>
+    <WeaveCover title={alt} className={className} />
   ) : (
     <img
       src={src}
@@ -164,7 +161,7 @@ function Avatar({
   return err || !src ? (
     <div
       style={style}
-      className={`rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-black font-bold text-xs ${className}`}
+      className={`rounded-full bg-primary flex items-center justify-center text-black font-bold text-xs ${className}`}
     >
       {initials(name)}
     </div>
@@ -406,6 +403,12 @@ function HeroBanner({
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
+      {/* Imigongo Weave strip: the brand pattern along the hero's bottom edge */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 z-20 h-3 sm:h-4 bg-weave-strip bg-repeat-x"
+        style={{ backgroundSize: "auto 100%" }}
+      />
       {/* Slides (blurred artwork backdrop) */}
       {featuredTracks.map((track, index) => {
         const isCurrent = index === currentIndex;
@@ -444,11 +447,11 @@ function HeroBanner({
             className="flex-1 min-w-0 pb-0.5 animate-fade-in-up"
             style={{ animationDelay: "0.08s" }}
           >
-            <p className="text-[10px] sm:text-xs font-semibold text-primary uppercase tracking-[0.14em] mb-1 sm:mb-1.5">
+            <p className="eyebrow mb-1 sm:mb-1.5">
               {t("featuredTrack")}
             </p>
             <h1
-              className="text-lg leading-snug sm:text-3xl lg:text-[2.5rem] sm:leading-tight font-extrabold line-clamp-2 break-words text-text-primary"
+              className="text-lg leading-snug sm:text-3xl lg:text-[2.5rem] sm:leading-tight font-extrabold line-clamp-2 break-words text-text-primary font-sans sm:font-display"
               title={currentTrack.title}
             >
               {currentTrack.title}
@@ -464,7 +467,7 @@ function HeroBanner({
               >
                 {isCurrentActive ? (
                   <span className="flex items-end gap-[2px] h-3.5" aria-hidden="true">
-                    <span className="w-[3px] h-full bg-black rounded-sm animate-pulse" />
+                    <span className="w-[3px] h-full bg-on-flame rounded-sm animate-pulse" />
                     <span className="w-[3px] h-2/3 bg-black rounded-sm animate-pulse [animation-delay:150ms]" />
                     <span className="w-[3px] h-full bg-black rounded-sm animate-pulse [animation-delay:300ms]" />
                   </span>
@@ -589,7 +592,7 @@ function ArtistCardWithFollow({ creator, t }: { creator: Creator; t: (key: any) 
 /* ─────────────────────── Tabs ─────────────────────── */
 const TABS = [
   { id: "trending", label: "Trending" },
-  { id: "new", label: "New Releases" },
+  { id: "new", label: "New releases" },
   { id: "popular", label: "Popular" },
   { id: "following", label: "Following" },
 ] as const;
@@ -912,6 +915,7 @@ function HomeContent() {
 
       <main className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 pt-16 sm:pt-20 md:pt-16 lg:pt-8 pb-32 space-y-8 sm:space-y-10 lg:space-y-12">
 
+
         {/* ══ HERO ══ */}
         <HeroBanner
           tracks={currentTabTracks}
@@ -1042,6 +1046,43 @@ function HomeContent() {
               </>
             )}
 
+            {/* ── Welcome (visitors): short brand line next to the imigongo Weave ── */}
+            {!isAuthenticated && (
+              <section
+                aria-label="Welcome to MuzikaX"
+                className="relative overflow-hidden rounded-3xl border border-border-light bg-surface flex flex-col sm:flex-row"
+              >
+                <div
+                  aria-hidden="true"
+                  className="h-16 sm:h-auto sm:w-48 lg:w-64 shrink-0 bg-weave bg-repeat"
+                  style={{ backgroundSize: "360px auto" }}
+                />
+                <div className="flex-1 p-5 sm:p-7">
+                  <p className="eyebrow">Murakaza neza</p>
+                  <h2 className="mt-2 font-display font-semibold text-[22px] leading-[28px] sm:text-[30px] sm:leading-[36px] text-text-primary">
+                    Africa&apos;s sound. Worldwide.
+                  </h2>
+                  <p className="mt-2 text-sm sm:text-base text-text-secondary max-w-xl">
+                    Hear the next hit first, from Kigali and across Africa. Stream free and support the artists who make it.
+                  </p>
+                  <div className="mt-4 sm:mt-5 flex flex-wrap gap-3">
+                    <button
+                      onClick={() => router.push("/login")}
+                      className="mx-btn mx-btn-primary"
+                    >
+                      Create free account
+                    </button>
+                    <button
+                      onClick={() => router.push("/upload")}
+                      className="mx-btn mx-btn-secondary"
+                    >
+                      Upload track
+                    </button>
+                  </div>
+                </div>
+              </section>
+            )}
+
             {/* ── Featured Playlists - Prominent Section ── */}
             <AnimatedSection>
               <section className="space-y-3 sm:space-y-4">
@@ -1064,7 +1105,7 @@ function HomeContent() {
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-white/30 py-4">{t('noPlaylistsAvailable' as any)}</p>
+                <p className="text-sm text-text-muted py-4">{t('noPlaylistsAvailable' as any)}</p>
               )}
             </section>
             </AnimatedSection>

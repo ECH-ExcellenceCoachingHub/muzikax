@@ -68,7 +68,7 @@ export default function TrendingNowSection({ tracks, loading, rawTracks }: Trend
           viewport={{ once: true }}
           className="text-xl md:text-2xl lg:text-3xl xl:text-4xl font-black text-text-primary"
         >
-          🔥 {t('trendingNow' as any)}
+          {t('trendingNow' as any)}
         </motion.h2>
         <Link
           href="/explore?tab=trending"

@@ -219,7 +219,7 @@ export default function RecentlyPlayed() {
               </p>
               <button 
                 onClick={() => router.push('/explore')}
-                className="px-5 py-2.5 sm:px-6 sm:py-3 gradient-primary rounded-lg text-white font-medium hover:opacity-90 transition-opacity text-sm sm:text-base active:scale-95 touch-manipulation"
+                className="px-5 py-2.5 sm:px-6 sm:py-3 gradient-primary rounded-lg text-on-flame font-medium hover:opacity-90 transition-opacity text-sm sm:text-base active:scale-95 touch-manipulation"
               >
                 {t('explore') || 'Explore Music'}
               </button>

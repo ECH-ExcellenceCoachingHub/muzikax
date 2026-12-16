@@ -58,15 +58,15 @@ export const LoadingOverlay: React.FC<LoadingOverlayProps> = ({
           <div className="space-y-3">
             <button
               onClick={() => setTimedOut(false)}
-              className="w-full bg-gradient-to-r from-primary to-primary-light text-white font-semibold py-3 px-6 rounded-lg hover:opacity-90 transition-all duration-300"
+              className="w-full bg-primary text-on-flame font-semibold py-3 px-6 rounded-full hover:opacity-90 transition-all duration-300"
             >
-              Keep Waiting
+              Keep waiting
             </button>
             <button
               onClick={onTimeout}
               className="w-full bg-gray-700/50 text-white font-semibold py-3 px-6 rounded-lg hover:bg-gray-700 transition-all duration-300"
             >
-              Try Again
+              Try again
             </button>
           </div>
         </div>
@@ -203,7 +203,7 @@ export const ErrorMessage: React.FC<ErrorMessageProps> = ({
         />
       </svg>
       
-      <h3 className="text-xl font-bold mb-2 text-text-primary">{title}</h3>
+      <h3 className="text-xl font-bold mb-2 text-text-primary font-display">{title}</h3>
       <p className="text-gray-400 mb-4 max-w-md">{message}</p>
       
       {suggestion && (
@@ -213,9 +213,9 @@ export const ErrorMessage: React.FC<ErrorMessageProps> = ({
       {showRetryButton && onRetry && (
         <button
           onClick={onRetry}
-          className="bg-gradient-to-r from-primary to-primary-light text-white font-semibold py-2 px-6 rounded-lg hover:opacity-90 transition-all duration-300"
+          className="bg-primary text-on-flame font-semibold py-2 px-6 rounded-full hover:opacity-90 transition-all duration-300"
         >
-          Try Again
+          Try again
         </button>
       )}
     </div>
@@ -224,7 +224,7 @@ export const ErrorMessage: React.FC<ErrorMessageProps> = ({
 
 export const OfflineBanner: React.FC = () => {
   return (
-    <div className="fixed top-0 left-0 right-0 bg-yellow-500 text-white px-4 py-2 text-center text-sm z-[9999] shadow-lg">
+    <div className="fixed top-0 left-0 right-0 bg-yellow-500 text-on-flame px-4 py-2 text-center text-sm z-[9999] shadow-lg">
       <div className="flex items-center justify-center gap-2">
         <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
           <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />

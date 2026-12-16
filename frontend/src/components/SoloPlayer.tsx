@@ -153,7 +153,7 @@ const SoloPlayer = ({ onClose }: SoloPlayerProps) => {
               className="group relative h-2 w-full bg-white/5 rounded-full cursor-pointer overflow-hidden mb-4"
             >
               <div 
-                className="absolute h-full bg-gradient-to-r from-primary to-primary-light transition-all duration-100 ease-linear rounded-full"
+                className="absolute h-full bg-primary transition-all duration-100 ease-linear rounded-full"
                 style={{ width: `${(progress / duration) * 100}%` }}
               />
               {/* Hover indicator point */}

@@ -15,6 +15,9 @@ export default function SidebarLayoutWrapper({ children }: { children: React.Rea
     const saved = localStorage.getItem('sidebarExpanded');
     if (saved) {
       setIsSidebarExpanded(JSON.parse(saved));
+    } else {
+      // Same default as Sidebar: expanded (icons + labels) on wide screens
+      setIsSidebarExpanded(window.innerWidth >= 1280);
     }
     
     // Listen for storage changes (in case sidebar state changes)

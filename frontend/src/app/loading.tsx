@@ -131,7 +131,7 @@ export default function Loading() {
         // Fallback: estimate based on resource load time
         const start = performance.now();
         const img = new window.Image();
-        img.src = '/muzikax.png?test=' + Date.now();
+        img.src = '/brand/muzikax-mark-color-on-dark.svg?test=' + Date.now();
         img.onload = () => {
           const loadTime = performance.now() - start;
           if (loadTime > 3000) {
@@ -172,7 +172,7 @@ export default function Loading() {
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-pulse sm:w-96 sm:h-96"></div>
         <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-primary-light/10 rounded-full blur-3xl animate-pulse sm:w-96 sm:h-96" style={{ animationDelay: '1s' }}></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-#FFB020/5 rounded-full blur-3xl animate-pulse sm:w-[500px] sm:h-[500px]" style={{ animationDelay: '2s' }}></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-sun/5 rounded-full blur-3xl animate-pulse sm:w-[500px] sm:h-[500px]" style={{ animationDelay: '2s' }}></div>
       </div>
 
       <div className="relative z-10 text-center px-4 max-w-lg mx-auto w-full flex flex-col items-center justify-center min-h-[60vh] sm:min-h-auto py-8 sm:py-0">
@@ -191,13 +191,13 @@ export default function Loading() {
             </div>
             
             {/* Inner circle with actual logo */}
-            <div className="absolute inset-6 sm:inset-8 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center shadow-2xl overflow-hidden">
+            <div className="absolute inset-6 sm:inset-8 rounded-full bg-background border border-border-medium flex items-center justify-center overflow-hidden">
               <Image
-                src="/muzikax.png"
-                alt="MuzikaX Logo"
-                width={64}
-                height={64}
-                className="object-contain animate-pulse sm:w-20 sm:h-20 md:w-24 md:h-24"
+                src="/brand/muzikax-mark-color-on-dark.svg"
+                alt="MuzikaX"
+                width={56}
+                height={50}
+                className="object-contain w-10 h-auto sm:w-14 md:w-16"
                 priority
               />
             </div>
@@ -210,7 +210,7 @@ export default function Loading() {
               <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1 w-2 h-2 sm:w-3 sm:h-3 bg-primary-light rounded-full shadow-lg"></div>
             </div>
             <div className="absolute inset-0 animate-spin" style={{ animationDuration: '4s', animationDelay: '2.66s' }}>
-              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1 w-2 h-2 sm:w-3 sm:h-3 bg-#FFB020 rounded-full shadow-lg"></div>
+              <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1 w-2 h-2 sm:w-3 sm:h-3 bg-sun rounded-full shadow-lg"></div>
             </div>
           </div>
         </div>
@@ -222,7 +222,7 @@ export default function Loading() {
 
         {/* Tagline */}
         <p className="text-gray-400 text-xs sm:text-sm md:text-base mb-4 sm:mb-6 font-medium w-full text-center px-2">
-          Rwanda & African Artists Music Platform
+          Africa's sound. Worldwide.
         </p>
 
         {/* Connection Status Warning */}
@@ -232,7 +232,7 @@ export default function Loading() {
               <svg className="w-6 h-6 sm:w-8 sm:h-8 text-red-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 01-1.414-2.83m-1.414 5.658a9 9 0 01-2.167-9.238m7.071-7.071A9 9 0 0121 12c0 .428-.03.85-.086 1.268" />
               </svg>
-              <p className="text-red-200 font-semibold text-xs sm:text-sm">No Internet Connection</p>
+              <p className="text-red-200 font-semibold text-xs sm:text-sm">No internet connection</p>
               <p className="text-red-300 text-xs mt-1">Showing cached content from your last visit</p>
             </div>
 
@@ -240,7 +240,7 @@ export default function Loading() {
             {hasCachedContent && (
               <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-3 sm:p-4 backdrop-blur-sm max-h-48 sm:max-h-60 overflow-y-auto mx-auto">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-semibold text-xs sm:text-sm text-text-primary">Available Offline Content</h3>
+                  <h3 className="font-semibold text-xs sm:text-sm text-text-primary">Available offline content</h3>
                   <span className="text-xs text-gray-400">
                     {offlineData?.lastSyncTime ? `Last synced ${formatTimeAgo(offlineData.lastSyncTime)}` : ''}
                   </span>
@@ -267,7 +267,7 @@ export default function Loading() {
 
                   {offlineData?.trendingCreators && offlineData.trendingCreators.length > 0 && (
                     <div className="flex items-center gap-2 text-xs">
-                      <div className="w-2 h-2 bg-#FFB020 rounded-full flex-shrink-0"></div>
+                      <div className="w-2 h-2 bg-sun rounded-full flex-shrink-0"></div>
                       <span className="text-gray-300">
                         {offlineData.trendingCreators.length} Trending Artists
                       </span>
@@ -285,7 +285,7 @@ export default function Loading() {
                 </div>
 
                 <p className="text-gray-500 text-xs mt-3 pt-3 border-t border-gray-700">
-                  💡 Tip: You can browse cached content while offline. Changes will sync when you're back online.
+                  Tip: You can browse cached content while offline. Changes will sync when you're back online.
                 </p>
               </div>
             )}
@@ -305,7 +305,7 @@ export default function Loading() {
             <svg className="w-6 h-6 sm:w-8 sm:h-8 text-yellow-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <p className="text-yellow-200 font-semibold text-xs sm:text-sm">Slow Connection Detected</p>
+            <p className="text-yellow-200 font-semibold text-xs sm:text-sm">Slow connection detected</p>
             <p className="text-yellow-300 text-xs mt-1">Loading may take longer than usual. Please wait...</p>
           </div>
         )}
@@ -314,7 +314,7 @@ export default function Loading() {
         <div className="w-full max-w-[80vw] sm:max-w-64 mx-auto mb-3 sm:mb-4 px-4">
           <div className="h-2 bg-gray-800 rounded-full overflow-hidden shadow-inner">
             <div 
-              className="h-full bg-gradient-to-r from-primary via-primary-light to-#FFB020 rounded-full transition-all duration-300 ease-out"
+              className="h-full bg-primary rounded-full transition-all duration-300 ease-out"
               style={{ width: `${Math.min(loadingProgress, 100)}%` }}
             ></div>
           </div>
@@ -344,7 +344,7 @@ export default function Loading() {
                   )}
                   {preloadData.trendingCreators.length > 0 && (
                     <span className="flex items-center gap-1">
-                      <div className="w-2 h-2 bg-#FFB020 rounded-full"></div>
+                      <div className="w-2 h-2 bg-sun rounded-full"></div>
                       {preloadData.trendingCreators.length} Artists
                     </span>
                   )}
@@ -363,7 +363,7 @@ export default function Loading() {
           {[...Array(5)].map((_, i) => (
             <div
               key={i}
-              className="w-1 bg-gradient-to-t from-primary to-primary-light rounded-full animate-sound-wave"
+              className="w-1 bg-primary rounded-full animate-sound-wave"
               style={{
                 animationDelay: `${i * 0.1}s`,
                 height: `${20 + Math.random() * 80}%`

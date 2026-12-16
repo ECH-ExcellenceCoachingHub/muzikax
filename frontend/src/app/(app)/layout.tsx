@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "../../globals.css";
+// @ts-ignore Next.js processes this global CSS import directly.
+import "../globals.css";
 import ConditionalNavbar from "../../components/ConditionalNavbar";
 import { AuthProvider } from "../../contexts/AuthContext";
 import { AudioPlayerProvider } from "../../contexts/AudioPlayerContext";
@@ -10,8 +11,8 @@ import Footer from "../../components/Footer";
 import FloatingComponents from "../../components/FloatingComponents";
 
 export const metadata: Metadata = {
-  title: "MuzikaX - Rwanda's and Africa's Digital Music Ecosystem",
-  description: "Connecting Rwandan music creators with fans worldwide",
+  title: "MuzikaX: Africa's sound. Worldwide.",
+  description: "Connecting African music creators with fans worldwide",
   icons: {
     icon: [
       { url: '/favicon.ico' },
@@ -28,7 +29,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
-  themeColor: '#000000',
+  themeColor: '#0E0D0C',
 };
 
 export default function AppLayout({

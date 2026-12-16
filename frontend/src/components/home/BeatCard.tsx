@@ -32,7 +32,8 @@ export default function BeatCard({
 
   const formatPrice = (price?: number, currency?: string) => {
     if (!price) return t('free');
-    return `${currency || '$'}${price.toFixed(2)}`;
+    // Brand format: "RWF 20,000" (thousands separator, no .00)
+    return `${currency || 'RWF'} ${price.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
   };
 
   return (
@@ -51,7 +52,7 @@ export default function BeatCard({
         {beat.paymentType && (
           <span
             className={`absolute top-2 left-2 px-2 py-0.5 text-[10px] font-bold rounded-full ${
-              beat.paymentType === 'paid' ? 'bg-primary text-black' : 'bg-[#10B981] text-white'
+              beat.paymentType === 'paid' ? 'bg-primary text-on-flame' : 'bg-sun text-on-flame'
             }`}
           >
             {beat.paymentType === 'paid' ? formatPrice(beat.price, beat.currency) : t('free')}

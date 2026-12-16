@@ -48,9 +48,10 @@ export default function LanguageModal() {
   if (!mounted || !isVisible) return null;
 
   const options: { code: 'en' | 'rw' | 'sw'; label: string; region: string }[] = [
-    { code: 'en', label: t('english') || 'English', region: t('unitedKingdom') || 'United Kingdom' },
-    { code: 'rw', label: t('kinyarwanda') || 'Kinyarwanda', region: t('rwanda') || 'Rwanda' },
-    { code: 'sw', label: t('kiswahili') || 'Kiswahili', region: t('tanzaniaKenya') || 'Tanzania/Kenya' },
+    // Native names, per the brand guidelines (no flags, no countries)
+    { code: 'en', label: 'English', region: '' },
+    { code: 'rw', label: 'Ikinyarwanda', region: '' },
+    { code: 'sw', label: 'Kiswahili', region: '' },
   ];
 
   return (
@@ -65,8 +66,8 @@ export default function LanguageModal() {
         aria-modal="true"
       >
         <div className="px-6 py-4 border-b border-border-light flex items-center justify-between">
-          <h2 className="text-base font-semibold text-text-primary">
-            {t('selectLanguage') || 'Select Language'}
+          <h2 className="text-base font-semibold text-text-primary font-sans">
+            {t('selectLanguage') || 'Select language'}
           </h2>
           <button
             onClick={() => setIsVisible(false)}
@@ -80,7 +81,7 @@ export default function LanguageModal() {
         </div>
 
         <div className="p-3 space-y-1.5">
-          {options.map(({ code, label, region }) => {
+          {options.map(({ code, label }) => {
             const selected = language === code;
             return (
               <button
@@ -99,14 +100,13 @@ export default function LanguageModal() {
                 <div className="flex items-center gap-3.5">
                   <span
                     className={`w-10 h-10 rounded-lg flex items-center justify-center text-xs font-bold tracking-wide uppercase ${
-                      selected ? 'bg-primary text-black' : 'bg-surface-overlay text-text-secondary'
+                      selected ? 'bg-primary text-on-flame' : 'bg-surface-overlay text-text-secondary'
                     }`}
                   >
                     {code}
                   </span>
                   <div className="flex flex-col items-start">
                     <span className="text-[15px] font-semibold text-text-primary">{label}</span>
-                    <span className="text-xs text-text-muted">{region}</span>
                   </div>
                 </div>
                 {selected && (

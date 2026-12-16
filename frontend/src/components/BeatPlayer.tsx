@@ -87,7 +87,7 @@ const BeatPlayer = ({ className = '' }: BeatPlayerProps) => {
   if (!currentTrack || !isBeat) return null
 
   return (
-    <div className={`fixed bottom-4 right-4 w-[380px] rounded-2xl bg-gradient-to-br from-gray-900 to-black backdrop-blur-xl border border-primary/30 shadow-2xl shadow-primary/20 z-50 animate-[fadeInUp_0.3s_ease-out] ${className}`}>
+    <div className={`fixed bottom-4 right-4 w-[380px] rounded-2xl bg-gradient-to-br from-gray-900 to-black backdrop-blur-xl border border-primary/30 shadow-2xl  z-50 animate-[fadeInUp_0.3s_ease-out] ${className}`}>
       {/* Beat-specific header */}
       <div className="px-4 py-3 border-b border-gray-800/50">
         <div className="flex items-center justify-between">
@@ -113,7 +113,7 @@ const BeatPlayer = ({ className = '' }: BeatPlayerProps) => {
                   <span className="text-blue-400 text-xs font-semibold whitespace-nowrap">• {t('free')}</span>
                 )}
                 {currentTrack.paymentType === 'paid' && currentTrack.price && (
-                  <span className="text-yellow-400 text-xs font-semibold whitespace-nowrap">• {currentTrack.price.toLocaleString()} RWF</span>
+                  <span className="text-yellow-400 text-xs font-semibold whitespace-nowrap">• RWF {currentTrack.price.toLocaleString('en-US')}</span>
                 )}
               </div>
             </div>
@@ -138,7 +138,7 @@ const BeatPlayer = ({ className = '' }: BeatPlayerProps) => {
           className="h-1.5 w-full bg-gray-800 rounded-full cursor-pointer group"
         >
           <div
-            className="h-full bg-gradient-to-r from-primary to-primary-light rounded-full transition-all group-hover:h-2"
+            className="h-full bg-primary rounded-full transition-all group-hover:h-2"
             style={{ width: `${(progress / duration) * 100 || 0}%` }}
           />
         </div>
@@ -161,7 +161,7 @@ const BeatPlayer = ({ className = '' }: BeatPlayerProps) => {
           {/* Play/Pause */}
           <button
             onClick={togglePlayPause}
-            className="w-12 h-12 rounded-full bg-gradient-to-r from-primary to-primary-light flex items-center justify-center text-white hover:scale-105 transition-transform shadow-lg"
+            className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-flame hover:scale-105 transition-transform shadow-lg"
           >
             {isPlaying ? (
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
@@ -227,7 +227,7 @@ const BeatPlayer = ({ className = '' }: BeatPlayerProps) => {
               (() => {
                 const paymentType = currentTrack.paymentType || 'free';
                 return paymentType === 'paid'
-                  ? 'btn-primary text-white'
+                  ? 'btn-primary text-on-flame'
                   : 'btn-secondary text-white';
               })()
             }`}
@@ -239,7 +239,7 @@ const BeatPlayer = ({ className = '' }: BeatPlayerProps) => {
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                   </svg>
-                  <span className="text-xs font-medium">Buy Now</span>
+                  <span className="text-xs font-medium">Buy now</span>
                 </>
               ) : (
                 <>

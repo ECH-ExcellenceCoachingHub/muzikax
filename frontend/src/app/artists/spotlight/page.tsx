@@ -56,7 +56,7 @@ export default function ArtistSpotlightPage() {
           answer: "Focus on authenticity over trends. Your unique perspective is your greatest asset. Invest in developing your craft consistently rather than chasing viral moments. Build genuine relationships with your audience—they're your foundation for sustainable success. And never stop learning, both about music and the business side of the industry."
         }
       ],
-      imageUrl: "/placeholder-artist-1.jpg",
+      imageUrl: "/brand/avatar-placeholder.svg",
       socialLinks: {
         instagram: "https://instagram.com/brucemelody",
         twitter: "https://twitter.com/brucemelody",
@@ -94,7 +94,7 @@ export default function ArtistSpotlightPage() {
           answer: "I'm working on expanding beyond just music—fashion collaborations, acting opportunities, and eventually launching my own record label to support emerging talent. But the music always comes first. I'm currently in the studio working on my most personal project yet, exploring themes of growth, legacy, and what it means to represent Rwanda on the global stage."
         }
       ],
-      imageUrl: "/placeholder-artist-2.jpg",
+      imageUrl: "/brand/avatar-placeholder.svg",
       socialLinks: {
         instagram: "https://instagram.com/iamkingjames",
         twitter: "https://twitter.com/iamkingjames",
@@ -132,7 +132,7 @@ export default function ArtistSpotlightPage() {
           answer: "I want to be remembered as someone who opened doors for the next generation of female artists. Beyond the music, I hope my journey shows young Rwandan women that they can be bold, ambitious, and successful while staying true to themselves. Success isn't about fitting into predefined boxes—it's about creating your own path and inspiring others to do the same."
         }
       ],
-      imageUrl: "/placeholder-artist-3.jpg",
+      imageUrl: "/brand/avatar-placeholder.svg",
       socialLinks: {
         instagram: "https://instagram.com/miss_shanel",
         twitter: "https://twitter.com/miss_shanel",
@@ -147,12 +147,12 @@ export default function ArtistSpotlightPage() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-16">
+      <div className="bg-primary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Artist Spotlight</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Artist spotlight</h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
-              In-depth interviews and stories from Rwanda's most influential music creators
+              In-depth interviews and stories from rwanda's most influential music creators
             </p>
           </div>
         </div>
@@ -167,7 +167,7 @@ export default function ArtistSpotlightPage() {
               onClick={() => setActiveArtist(artist.id)}
               className={`px-6 py-3 rounded-full font-medium transition-all ${
                 selectedArtist.id === artist.id
-                  ? "bg-primary text-white"
+                  ? "bg-primary text-on-flame"
                   : "bg-gray-800 text-gray-300 hover:bg-gray-700"
               }`}
             >
@@ -181,7 +181,7 @@ export default function ArtistSpotlightPage() {
           <div className="lg:col-span-1">
             <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-6 border border-gray-700 sticky top-24">
               <div className="text-center mb-6">
-                <div className="w-32 h-32 bg-gradient-to-br from-primary to-primary-light rounded-full mx-auto mb-4 flex items-center justify-center">
+                <div className="w-32 h-32 bg-primary rounded-full mx-auto mb-4 flex items-center justify-center">
                   <span className="text-4xl font-bold text-white">
                     {selectedArtist.name.split(' ').map(n => n[0]).join('')}
                   </span>
@@ -236,16 +236,16 @@ export default function ArtistSpotlightPage() {
           {/* Interview Content */}
           <div className="lg:col-span-2">
             <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
-              <h2 className="text-3xl font-bold mb-6 text-text-primary">Artist Biography</h2>
+              <h2 className="text-3xl font-bold mb-6 text-text-primary">Artist biography</h2>
               <p className="text-gray-300 mb-8 leading-relaxed text-lg">
                 {selectedArtist.bio}
               </p>
 
-              <h2 className="text-3xl font-bold mb-6 text-text-primary">Exclusive Interview</h2>
+              <h2 className="text-3xl font-bold mb-6 text-text-primary">Exclusive interview</h2>
               <div className="space-y-8">
                 {selectedArtist.interview.map((qa, index) => (
                   <div key={index} className="border-l-4 border-primary pl-6">
-                    <h3 className="text-xl font-semibold mb-3 text-text-primary">{qa.question}</h3>
+                    <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">{qa.question}</h3>
                     <p className="text-gray-300 leading-relaxed">{qa.answer}</p>
                   </div>
                 ))}
@@ -254,15 +254,15 @@ export default function ArtistSpotlightPage() {
               {/* Call to Action */}
               <div className="mt-12 pt-8 border-t border-gray-700">
                 <div className="bg-gradient-to-r from-primary/10 to-primary-light/10 rounded-xl p-6 text-center">
-                  <h3 className="text-xl font-bold mb-3 text-text-primary">Listen to Their Music</h3>
+                  <h3 className="text-xl font-bold mb-3 text-text-primary font-display">Listen to their music</h3>
                   <p className="text-gray-300 mb-4">
                     Experience {selectedArtist.name}'s artistry through their latest releases
                   </p>
                   <Link 
                     href={`/artists/${selectedArtist.id}`}
-                    className="inline-block bg-gradient-to-r from-primary to-primary-light text-white px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all"
+                    className="inline-block bg-primary text-on-flame px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all"
                   >
-                    Explore Artist Profile
+                    Explore artist profile
                   </Link>
                 </div>
               </div>

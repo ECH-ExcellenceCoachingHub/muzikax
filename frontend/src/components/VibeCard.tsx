@@ -58,8 +58,8 @@ const VibeCard: React.FC<VibeCardProps> = ({ vibe }) => {
               </div>
             )}
             {vibe.postType !== 'text' && (
-              <div className="absolute -bottom-1 -right-1 bg-primary text-white text-[10px] p-1 rounded-full border border-background-deep">
-                {vibe.postType === 'image' ? '📸' : vibe.postType === 'video' ? '🎥' : '🎵'}
+              <div className="absolute -bottom-1 -right-1 bg-primary text-on-flame text-[10px] p-1 rounded-full border border-background-deep">
+                {vibe.postType === 'image' ? '' : vibe.postType === 'video' ? '' : ''}
               </div>
             )}
           </div>
@@ -67,7 +67,7 @@ const VibeCard: React.FC<VibeCardProps> = ({ vibe }) => {
             <h3 className="font-semibold text-sm truncate group-hover:text-primary transition-colors duration-300 text-text-primary">
               {vibe.userName}
             </h3>
-            <p className="text-[10px] text-text-muted uppercase tracking-wider">Community Vibe</p>
+            <p className="text-[10px] text-text-muted uppercase tracking-wider">Community vibe</p>
           </div>
         </div>
 
@@ -108,12 +108,12 @@ const VibeCard: React.FC<VibeCardProps> = ({ vibe }) => {
                     </div>
                   ) : (
                     <div className="w-full h-full bg-surface flex items-center justify-center">
-                      <span className="text-4xl">🎥</span>
+                      <span className="text-4xl"></span>
                     </div>
                   )}
                   {/* Play icon overlay for videos */}
                   <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/40 transition-colors">
-                    <div className="w-10 h-10 rounded-full btn-primary flex items-center justify-center text-white transform group-hover:scale-110 transition-transform">
+                    <div className="w-10 h-10 rounded-full btn-primary flex items-center justify-center text-on-flame transform group-hover:scale-110 transition-transform">
                       <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
                         <path d="M8 5v14l11-7z" />
                       </svg>
@@ -130,7 +130,7 @@ const VibeCard: React.FC<VibeCardProps> = ({ vibe }) => {
                   <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
                 </svg>
               </div>
-              <span className="text-xs text-text-secondary">Voice Note</span>
+              <span className="text-xs text-text-secondary">Voice note</span>
             </div>
           ) : null}
           <p className="text-text-secondary text-sm line-clamp-3 leading-relaxed italic">

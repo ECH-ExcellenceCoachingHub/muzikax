@@ -5,10 +5,10 @@ import Link from "next/link";
 export default function TestStylePage() {
   return (
     <div className="min-h-screen text-foreground p-8 bg-background">
-      <h1 className="text-3xl font-bold mb-4 text-text-primary">Style Test Page</h1>
+      <h1 className="text-3xl font-bold mb-4 text-text-primary">Style test page</h1>
       <p className="mb-4">This page tests if Tailwind styles are working correctly.</p>
       
-      <div className="bg-primary text-white p-4 rounded-lg mb-4">
+      <div className="bg-primary text-on-flame p-4 rounded-lg mb-4">
         This should have a primary background color
       </div>
       
@@ -22,7 +22,7 @@ export default function TestStylePage() {
       
       <div className="mt-8">
         <Link href="/" className="text-primary hover:underline">
-          Back to Home
+          Back to home
         </Link>
       </div>
     </div>

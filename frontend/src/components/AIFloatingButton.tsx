@@ -55,7 +55,7 @@ export default function AIFloatingButton() {
           onClick={handleAIClick}
           onMouseEnter={() => setShowTooltip(true)}
           onMouseLeave={() => setShowTooltip(false)}
-          className="w-12 h-12 btn-primary rounded-full shadow-xl flex items-center justify-center text-white hover:shadow-2xl transition-all duration-300 transform hover:scale-105 relative group"
+          className="w-12 h-12 btn-primary rounded-full shadow-xl flex items-center justify-center text-on-flame hover:shadow-2xl transition-all duration-300 transform hover:scale-105 relative group"
           aria-label="AI Assistant"
         >
           {/* Main button content */}
@@ -74,7 +74,7 @@ export default function AIFloatingButton() {
         {/* Tooltip */}
         {showTooltip && (
           <div className="absolute bottom-full right-0 mb-3 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg shadow-lg whitespace-nowrap animate-fadeIn">
-            AI Assistant
+            AI assistant
             <div className="absolute top-full right-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-gray-900"></div>
           </div>
         )}
@@ -101,7 +101,7 @@ export default function AIFloatingButton() {
                     <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
                   </svg>
                 </div>
-                <span className="text-sm font-medium">Chat Now</span>
+                <span className="text-sm font-medium">Chat now</span>
               </button>
             </div>
 
@@ -121,7 +121,7 @@ export default function AIFloatingButton() {
                     <path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z" />
                   </svg>
                 </div>
-                <span className="text-sm font-medium">FAQ Help</span>
+                <span className="text-sm font-medium">FAQ help</span>
               </button>
             </div>
 

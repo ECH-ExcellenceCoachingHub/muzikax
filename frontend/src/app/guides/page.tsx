@@ -171,10 +171,10 @@ Proper tagging, consistent naming conventions, and organized project files strea
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-16">
+      <div className="bg-primary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Music Guides & Resources</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Music guides & resources</h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Expert guides to help you discover, create, and share music more effectively
             </p>
@@ -191,7 +191,7 @@ Proper tagging, consistent naming conventions, and organized project files strea
               onClick={() => setActiveCategory(category)}
               className={`px-6 py-2 rounded-full font-medium transition-all ${
                 activeCategory === category
-                  ? "bg-primary text-white"
+                  ? "bg-primary text-on-flame"
                   : "bg-gray-800 text-gray-300 hover:bg-gray-700"
               }`}
             >
@@ -278,11 +278,11 @@ Proper tagging, consistent naming conventions, and organized project files strea
 
               {selectedGuide.steps && (
                 <div className="mt-8">
-                  <h3 className="text-xl font-bold mb-4 text-text-primary">Key Steps:</h3>
+                  <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Key Steps:</h3>
                   <ol className="space-y-3">
                     {selectedGuide.steps.map((step, index) => (
                       <li key={index} className="flex items-start">
-                        <span className="flex-shrink-0 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm mr-3 mt-1">
+                        <span className="flex-shrink-0 w-8 h-8 bg-primary rounded-full flex items-center justify-center text-on-flame font-bold text-sm mr-3 mt-1">
                           {index + 1}
                         </span>
                         <span className="text-gray-300 pt-1">{step}</span>
@@ -294,7 +294,7 @@ Proper tagging, consistent naming conventions, and organized project files strea
 
               {selectedGuide.tips && (
                 <div className="mt-8">
-                  <h3 className="text-xl font-bold mb-4 text-text-primary">Pro Tips:</h3>
+                  <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Pro Tips:</h3>
                   <ul className="space-y-2">
                     {selectedGuide.tips.map((tip, index) => (
                       <li key={index} className="flex items-start">
@@ -309,11 +309,11 @@ Proper tagging, consistent naming conventions, and organized project files strea
               {/* Related Actions */}
               <div className="mt-12 pt-8 border-t border-gray-700">
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <button className="flex-1 bg-gradient-to-r from-primary to-primary-light text-white px-6 py-3 rounded-lg font-semibold hover:from-primary hover:to-primary-light transition-all">
-                    Save Guide for Later
+                  <button className="flex-1 bg-primary text-on-flame px-6 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all">
+                    Save guide for later
                   </button>
                   <button className="flex-1 border border-gray-600 text-gray-300 px-6 py-3 rounded-lg font-semibold hover:bg-gray-700/50 transition-colors">
-                    Share This Guide
+                    Share this guide
                   </button>
                 </div>
               </div>
@@ -323,21 +323,21 @@ Proper tagging, consistent naming conventions, and organized project files strea
 
         {/* Additional Resources */}
         <div className="mt-16 bg-gradient-to-r from-primary/10 to-primary-light/10 rounded-xl p-8 border border-primary/20">
-          <h2 className="text-2xl font-bold mb-4 text-center text-text-primary">Additional Learning Resources</h2>
+          <h2 className="text-2xl font-bold mb-4 text-center text-text-primary">Additional learning resources</h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="text-center">
-              <div className="text-4xl mb-3">🎓</div>
-              <h3 className="font-semibold mb-2 text-text-primary">Video Tutorials</h3>
+              <div className="text-4xl mb-3"></div>
+              <h3 className="font-semibold mb-2 text-text-primary">Video tutorials</h3>
               <p className="text-gray-400 text-sm">Step-by-step visual guides for hands-on learning</p>
             </div>
             <div className="text-center">
-              <div className="text-4xl mb-3">📚</div>
-              <h3 className="font-semibold mb-2 text-text-primary">Industry Reports</h3>
+              <div className="text-4xl mb-3"></div>
+              <h3 className="font-semibold mb-2 text-text-primary">Industry reports</h3>
               <p className="text-gray-400 text-sm">Latest trends and insights from music industry experts</p>
             </div>
             <div className="text-center">
-              <div className="text-4xl mb-3">💬</div>
-              <h3 className="font-semibold mb-2 text-text-primary">Community Forums</h3>
+              <div className="text-4xl mb-3"></div>
+              <h3 className="font-semibold mb-2 text-text-primary">Community forums</h3>
               <p className="text-gray-400 text-sm">Connect with other creators and share experiences</p>
             </div>
           </div>

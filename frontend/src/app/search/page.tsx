@@ -95,41 +95,41 @@ function SearchResultsContent() {
   
   // Genre list for filtering with colors and icons
   const genres = [
-    { id: 'afrobeat', name: 'Afrobeat', color: 'from-green-500 to-emerald-700', icon: '🎵' },
-    { id: 'amapiano', name: 'Amapiano', color: 'from-purple-600 to-indigo-800', icon: '🎹' },
-    { id: 'hiphop', name: 'Hip Hop', color: 'from-orange-500 to-red-700', icon: '🎤' },
-    { id: 'rnb', name: 'R&B', color: 'from-pink-500 to-rose-700', icon: '💜' },
-    { id: 'afropop', name: 'Afropop', color: 'from-yellow-500 to-orange-600', icon: '⭐' },
-    { id: 'gospel', name: 'Gospel', color: 'from-blue-500 to-cyan-700', icon: '✨' },
-    { id: 'traditional', name: 'Traditional', color: 'from-amber-600 to-yellow-800', icon: '🥁' },
-    { id: 'dancehall', name: 'Dancehall', color: 'from-red-500 to-pink-700', icon: '💃' },
-    { id: 'reggae', name: 'Reggae', color: 'from-green-600 to-lime-700', icon: '🌴' },
-    { id: 'pop', name: 'Pop', color: 'from-fuchsia-500 to-purple-700', icon: '🎸' },
-    { id: 'electronic', name: 'Electronic', color: 'from-cyan-500 to-blue-700', icon: '⚡' },
-    { id: 'house', name: 'House', color: 'from-violet-500 to-purple-800', icon: '🏠' },
-    { id: 'jazz', name: 'Jazz', color: 'from-amber-500 to-orange-700', icon: '🎺' },
-    { id: 'soul', name: 'Soul', color: 'from-rose-500 to-red-700', icon: '❤️' },
-    { id: 'rock', name: 'Rock', color: 'from-gray-600 to-slate-800', icon: '🎸' },
-    { id: 'drill', name: 'Drill', color: 'from-slate-600 to-zinc-800', icon: '🔥' },
-    { id: 'trap', name: 'Trap', color: 'from-indigo-600 to-blue-900', icon: '🎧' },
-    { id: 'lofi', name: 'Lo-Fi', color: 'from-teal-500 to-emerald-700', icon: '☕' },
-    { id: 'ambient', name: 'Ambient', color: 'from-sky-500 to-blue-800', icon: '🌊' }
+    { id: 'afrobeat', name: 'Afrobeat', color: 'from-green-500 to-emerald-700', icon: '' },
+    { id: 'amapiano', name: 'Amapiano', color: 'from-purple-600 to-indigo-800', icon: '' },
+    { id: 'hiphop', name: 'Hip Hop', color: 'from-orange-500 to-red-700', icon: '' },
+    { id: 'rnb', name: 'R&B', color: 'from-pink-500 to-rose-700', icon: '' },
+    { id: 'afropop', name: 'Afropop', color: 'from-yellow-500 to-orange-600', icon: '' },
+    { id: 'gospel', name: 'Gospel', color: 'from-blue-500 to-cyan-700', icon: '' },
+    { id: 'traditional', name: 'Traditional', color: 'from-amber-600 to-yellow-800', icon: '' },
+    { id: 'dancehall', name: 'Dancehall', color: 'from-red-500 to-pink-700', icon: '' },
+    { id: 'reggae', name: 'Reggae', color: 'from-green-600 to-lime-700', icon: '' },
+    { id: 'pop', name: 'Pop', color: 'from-fuchsia-500 to-purple-700', icon: '' },
+    { id: 'electronic', name: 'Electronic', color: 'from-cyan-500 to-blue-700', icon: '' },
+    { id: 'house', name: 'House', color: 'from-violet-500 to-purple-800', icon: '' },
+    { id: 'jazz', name: 'Jazz', color: 'from-amber-500 to-orange-700', icon: '' },
+    { id: 'soul', name: 'Soul', color: 'from-rose-500 to-red-700', icon: '' },
+    { id: 'rock', name: 'Rock', color: 'from-gray-600 to-slate-800', icon: '' },
+    { id: 'drill', name: 'Drill', color: 'from-slate-600 to-zinc-800', icon: '' },
+    { id: 'trap', name: 'Trap', color: 'from-indigo-600 to-blue-900', icon: '' },
+    { id: 'lofi', name: 'Lo-Fi', color: 'from-teal-500 to-emerald-700', icon: '' },
+    { id: 'ambient', name: 'Ambient', color: 'from-sky-500 to-blue-800', icon: '' }
   ]
 
   // Browse categories for empty state (Spotify-style)
   const browseCategories = [
-    { id: 'trending', name: 'Trending Now', color: 'from-primary to-primary-light', description: 'Hot tracks right now' },
-    { id: 'new-releases', name: 'New Releases', color: 'from-purple-600 to-pink-600', description: 'Fresh drops this week' },
-    { id: 'charts', name: 'Top Charts', color: 'from-blue-600 to-cyan-500', description: 'Most played songs' },
-    { id: 'playlists', name: 'Curated Playlists', color: 'from-green-500 to-emerald-600', description: 'Handpicked collections' },
-    { id: 'artists', name: 'Featured Artists', color: 'from-orange-500 to-red-600', description: 'Spotlight on creators' },
-    { id: 'albums', name: 'Popular Albums', color: 'from-indigo-600 to-purple-700', description: 'Full album experiences' },
-    { id: 'beats', name: 'Beats & Instrumentals', color: 'from-pink-500 to-rose-600', description: 'Producer specials' },
-    { id: 'mixes', name: 'DJ Mixes', color: 'from-yellow-500 to-orange-600', description: 'Extended mixes' },
-    { id: 'local', name: 'Local Favorites', color: 'from-teal-500 to-cyan-600', description: 'Rwanda\'s finest' },
+    { id: 'trending', name: 'Trending now', color: 'from-primary to-primary-light', description: 'Hot tracks right now' },
+    { id: 'new-releases', name: 'New releases', color: 'from-purple-600 to-pink-600', description: 'Fresh drops this week' },
+    { id: 'charts', name: 'Top charts', color: 'from-blue-600 to-cyan-500', description: 'Most played songs' },
+    { id: 'playlists', name: 'Curated playlists', color: 'from-green-500 to-emerald-600', description: 'Handpicked collections' },
+    { id: 'artists', name: 'Featured artists', color: 'from-orange-500 to-red-600', description: 'Spotlight on creators' },
+    { id: 'albums', name: 'Popular albums', color: 'from-indigo-600 to-purple-700', description: 'Full album experiences' },
+    { id: 'beats', name: 'Beats & instrumentals', color: 'from-pink-500 to-rose-600', description: 'Producer specials' },
+    { id: 'mixes', name: 'DJ mixes', color: 'from-yellow-500 to-orange-600', description: 'Extended mixes' },
+    { id: 'local', name: 'Local favorites', color: 'from-teal-500 to-cyan-600', description: 'From Kigali and beyond' },
     { id: 'international', name: 'International', color: 'from-violet-600 to-fuchsia-700', description: 'Global sounds' },
     { id: 'workout', name: 'Workout', color: 'from-red-600 to-orange-600', description: 'High energy tracks' },
-    { id: 'chill', name: 'Chill Vibes', color: 'from-blue-500 to-indigo-600', description: 'Relaxing tunes' }
+    { id: 'chill', name: 'Chill vibes', color: 'from-blue-500 to-indigo-600', description: 'Relaxing tunes' }
   ]
   
   // Fetch search results from API
@@ -254,7 +254,7 @@ function SearchResultsContent() {
               <FaArrowLeft className="w-5 h-5" />
             </button>
             <div className="flex-1">
-              <h1 className="text-lg font-black text-text-primary">Search</h1>
+              <h1 className="text-lg font-black text-text-primary font-sans">Search</h1>
               <p className="text-xs text-gray-400">Find music & artists</p>
             </div>
           </div>
@@ -290,7 +290,7 @@ function SearchResultsContent() {
                 </div>
                 <button 
                   type="submit"
-                  className="absolute right-2 top-1/2 transform -translate-y-1/2 px-6 py-2 bg-gradient-to-r from-primary to-primary-light hover:from-primary/90 hover:to-primary-light/90 text-white rounded-xl text-sm font-bold transition-all shadow-lg hover:shadow-xl hover:scale-105"
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2 px-6 py-2 bg-primary hover:from-primary/90 hover:to-primary-light/90 text-on-flame rounded-full text-sm font-bold transition-all shadow-lg hover:shadow-xl hover:scale-105"
                 >
                   {t('search')}
                 </button>
@@ -303,7 +303,7 @@ function SearchResultsContent() {
                 <button
                   className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                     selectedGenre === null
-                      ? 'bg-primary text-white'
+                      ? 'bg-primary text-on-flame'
                       : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50'
                   }`}
                   onClick={() => setSelectedGenre(null)}
@@ -316,7 +316,7 @@ function SearchResultsContent() {
                     key={genre.id}
                     className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                       selectedGenre === genre.id
-                        ? 'bg-primary text-white'
+                        ? 'bg-primary text-on-flame'
                         : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50'
                     }`}
                     onClick={() => setSelectedGenre(genre.id)}
@@ -354,7 +354,7 @@ function SearchResultsContent() {
                             key={genre.id}
                             className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                               selectedGenre === genre.id
-                                ? 'bg-primary text-white'
+                                ? 'bg-primary text-on-flame'
                                 : 'bg-gray-700/50 text-gray-300 hover:bg-gray-600/50'
                             }`}
                             onClick={() => {
@@ -393,7 +393,7 @@ function SearchResultsContent() {
                 </div>
                 <button 
                   type="submit"
-                  className="absolute right-2 top-1/2 transform -translate-y-1/2 px-4 py-1.5 bg-gradient-to-r from-primary to-primary-light text-white rounded-lg text-xs font-bold transition-all shadow-md active:scale-95"
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2 px-4 py-1.5 bg-primary text-on-flame rounded-full text-xs font-bold transition-all shadow-md active:scale-95"
                 >
                   {t('search')}
                 </button>
@@ -407,7 +407,7 @@ function SearchResultsContent() {
               <button
                 className={`flex-shrink-0 px-3 py-2 rounded-full text-xs font-medium transition-all ${
                   selectedGenre === null
-                    ? 'bg-gradient-to-r from-primary to-primary-light text-white shadow-md'
+                    ? 'bg-primary text-on-flame shadow-md'
                     : 'bg-gray-800/60 text-gray-300 border border-gray-700'
                 }`}
                 onClick={() => setSelectedGenre(null)}
@@ -420,12 +420,11 @@ function SearchResultsContent() {
                   key={genre.id}
                   className={`flex-shrink-0 px-3 py-2 rounded-full text-xs font-medium transition-all flex items-center gap-1 ${
                     selectedGenre === genre.id
-                      ? 'bg-gradient-to-r from-primary to-primary-light text-white shadow-md'
+                      ? 'bg-primary text-on-flame shadow-md'
                       : 'bg-gray-800/60 text-gray-300 border border-gray-700'
                   }`}
                   onClick={() => setSelectedGenre(genre.id)}
                 >
-                  <span>{genre.icon}</span>
                   <span>{genre.name}</span>
                 </button>
               ))}
@@ -519,9 +518,9 @@ function SearchResultsContent() {
               <p className="mt-2 text-gray-400">{error}</p>
               <button 
                 onClick={() => fetchSearchResults(query)}
-                className="mt-4 px-4 py-2 bg-primary hover:bg-primary/80 text-white rounded-full text-sm font-medium transition-colors"
+                className="mt-4 px-4 py-2 bg-primary hover:bg-primary/80 text-on-flame rounded-full text-sm font-medium transition-colors"
               >
-                Try Again
+                Try again
               </button>
             </div>
           ) : searchQuery ? (
@@ -567,7 +566,7 @@ function SearchResultsContent() {
                         {/* Cover Image */}
                         <div className="relative flex-shrink-0">
                           <img 
-                            src={track.coverImage || '/placeholder-track.png'} 
+                            src={track.coverImage || '/brand/cover-placeholder.svg'} 
                             alt={track.title} 
                             className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover shadow-lg group-hover:shadow-xl transition-shadow"
                           />
@@ -582,8 +581,8 @@ function SearchResultsContent() {
                           {/* Payment type indicator for beats */}
                           {track.type === 'beat' && track.paymentType === 'paid' && (
                             <div className="absolute -bottom-2 -right-2">
-                              <span className="px-2 py-1 text-[10px] font-bold rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white shadow-lg">
-                                {track.price?.toLocaleString()} RWF
+                              <span className="px-2 py-1 text-[10px] font-bold rounded-full bg-primary text-on-flame shadow-lg">
+                                RWF {track.price?.toLocaleString('en-US')}
                               </span>
                             </div>
                           )}
@@ -626,16 +625,16 @@ function SearchResultsContent() {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
                       </div>
-                      <h3 className="text-xl font-bold mb-2 text-text-primary">No tracks found</h3>
+                      <h3 className="text-xl font-bold mb-2 text-text-primary font-display">No tracks found</h3>
                       <p className="text-gray-400 mb-4">Try adjusting your search or browse categories below</p>
                       <button 
                         onClick={() => {
                           setSearchQuery('');
                           setSelectedGenre(null);
                         }}
-                        className="px-6 py-2 bg-gradient-to-r from-primary to-primary-light text-white rounded-full font-medium hover:shadow-lg transition-all"
+                        className="px-6 py-2 bg-primary text-on-flame rounded-full font-medium hover:shadow-lg transition-all"
                       >
-                        Browse All
+                        Browse all
                       </button>
                     </div>
                   )}
@@ -658,12 +657,12 @@ function SearchResultsContent() {
                         <div className="relative flex flex-col items-center text-center">
                           <div className="relative mb-3">
                             <img 
-                              src={artist.avatar || '/placeholder-avatar.png'} 
+                              src={artist.avatar || '/brand/avatar-placeholder.svg'} 
                               alt={artist.name} 
                               className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover mx-auto ring-2 ring-transparent group-hover:ring-primary-light transition-all duration-300"
                             />
                             {artist.verified && (
-                              <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-gradient-to-r from-primary to-primary-light border-2 border-gray-900 flex items-center justify-center shadow-lg">
+                              <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary border-2 border-gray-900 flex items-center justify-center shadow-lg">
                                 <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"></path>
                                 </svg>
@@ -686,7 +685,7 @@ function SearchResultsContent() {
                             disabled={!isAuthenticated}
                             className={`mt-auto w-full px-3 py-2 rounded-full text-xs font-medium transition-all duration-300 ${
                               following[artist._id || artist.id || ''] 
-                                ? 'bg-gradient-to-r from-primary to-primary-light text-white shadow-lg' 
+                                ? 'bg-primary text-on-flame shadow-lg' 
                                 : isAuthenticated
                                   ? 'bg-transparent border-2 border-primary-light text-primary-light hover:bg-primary-light hover:text-gray-900 hover:shadow-lg'
                                   : 'bg-gray-700 text-gray-400 cursor-not-allowed'
@@ -708,16 +707,16 @@ function SearchResultsContent() {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                         </svg>
                       </div>
-                      <h3 className="text-xl font-bold mb-2 text-text-primary">No artists found</h3>
+                      <h3 className="text-xl font-bold mb-2 text-text-primary font-display">No artists found</h3>
                       <p className="text-gray-400 mb-4">Try adjusting your search or browse categories below</p>
                       <button 
                         onClick={() => {
                           setSearchQuery('');
                           setSelectedGenre(null);
                         }}
-                        className="px-6 py-2 bg-gradient-to-r from-primary to-primary-light text-white rounded-full font-medium hover:shadow-lg transition-all"
+                        className="px-6 py-2 bg-primary text-on-flame rounded-full font-medium hover:shadow-lg transition-all"
                       >
-                        Browse All
+                        Browse all
                       </button>
                     </div>
                   )}
@@ -738,14 +737,14 @@ function SearchResultsContent() {
                       >
                         <div className="relative aspect-square overflow-hidden">
                           <img 
-                            src={album.coverImage || '/placeholder-album.png'} 
+                            src={album.coverImage || '/brand/cover-placeholder.svg'} 
                             alt={album.title} 
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                           />
                           {/* Play overlay */}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
                             <button 
-                              className="w-12 h-12 rounded-full bg-gradient-to-r from-primary to-primary-light flex items-center justify-center text-white shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:scale-110"
+                              className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-flame shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:scale-110"
                             >
                               <svg className="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
                                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd"></path>
@@ -776,16 +775,16 @@ function SearchResultsContent() {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
                         </svg>
                       </div>
-                      <h3 className="text-xl font-bold mb-2 text-text-primary">No albums found</h3>
+                      <h3 className="text-xl font-bold mb-2 text-text-primary font-display">No albums found</h3>
                       <p className="text-gray-400 mb-4">Try adjusting your search or browse categories below</p>
                       <button 
                         onClick={() => {
                           setSearchQuery('');
                           setSelectedGenre(null);
                         }}
-                        className="px-6 py-2 bg-gradient-to-r from-primary to-primary-light text-white rounded-full font-medium hover:shadow-lg transition-all"
+                        className="px-6 py-2 bg-primary text-on-flame rounded-full font-medium hover:shadow-lg transition-all"
                       >
-                        Browse All
+                        Browse all
                       </button>
                     </div>
                   )}
@@ -810,7 +809,7 @@ function SearchResultsContent() {
                               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                             />
                           ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                            <div className="w-full h-full bg-primary flex items-center justify-center">
                               <svg className="w-16 h-16 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
                               </svg>
@@ -819,7 +818,7 @@ function SearchResultsContent() {
                           
                           {/* Play Overlay */}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-4">
-                            <button className="w-12 h-12 rounded-full bg-gradient-to-r from-primary to-primary-light flex items-center justify-center text-white shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:scale-110">
+                            <button className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-flame shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 hover:scale-110">
                               <svg className="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 20 20">
                                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
                               </svg>
@@ -854,7 +853,7 @@ function SearchResultsContent() {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm0 0v-8"></path>
                         </svg>
                       </div>
-                      <h3 className="text-xl font-bold mb-2 text-text-primary">No playlists found</h3>
+                      <h3 className="text-xl font-bold mb-2 text-text-primary font-display">No playlists found</h3>
                       <p className="text-gray-400 mb-4">Try adjusting your search or browse categories below</p>
                       <button 
                         onClick={() => {
@@ -863,7 +862,7 @@ function SearchResultsContent() {
                         }}
                         className="px-6 py-2 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-full font-medium hover:shadow-lg transition-all"
                       >
-                        Browse All
+                        Browse all
                       </button>
                     </div>
                   )}
@@ -906,13 +905,13 @@ function SearchResultsContent() {
                         {/* Cover Image */}
                         <div className="relative flex-shrink-0">
                           <img 
-                            src={mix.coverImage || '/placeholder-track.png'} 
+                            src={mix.coverImage || '/brand/cover-placeholder.svg'} 
                             alt={mix.title} 
                             className="w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover shadow-lg group-hover:shadow-xl transition-shadow"
                           />
                           {/* Mix badge */}
                           <div className="absolute -top-2 -left-2">
-                            <span className="px-2 py-1 bg-gradient-to-r from-primary-light to-orange-500 text-white text-[10px] font-bold rounded-full shadow-lg">
+                            <span className="px-2 py-1 bg-primary text-on-flame text-[10px] font-bold rounded-full shadow-lg">
                               MIX
                             </span>
                           </div>
@@ -949,16 +948,16 @@ function SearchResultsContent() {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm0 0v-8"></path>
                         </svg>
                       </div>
-                      <h3 className="text-xl font-bold mb-2 text-text-primary">No mixes found</h3>
+                      <h3 className="text-xl font-bold mb-2 text-text-primary font-display">No mixes found</h3>
                       <p className="text-gray-400 mb-4">Try adjusting your search or browse categories below</p>
                       <button 
                         onClick={() => {
                           setSearchQuery('');
                           setSelectedGenre(null);
                         }}
-                        className="px-6 py-2 bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-full font-medium hover:shadow-lg transition-all"
+                        className="px-6 py-2 bg-primary text-on-flame rounded-full font-medium hover:shadow-lg transition-all"
                       >
-                        Browse All
+                        Browse all
                       </button>
                     </div>
                   )}
@@ -969,7 +968,7 @@ function SearchResultsContent() {
             <div className="space-y-6 sm:space-y-8">
               {/* Browse Categories Section - Spotify Style */}
               <div>
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6 text-text-primary">Browse All</h2>
+                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold mb-4 sm:mb-6 text-text-primary">Browse all</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
                   {browseCategories.map((category, index) => (
                     <div
@@ -992,9 +991,10 @@ function SearchResultsContent() {
                         }
                         router.push(routes[category.id] || '/explore')
                       }}
-                      className={`relative overflow-hidden rounded-lg sm:rounded-xl aspect-square bg-gradient-to-br ${category.color} cursor-pointer transform active:scale-95 group animate-scale-in mx-surface`}
+                      className={`relative overflow-hidden rounded-lg sm:rounded-xl aspect-square bg-surface-elevated border border-border-light cursor-pointer transform active:scale-95 group animate-scale-in mx-surface`}
                       style={{ animationDelay: `${index * 0.05}s` }}
                     >
+                      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-weave bg-repeat-x opacity-70" style={{ backgroundSize: 'auto 200%' }} />
                       <div className="absolute inset-0 p-3 sm:p-4 flex flex-col justify-between">
                         <h3 className="font-bold text-sm sm:text-lg leading-tight text-text-primary">{category.name}</h3>
                         <p className="text-white/80 text-[10px] sm:text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 line-clamp-2">
@@ -1010,16 +1010,15 @@ function SearchResultsContent() {
 
               {/* Popular Genres Section */}
               <div>
-                <h2 className="text-lg sm:text-xl md:text-2xl font-bold mb-3 sm:mb-4 text-text-primary">Popular Genres</h2>
+                <h2 className="text-lg sm:text-xl md:text-2xl font-bold mb-3 sm:mb-4 text-text-primary font-sans sm:font-display">Popular genres</h2>
                 <div className="flex flex-wrap gap-2 sm:gap-3">
                   {genres.slice(0, 12).map((genre) => (
                     <button
                       key={genre.id}
                       onClick={() => setSelectedGenre(genre.id)}
-                      className={`px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-gradient-to-r ${genre.color} text-white font-medium text-xs sm:text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 flex items-center gap-1.5 sm:gap-2`}
+                      className={`px-3 py-2 sm:px-4 sm:py-2.5 rounded-full bg-surface border border-border-medium text-text-primary hover:border-border-strong font-semibold text-xs sm:text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 flex items-center gap-1.5 sm:gap-2`}
                     >
-                      <span>{genre.icon}</span>
-                      <span>{genre.name}</span>
+                          <span>{genre.name}</span>
                     </button>
                   ))}
                 </div>

@@ -182,16 +182,16 @@ export default function AnalyticsPage() {
   }
 
   // Prepare data for charts
-  const userRoleColors = ['#FF8C00', '#FFB020', '#6366F1'];
-  const creatorTypeColors = ['#10B981', '#8B5CF6', '#EC4899'];
-  const trackTypeColors = ['#3B82F6', '#10B981', '#EF4444', '#FF8C00', '#8B5CF6'];
+  const userRoleColors = ['#FF6A1A', '#FF6A1A', '#6366F1'];
+  const creatorTypeColors = ['#3DD68C', '#8B5CF6', '#EC4899'];
+  const trackTypeColors = ['#3B82F6', '#3DD68C', '#FF5A4E', '#FF6A1A', '#8B5CF6'];
 
   // Stats cards data
   const statsCards = [
     { title: 'Total Users', value: totalUsers.toLocaleString(), change: '+12%', icon: 'users', color: 'from-primary to-primary' },
     { title: 'Total Creators', value: totalCreators.toLocaleString(), change: '+8%', icon: 'creator', color: 'from-primary-light to-primary-light' },
     { title: 'Total Tracks', value: totalTracks.toLocaleString(), change: '+15%', icon: 'music', color: 'from-[#6366F1] to-[#6366F1]' },
-    { title: 'Total Plays', value: totalPlays.toLocaleString(), change: '+18%', icon: 'play', color: 'from-[#10B981] to-[#10B981]' },
+    { title: 'Total Plays', value: totalPlays.toLocaleString(), change: '+18%', icon: 'play', color: 'from-[#3DD68C] to-[#3DD68C]' },
   ];
 
   // Calculate total unique plays from most played tracks
@@ -209,7 +209,7 @@ export default function AnalyticsPage() {
                   type="button"
                   className={`px-2 py-1 sm:px-3 sm:py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors ${
                     timeRange === range
-                      ? 'bg-primary text-white'
+                      ? 'bg-primary text-on-flame'
                       : 'text-gray-400 hover:text-white'
                   }`}
                   onClick={() => setTimeRange(range)}
@@ -223,7 +223,7 @@ export default function AnalyticsPage() {
           {/* Stats Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
             {statsCards.map((stat, index) => (
-              <div key={index} className="card-bg rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-primary/50 hover:bg-gradient-to-br hover:from-gray-900/70 hover:to-gray-900/50 hover:shadow-xl hover:shadow-primary/10">
+              <div key={index} className="card-bg rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-primary/50 hover:bg-gradient-to-br hover:from-gray-900/70 hover:to-gray-900/50 hover:shadow-xl ">
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="text-gray-400 text-xs sm:text-sm mb-1">{stat.title}</p>
@@ -259,10 +259,10 @@ export default function AnalyticsPage() {
               </div>
             ))}
             {/* Unique Listeners Card */}
-            <div className="card-bg rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-primary/50 hover:bg-gradient-to-br hover:from-gray-900/70 hover:to-gray-900/50 hover:shadow-xl hover:shadow-primary/10">
+            <div className="card-bg rounded-2xl p-4 sm:p-6 transition-all duration-300 hover:border-primary/50 hover:bg-gradient-to-br hover:from-gray-900/70 hover:to-gray-900/50 hover:shadow-xl ">
               <div className="flex justify-between items-start">
                 <div>
-                  <p className="text-gray-400 text-xs sm:text-sm mb-1">Unique Listeners</p>
+                  <p className="text-gray-400 text-xs sm:text-sm mb-1">Unique listeners</p>
                   <p className="text-xl sm:text-2xl font-bold text-white">{totalUniquePlays.toLocaleString()}</p>
                   <p className="text-xs sm:text-sm text-green-500 mt-1">Across top tracks</p>
                 </div>
@@ -279,7 +279,7 @@ export default function AnalyticsPage() {
 
           {/* Plays Over Time Chart */}
           <div className="card-bg rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8">
-            <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">Plays & Unique Listeners Over Time</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Plays & unique listeners over time</h2>
             
             <div className="chart-container">
               {loading ? (
@@ -294,15 +294,15 @@ export default function AnalyticsPage() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#444" />
                   <XAxis 
                     dataKey="date" 
-                    tick={{ fill: '#A1A1AA', fontSize: 12 }}
+                    tick={{ fill: '#A79E93', fontSize: 12 }}
                     tickFormatter={(value: string) => new Date(value).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                   />
                   <YAxis 
-                    tick={{ fill: '#A1A1AA', fontSize: 12 }}
+                    tick={{ fill: '#A79E93', fontSize: 12 }}
                     tickFormatter={(value: number) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value.toString()}
                   />
                   <Tooltip 
-                    contentStyle={{ backgroundColor: '#1A1A1D', borderColor: '#2A2A2E', borderRadius: '0.5rem' }}
+                    contentStyle={{ backgroundColor: '#221F1C', borderColor: '#36312C', borderRadius: '0.5rem' }}
                     itemStyle={{ color: 'white' }}
                     formatter={(value: any, name: any) => {
                       const label = name === 'plays' ? 'Total Plays' : 'Unique Listeners';
@@ -315,7 +315,7 @@ export default function AnalyticsPage() {
                     type="monotone" 
                     dataKey="plays" 
                     name="Total Plays"
-                    stroke="#FF8C00" 
+                    stroke="#FF6A1A" 
                     fill="url(#colorPlays)" 
                     strokeWidth={2}
                   />
@@ -329,8 +329,8 @@ export default function AnalyticsPage() {
                   />
                   <defs>
                     <linearGradient id="colorPlays" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#FF8C00" stopOpacity={0.8}/>
-                      <stop offset="95%" stopColor="#FF8C00" stopOpacity={0.1}/>
+                      <stop offset="5%" stopColor="#FF6A1A" stopOpacity={0.8}/>
+                      <stop offset="95%" stopColor="#FF6A1A" stopOpacity={0.1}/>
                     </linearGradient>
                     <linearGradient id="colorUnique" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#6366F1" stopOpacity={0.8}/>
@@ -349,7 +349,7 @@ export default function AnalyticsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
             {/* User Growth Chart */}
             <div className="card-bg rounded-2xl p-4 sm:p-6">
-              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">User Growth</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">User growth</h2>
               
               <div className="chart-container">
                 {loading ? (
@@ -364,15 +364,15 @@ export default function AnalyticsPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke="#444" />
                     <XAxis 
                       dataKey="_id" 
-                      tick={{ fill: '#A1A1AA', fontSize: 12 }}
+                      tick={{ fill: '#A79E93', fontSize: 12 }}
                       tickFormatter={(value: string) => new Date(value).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                     />
                     <YAxis 
-                      tick={{ fill: '#A1A1AA', fontSize: 12 }}
+                      tick={{ fill: '#A79E93', fontSize: 12 }}
                       tickFormatter={(value: number) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value.toString()}
                     />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#1A1A1D', borderColor: '#2A2A2E', borderRadius: '0.5rem' }}
+                      contentStyle={{ backgroundColor: '#221F1C', borderColor: '#36312C', borderRadius: '0.5rem' }}
                       itemStyle={{ color: 'white' }}
                       formatter={(value: number | undefined) => [value || 0, 'Users']}
                       labelFormatter={(label) => `Date: ${new Date(label).toLocaleDateString()}`}
@@ -380,14 +380,14 @@ export default function AnalyticsPage() {
                     <Area 
                       type="monotone" 
                       dataKey="count" 
-                      stroke="#FF8C00" 
+                      stroke="#FF6A1A" 
                       fill="url(#colorGradient)" 
                       strokeWidth={2}
                     />
                     <defs>
                       <linearGradient id="colorGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#FF8C00" stopOpacity={0.8}/>
-                        <stop offset="95%" stopColor="#FF8C00" stopOpacity={0.1}/>
+                        <stop offset="5%" stopColor="#FF6A1A" stopOpacity={0.8}/>
+                        <stop offset="95%" stopColor="#FF6A1A" stopOpacity={0.1}/>
                       </linearGradient>
                     </defs>
                   </AreaChart>
@@ -398,7 +398,7 @@ export default function AnalyticsPage() {
 
             {/* User Roles Distribution */}
             <div className="card-bg rounded-2xl p-4 sm:p-6">
-              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">User Roles Distribution</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">User roles distribution</h2>
               
               <div className="chart-container">
                 {loading ? (
@@ -428,7 +428,7 @@ export default function AnalyticsPage() {
                       ))}
                     </Pie>
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#1A1A1D', borderColor: '#2A2A2E', borderRadius: '0.5rem' }}
+                      contentStyle={{ backgroundColor: '#221F1C', borderColor: '#36312C', borderRadius: '0.5rem' }}
                       itemStyle={{ color: 'white' }}
                     />
                     <Legend />
@@ -443,7 +443,7 @@ export default function AnalyticsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
             {/* Content Types */}
             <div className="card-bg rounded-2xl p-4 sm:p-6">
-              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">Content Distribution by Type</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Content distribution by type</h2>
               
               <div className="chart-container">
                 {loading ? (
@@ -458,14 +458,14 @@ export default function AnalyticsPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke="#444" />
                     <XAxis 
                       dataKey="_id" 
-                      tick={{ fill: '#A1A1AA', fontSize: 12 }}
+                      tick={{ fill: '#A79E93', fontSize: 12 }}
                     />
                     <YAxis 
-                      tick={{ fill: '#A1A1AA', fontSize: 12 }}
+                      tick={{ fill: '#A79E93', fontSize: 12 }}
                       tickFormatter={(value: number) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value.toString()}
                     />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#1A1A1D', borderColor: '#2A2A2E', borderRadius: '0.5rem' }}
+                      contentStyle={{ backgroundColor: '#221F1C', borderColor: '#36312C', borderRadius: '0.5rem' }}
                       itemStyle={{ color: 'white' }}
                     />
                     <Legend />
@@ -478,7 +478,7 @@ export default function AnalyticsPage() {
 
             {/* Top Creators */}
             <div className="card-bg rounded-2xl p-4 sm:p-6">
-              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">Top Creators by Plays</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Top creators by plays</h2>
               
               <div className="chart-container">
                 {loading ? (
@@ -497,21 +497,21 @@ export default function AnalyticsPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke="#444" />
                     <XAxis 
                       type="number" 
-                      tick={{ fill: '#A1A1AA', fontSize: 12 }}
+                      tick={{ fill: '#A79E93', fontSize: 12 }}
                       tickFormatter={(value: number) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value.toString()}
                     />
                     <YAxis 
                       type="category" 
                       dataKey="name" 
-                      tick={{ fill: '#A1A1AA', fontSize: 12 }}
+                      tick={{ fill: '#A79E93', fontSize: 12 }}
                       width={90}
                     />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#1A1A1D', borderColor: '#2A2A2E', borderRadius: '0.5rem' }}
+                      contentStyle={{ backgroundColor: '#221F1C', borderColor: '#36312C', borderRadius: '0.5rem' }}
                       itemStyle={{ color: 'white' }}
                       formatter={(value: number | undefined) => [value ? value.toLocaleString() : '0', 'Plays']}
                     />
-                    <Bar dataKey="totalPlays" name="Plays" fill="#FF8C00" />
+                    <Bar dataKey="totalPlays" name="Plays" fill="#FF6A1A" />
                   </BarChart>
                 </ResponsiveContainer>
               )}
@@ -523,7 +523,7 @@ export default function AnalyticsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
             {/* Most Played Tracks */}
             <div className="card-bg rounded-2xl p-4 sm:p-6">
-              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">Most Played Tracks</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Most played tracks</h2>
               
               {loading ? (
                 <div className="flex justify-center items-center h-64">
@@ -575,7 +575,7 @@ export default function AnalyticsPage() {
 
             {/* Creator Types Distribution */}
             <div className="card-bg rounded-2xl p-4 sm:p-6">
-              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">Creator Types Distribution</h2>
+              <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Creator types distribution</h2>
               
               <div className="chart-container">
                 {loading ? (
@@ -605,7 +605,7 @@ export default function AnalyticsPage() {
                       ))}
                     </Pie>
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#1A1A1D', borderColor: '#2A2A2E', borderRadius: '0.5rem' }}
+                      contentStyle={{ backgroundColor: '#221F1C', borderColor: '#36312C', borderRadius: '0.5rem' }}
                       itemStyle={{ color: 'white' }}
                     />
                     <Legend />
@@ -618,7 +618,7 @@ export default function AnalyticsPage() {
 
           {/* Geographic Distribution */}
           <div className="card-bg rounded-2xl p-4 sm:p-6">
-            <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">Geographic Distribution of Listeners</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Geographic distribution of listeners</h2>
             
             <div className="chart-container">
               {loading ? (
@@ -640,14 +640,14 @@ export default function AnalyticsPage() {
                       angle={-45}
                       textAnchor="end"
                       height={60}
-                      tick={{ fill: '#A1A1AA', fontSize: 12 }}
+                      tick={{ fill: '#A79E93', fontSize: 12 }}
                     />
                     <YAxis 
-                      tick={{ fill: '#A1A1AA', fontSize: 12 }}
+                      tick={{ fill: '#A79E93', fontSize: 12 }}
                       tickFormatter={(value) => value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value}
                     />
                     <Tooltip 
-                      contentStyle={{ backgroundColor: '#1A1A1D', borderColor: '#2A2A2E', borderRadius: '0.5rem' }}
+                      contentStyle={{ backgroundColor: '#221F1C', borderColor: '#36312C', borderRadius: '0.5rem' }}
                       itemStyle={{ color: 'white' }}
                       formatter={(value, name) => {
                         if (name === 'playCount') {
@@ -662,7 +662,7 @@ export default function AnalyticsPage() {
                       labelFormatter={(value) => `Country: ${value}`}
                     />
                     <Legend />
-                    <Bar dataKey="playCount" name="Play Count" fill="#FF8C00" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="playCount" name="Play Count" fill="#FF6A1A" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="uniqueListeners" name="Unique Listeners" fill="#6366F1" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -674,7 +674,7 @@ export default function AnalyticsPage() {
                       <tr className="text-left text-gray-500 text-xs sm:text-sm border-b border-gray-800">
                         <th className="pb-3 font-normal whitespace-nowrap">Country</th>
                         <th className="pb-3 font-normal whitespace-nowrap">Plays</th>
-                        <th className="pb-3 font-normal whitespace-nowrap">Unique Listeners</th>
+                        <th className="pb-3 font-normal whitespace-nowrap">Unique listeners</th>
                         <th className="pb-3 font-normal whitespace-nowrap">Percentage</th>
                       </tr>
                     </thead>

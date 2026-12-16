@@ -239,7 +239,7 @@ export default function EditTrackPage({ params }: { params: Promise<{ id: string
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-8 sm:mb-12">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-text-primary">
-              Edit Track
+              Edit track
             </h1>
             <p className="text-gray-400 text-sm sm:text-base">
               Update your track information
@@ -302,7 +302,7 @@ export default function EditTrackPage({ params }: { params: Promise<{ id: string
 
               <div>
                 <label htmlFor="type" className="block text-sm font-medium text-gray-300 mb-2">
-                  Track Type
+                  Track type
                 </label>
                 <select
                   id="type"
@@ -330,7 +330,7 @@ export default function EditTrackPage({ params }: { params: Promise<{ id: string
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2.5 sm:px-6 sm:py-3 gradient-primary rounded-lg text-white font-medium hover:opacity-90 transition-opacity text-sm sm:text-base disabled:opacity-50"
+                  className="px-5 py-2.5 sm:px-6 sm:py-3 gradient-primary rounded-lg text-on-flame font-medium hover:opacity-90 transition-opacity text-sm sm:text-base disabled:opacity-50"
                 >
                   {submitting ? 'Updating...' : 'Update Track'}
                 </button>

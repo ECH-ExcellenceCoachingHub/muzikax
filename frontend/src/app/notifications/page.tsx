@@ -314,13 +314,13 @@ export default function NotificationsPage() {
                 onClick={handleMarkAllAsRead}
                 className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg transition-colors text-sm"
               >
-                Mark All as Read
+                Mark all as read
               </button>
               <Link 
                 href="/profile" 
-                className="px-4 py-2 bg-primary hover:bg-primary/80 text-white rounded-lg transition-colors text-sm"
+                className="px-4 py-2 bg-primary hover:bg-primary/80 text-on-flame rounded-full transition-colors text-sm"
               >
-                Back to Profile
+                Back to profile
               </Link>
             </div>
           </div>
@@ -371,7 +371,7 @@ export default function NotificationsPage() {
                           {notification.title}
                         </h3>
                         {!notification.read && (
-                          <span className="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary text-white">
+                          <span className="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary text-on-flame">
                             New
                           </span>
                         )}
@@ -393,9 +393,9 @@ export default function NotificationsPage() {
                               <div className="bg-gray-700/50 rounded-lg p-4 border border-primary/30">
                                 <div className="flex items-center justify-between mb-2">
                                   <span className="text-sm font-medium text-primary-light">
-                                    {status === 'completed' ? '✅ Stems Ready!' : 
-                                     status === 'failed' ? '⚠️ Processing Failed' :
-                                     '⚙️ Processing...'}
+                                    {status === 'completed' ? 'Stems Ready!' : 
+                                     status === 'failed' ? 'Processing Failed' :
+                                     'Processing...'}
                                   </span>
                                   <span className="text-sm font-bold text-white">{Math.round(progress)}%</span>
                                 </div>
@@ -404,7 +404,7 @@ export default function NotificationsPage() {
                                   <div 
                                     className={`h-3 rounded-full transition-all duration-500 ${
                                       status === 'completed' ? 'bg-gradient-to-r from-green-500 to-emerald-600' :
-                                      status === 'failed' ? 'bg-gradient-to-r from-red-500 to-orange-600' :
+                                      status === 'failed' ? 'bg-primary' :
                                       'bg-gradient-to-r from-primary to-purple-600 animate-pulse'
                                     }`}
                                     style={{ width: `${progress}%` }}
@@ -413,19 +413,19 @@ export default function NotificationsPage() {
                                 
                                 {status === 'processing' && (
                                   <p className="mt-2 text-xs text-gray-400">
-                                    🎵 AI is separating your track into 4 stems (vocals, drums, bass, other)
+                                    AI is separating your track into 4 stems (vocals, drums, bass, other)
                                   </p>
                                 )}
                                 
                                 {status === 'completed' && (
                                   <p className="mt-2 text-xs text-green-400">
-                                    🎉 Your track is now public with professional quality stems!
+                                    Your track is now public with professional quality stems!
                                   </p>
                                 )}
                                 
                                 {status === 'failed' && (
                                   <p className="mt-2 text-xs text-red-400">
-                                    ⚠️ Stem processing failed, but your track is still available with standard playback.
+                                    Stem processing failed, but your track is still available with standard playback.
                                   </p>
                                 )}
                               </div>
@@ -471,7 +471,7 @@ export default function NotificationsPage() {
                                 <button
                                   onClick={() => handleReply(notification._id)}
                                   disabled={replyLoading || !replyMessage.trim()}
-                                  className="px-4 py-2 bg-primary hover:bg-primary/80 disabled:opacity-50 text-white rounded-lg transition-colors text-sm"
+                                  className="px-4 py-2 bg-primary hover:bg-primary/80 disabled:opacity-50 text-on-flame rounded-full transition-colors text-sm"
                                 >
                                   {replyLoading ? 'Sending...' : 'Send Reply'}
                                 </button>
@@ -494,7 +494,7 @@ export default function NotificationsPage() {
                               <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
                               </svg>
-                              Reply to Admin
+                              Reply to admin
                             </button>
                           )}
                         </div>

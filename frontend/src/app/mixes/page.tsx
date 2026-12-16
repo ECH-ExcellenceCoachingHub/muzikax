@@ -152,7 +152,7 @@ export default function PopularMixes() {
                 {t('mixes') || 'Popular Mixes'}
               </h1>
               <p className="text-sm sm:text-base lg:text-lg text-gray-300 max-w-2xl mx-auto mb-4 sm:mb-6 md:mb-8 px-2">
-                Discover the best mixes from Rwandan DJs and music curators
+                Discover the best mixes from Rwandan dJs and music curators
               </p>
             </div>
           </div>
@@ -189,11 +189,11 @@ export default function PopularMixes() {
     return (
       <div className="min-h-screen flex items-center justify-center px-4 pt-20 bg-background">
         <div className="text-center">
-          <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-text-primary">Error Loading Mixes</h2>
+          <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-text-primary">Error loading mixes</h2>
           <p className="text-red-500 text-sm sm:text-base mb-4 px-2">Error: {error}</p>
           <button 
             onClick={() => window.location.reload()} 
-            className="px-5 py-2.5 sm:px-6 sm:py-3 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors active:scale-95 touch-manipulation text-sm sm:text-base"
+            className="px-5 py-2.5 sm:px-6 sm:py-3 bg-primary text-on-flame rounded-full hover:bg-primary-light transition-colors active:scale-95 touch-manipulation text-sm sm:text-base"
           >
             {t('retry') || 'Retry'}
           </button>
@@ -222,7 +222,7 @@ export default function PopularMixes() {
               {t('mixes') || 'Popular Mixes'}
             </h1>
             <p className="text-sm sm:text-base lg:text-lg text-gray-300 max-w-2xl mx-auto mb-4 sm:mb-6 md:mb-8 px-2">
-              Discover the best mixes from Rwandan DJs and music curators
+              Discover the best mixes from Rwandan dJs and music curators
             </p>
           </div>
         </div>
@@ -247,7 +247,7 @@ export default function PopularMixes() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
               </svg>
             </div>
-            <h2 className="text-lg sm:text-xl md:text-2xl font-bold mb-2 text-text-primary">No Mixes Found</h2>
+            <h2 className="text-lg sm:text-xl md:text-2xl font-bold mb-2 text-text-primary font-sans sm:font-display">No mixes found</h2>
             <p className="text-sm sm:text-base text-gray-400 px-2">Check back later for new mixes</p>
           </div>
         ) : (
@@ -270,7 +270,7 @@ export default function PopularMixes() {
                         className="w-full h-32 sm:h-40 md:h-44 lg:h-48 object-cover"
                       />
                     ) : (
-                      <div className="w-full h-32 sm:h-40 md:h-44 lg:h-48 bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                      <div className="w-full h-32 sm:h-40 md:h-44 lg:h-48 bg-primary flex items-center justify-center">
                         <span className="text-lg sm:text-xl md:text-2xl font-bold text-white">
                           {track.title.charAt(0).toUpperCase()}
                         </span>

@@ -120,7 +120,7 @@ export default function NotificationSettingsPage() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold mb-2 text-text-primary">
-            Email Notifications
+            Email notifications
           </h1>
           <p className="text-gray-400">
             Manage your email notification preferences
@@ -134,8 +134,8 @@ export default function NotificationSettingsPage() {
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-2xl">🎵</span>
-                  <h3 className="text-lg font-semibold text-text-primary">New Tracks from Following</h3>
+                  <span className="text-2xl"></span>
+                  <h3 className="text-lg font-semibold text-text-primary">New tracks from following</h3>
                 </div>
                 <p className="text-gray-400 text-sm">
                   Get notified when artists you follow release new tracks
@@ -161,8 +161,8 @@ export default function NotificationSettingsPage() {
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-2xl">🎶</span>
-                  <h3 className="text-lg font-semibold text-text-primary">New Playlists</h3>
+                  <span className="text-2xl"></span>
+                  <h3 className="text-lg font-semibold text-text-primary">New playlists</h3>
                 </div>
                 <p className="text-gray-400 text-sm">
                   Receive curated playlists tailored to your taste
@@ -188,8 +188,8 @@ export default function NotificationSettingsPage() {
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-2xl">🔥</span>
-                  <h3 className="text-lg font-semibold text-text-primary">Trending This Week</h3>
+                  <span className="text-2xl"></span>
+                  <h3 className="text-lg font-semibold text-text-primary">Trending this week</h3>
                 </div>
                 <p className="text-gray-400 text-sm">
                   Weekly digest of the hottest tracks on MuzikaX
@@ -215,8 +215,8 @@ export default function NotificationSettingsPage() {
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-2xl">🌟</span>
-                  <h3 className="text-lg font-semibold text-text-primary">Recommended Artists</h3>
+                  <span className="text-2xl"></span>
+                  <h3 className="text-lg font-semibold text-text-primary">Recommended artists</h3>
                 </div>
                 <p className="text-gray-400 text-sm">
                   Discover new artists based on your listening habits
@@ -242,8 +242,8 @@ export default function NotificationSettingsPage() {
             <div className="flex items-start justify-between gap-4">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-2xl">📧</span>
-                  <h3 className="text-lg font-semibold text-text-primary">Account Updates</h3>
+                  <span className="text-2xl"></span>
+                  <h3 className="text-lg font-semibold text-text-primary">Account updates</h3>
                 </div>
                 <p className="text-gray-400 text-sm">
                   Important updates about your account and security
@@ -289,7 +289,7 @@ export default function NotificationSettingsPage() {
         {/* Info Box */}
         <div className="mt-8 p-4 bg-blue-900/20 border border-blue-800 rounded-lg">
           <p className="text-blue-300 text-sm">
-            💡 <strong>Tip:</strong> You can unsubscribe from any email by clicking the unsubscribe link at the bottom of our emails.
+            <strong>Tip:</strong> You can unsubscribe from any email by clicking the unsubscribe link at the bottom of our emails.
           </p>
         </div>
       </div>

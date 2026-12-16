@@ -14,7 +14,7 @@ export default function PopularArtistsSection({ creators, isAuthenticated }: Pop
   const generateAvatar = (name: string) => {
     const firstLetter = name.charAt(0).toUpperCase();
     return (
-      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center mx-auto">
+      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-primary flex items-center justify-center mx-auto">
         <span className="text-xl sm:text-2xl font-bold text-white">{firstLetter}</span>
       </div>
     );
@@ -23,14 +23,14 @@ export default function PopularArtistsSection({ creators, isAuthenticated }: Pop
   return (
     <section className="w-full px-4 md:px-8 lg:px-12 xl:px-16 2xl:px-24 py-2 sm:py-4 lg:py-6 border-t border-white/5">
       <div className="flex items-center justify-between mb-2 md:mb-4">
-        <h2 className="text-lg md:text-xl lg:text-2xl font-bold text-text-primary">
-          Popular Artists
+        <h2 className="text-lg md:text-xl lg:text-2xl font-bold text-text-primary font-sans md:font-display">
+          Popular artists
         </h2>
         <a
           href="/artists"
           className="text-xs font-semibold uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors duration-200"
         >
-          See All
+          See all
         </a>
       </div>
 
@@ -57,7 +57,7 @@ export default function PopularArtistsSection({ creators, isAuthenticated }: Pop
                     generateAvatar(creator.name)
                   )}
                   {creator.verified && (
-                    <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-gradient-to-r from-primary to-primary-light border-4 border-[var(--card-bg)] flex items-center justify-center neon-glow shadow-lg">
+                    <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-primary border-4 border-[var(--card-bg)] flex items-center justify-center neon-glow shadow-lg">
                       <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
@@ -74,7 +74,7 @@ export default function PopularArtistsSection({ creators, isAuthenticated }: Pop
                   {creator.followers.toLocaleString()} followers
                 </p>
                 <button 
-                  className="mt-1 md:mt-2 w-full px-2 md:px-3 py-1.5 gradient-primary text-white hover:shadow-lg hover:shadow-primary/40 rounded-full text-xs md:text-sm font-bold transition-all fab-spring border-0 shadow-md"
+                  className="mt-1 md:mt-2 w-full px-2 md:px-3 py-1.5 gradient-primary text-on-flame hover:shadow-lg  rounded-full text-xs md:text-sm font-bold transition-all fab-spring border-0 shadow-md"
                   onClick={(e) => {
                     e.stopPropagation();
                     if (!isAuthenticated) {
@@ -84,7 +84,7 @@ export default function PopularArtistsSection({ creators, isAuthenticated }: Pop
                     }
                   }}
                 >
-                  Follow ✨
+                  Follow 
                 </button>
               </div>
             </div>

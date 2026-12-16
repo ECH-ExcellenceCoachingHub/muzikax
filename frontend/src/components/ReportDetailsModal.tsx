@@ -69,7 +69,7 @@ export default function ReportDetailsModal({
         <div className="bg-gray-900 rounded-2xl border border-gray-700 w-full max-w-5xl max-h-[90vh] overflow-y-auto">
           <div className="p-6">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-xl font-bold text-text-primary">Report Details</h3>
+              <h3 className="text-xl font-bold text-text-primary font-display">Report details</h3>
               <button 
                 onClick={onClose}
                 className="text-gray-400 hover:text-white"
@@ -102,7 +102,7 @@ export default function ReportDetailsModal({
               </div>
 
               <div>
-                <h4 className="text-sm font-medium text-gray-400">Reported On</h4>
+                <h4 className="text-sm font-medium text-gray-400">Reported on</h4>
                 <p className="text-white">{new Date(report.createdAt).toLocaleString()}</p>
               </div>
 
@@ -113,14 +113,14 @@ export default function ReportDetailsModal({
 
               {report.adminNotes && (
                 <div>
-                  <h4 className="text-sm font-medium text-gray-400">Admin Notes</h4>
+                  <h4 className="text-sm font-medium text-gray-400">Admin notes</h4>
                   <p className="text-white">{report.adminNotes}</p>
                 </div>
               )}
 
               {report.resolvedAt && (
                 <div>
-                  <h4 className="text-sm font-medium text-gray-400">Resolved On</h4>
+                  <h4 className="text-sm font-medium text-gray-400">Resolved on</h4>
                   <p className="text-white">{new Date(report.resolvedAt).toLocaleString()}</p>
                 </div>
               )}
@@ -128,7 +128,7 @@ export default function ReportDetailsModal({
 
             <form onSubmit={handleSubmit} className="border-t border-gray-700 pt-4">
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-300 mb-2">Update Status</label>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Update status</label>
                 <select
                   name="status"
                   defaultValue={report.status}
@@ -142,7 +142,7 @@ export default function ReportDetailsModal({
               </div>
 
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-300 mb-2">Admin Notes</label>
+                <label className="block text-sm font-medium text-gray-300 mb-2">Admin notes</label>
                 <textarea
                   name="adminNotes"
                   defaultValue={report.adminNotes || ''}
@@ -162,9 +162,9 @@ export default function ReportDetailsModal({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-primary hover:bg-primary/90 rounded-lg text-white transition-colors"
+                  className="px-4 py-2 bg-primary hover:bg-primary/90 rounded-full text-on-flame transition-colors"
                 >
-                  Update Status
+                  Update status
                 </button>
               </div>
             </form>

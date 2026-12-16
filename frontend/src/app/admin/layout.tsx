@@ -7,6 +7,7 @@ import { useAuth } from '../../contexts/AuthContext'
 import AdminIcon from '../../components/admin/AdminIcon'
 import AdminNavList from '../../components/admin/AdminNavList'
 import AdminTopbar from '../../components/admin/AdminTopbar'
+import BrandLogo from '../../components/BrandLogo'
 
 const COLLAPSE_STORAGE_KEY = 'admin:sidebarCollapsed'
 const DESKTOP_BREAKPOINT = 1024 // matches Tailwind `lg`
@@ -97,16 +98,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const brand = (
     <Link href="/admin" className="group flex items-center gap-3 overflow-hidden">
-      <span className="h-10 w-10 flex-shrink-0 overflow-hidden rounded-xl shadow-lg ring-2 ring-primary/30 transition-all duration-300 group-hover:ring-primary-light/50">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/muzikax.png" alt="MuzikaX" className="h-full w-full object-cover" />
-      </span>
-      {!isCollapsed && (
+      {isCollapsed ? (
+        <BrandLogo variant="mark" height={24} />
+      ) : (
         <span className="min-w-0">
-          <span className="block truncate bg-gradient-to-r from-primary to-primary-light bg-clip-text text-lg font-bold text-transparent">
-            MuzikaX
-          </span>
-          <span className="block text-xs font-medium text-gray-500">Admin Panel</span>
+          <BrandLogo height={22} responsive={false} />
+          <span className="mt-1 block text-xs font-semibold text-text-muted">Admin panel</span>
         </span>
       )}
     </Link>
@@ -150,7 +147,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <button
           type="button"
           onClick={toggleCollapsed}
-          className="absolute -right-3 top-20 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-r from-primary to-primary-light text-white shadow-lg transition-transform hover:scale-110"
+          className="absolute -right-3 top-20 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-on-flame shadow-lg transition-transform hover:scale-110"
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           <svg

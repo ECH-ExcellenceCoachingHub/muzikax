@@ -13,7 +13,7 @@ export default function FAQPage() {
   const faqCategories = [
     {
       title: "Getting Started",
-      icon: "🚀",
+      icon: "",
       questions: [
         {
           question: "How do I create an account on MuzikaX?",
@@ -31,7 +31,7 @@ export default function FAQPage() {
     },
     {
       title: "For Artists & Creators",
-      icon: "🎵",
+      icon: "",
       questions: [
         {
           question: "How do I upload my music to MuzikaX?",
@@ -53,7 +53,7 @@ export default function FAQPage() {
     },
     {
       title: "Technical Support",
-      icon: "🔧",
+      icon: "",
       questions: [
         {
           question: "The app isn't loading properly. What should I do?",
@@ -71,7 +71,7 @@ export default function FAQPage() {
     },
     {
       title: "Account & Privacy",
-      icon: "🔒",
+      icon: "",
       questions: [
         {
           question: "How do I delete my account?",
@@ -89,7 +89,7 @@ export default function FAQPage() {
     },
     {
       title: "Subscriptions & Payments",
-      icon: "💳",
+      icon: "",
       questions: [
         {
           question: "What payment methods do you accept?",
@@ -108,19 +108,19 @@ export default function FAQPage() {
   ];
 
   const quickLinks = [
-    { title: "Terms of Use", href: "/terms", icon: "📝" },
-    { title: "Privacy Policy", href: "/privacy", icon: "🔒" },
-    { title: "Contact Support", href: "/contact", icon: "💬" },
+    { title: "Terms of Use", href: "/terms", icon: "" },
+    { title: "Privacy Policy", href: "/privacy", icon: "" },
+    { title: "Contact Support", href: "/contact", icon: "" },
     { title: "About MuzikaX", href: "/about", icon: "ℹ️" }
   ];
 
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-16">
+      <div className="bg-primary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Frequently Asked Questions</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Frequently asked questions</h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Find answers to common questions about MuzikaX. Can't find what you're looking for?
             </p>
@@ -129,7 +129,7 @@ export default function FAQPage() {
                 href="/contact" 
                 className="inline-block bg-white text-gray-900 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors"
               >
-                Contact Support
+                Contact support
               </Link>
             </div>
           </div>
@@ -140,7 +140,7 @@ export default function FAQPage() {
         
         {/* Quick Links */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-6 text-center text-text-primary">Quick Links</h2>
+          <h2 className="text-2xl font-bold mb-6 text-center text-text-primary">Quick links</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {quickLinks.map((link, index) => (
               <Link 
@@ -220,12 +220,12 @@ export default function FAQPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               href="/contact" 
-              className="bg-gradient-to-r from-primary to-primary-light text-white px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all duration-300 inline-flex items-center justify-center"
+              className="bg-primary text-on-flame px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all duration-300 inline-flex items-center justify-center"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
               </svg>
-              Contact Support
+              Contact support
             </Link>
             
             <a 
@@ -235,28 +235,28 @@ export default function FAQPage() {
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
               </svg>
-              Email Support
+              Email support
             </a>
           </div>
         </div>
 
         {/* Community Support */}
         <div className="mt-12 bg-gray-800/30 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
-          <h2 className="text-2xl font-bold mb-4 text-center text-text-primary">Community Resources</h2>
+          <h2 className="text-2xl font-bold mb-4 text-center text-text-primary">Community resources</h2>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="text-center">
-              <div className="text-4xl mb-3">📚</div>
-              <h3 className="font-semibold mb-2 text-text-primary">Help Center</h3>
+              <div className="text-4xl mb-3"></div>
+              <h3 className="font-semibold mb-2 text-text-primary">Help center</h3>
               <p className="text-gray-400 text-sm">Browse our comprehensive guides and tutorials</p>
             </div>
             <div className="text-center">
-              <div className="text-4xl mb-3">👥</div>
-              <h3 className="font-semibold mb-2 text-text-primary">Community Forum</h3>
+              <div className="text-4xl mb-3"></div>
+              <h3 className="font-semibold mb-2 text-text-primary">Community forum</h3>
               <p className="text-gray-400 text-sm">Connect with other MuzikaX users and creators</p>
             </div>
             <div className="text-center">
-              <div className="text-4xl mb-3">📺</div>
-              <h3 className="font-semibold mb-2 text-text-primary">Video Tutorials</h3>
+              <div className="text-4xl mb-3"></div>
+              <h3 className="font-semibold mb-2 text-text-primary">Video tutorials</h3>
               <p className="text-gray-400 text-sm">Watch step-by-step video guides for all features</p>
             </div>
           </div>

@@ -594,7 +594,7 @@ const CommunityContent = () => {
             <div className="mb-6 flex justify-center">
               <button
                 onClick={() => setShowCreateModal(true)}
-                className="bg-gradient-to-r from-primary to-primary-hover text-white py-3 px-6 rounded-full font-medium flex items-center space-x-2 hover:from-primary-hover hover:to-primary transition-all shadow-lg"
+                className="bg-primary text-on-flame py-3 px-6 rounded-full font-medium flex items-center space-x-2 hover:from-primary-hover hover:to-primary transition-all shadow-lg"
               >
                 <FaPlus className="text-sm" />
                 <span>{t('shareVibe')}</span>
@@ -608,7 +608,7 @@ const CommunityContent = () => {
                     onClick={() => setSelectedCategory('all')}
                     className={`flex items-center px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-colors whitespace-nowrap ${
                       selectedCategory === 'all' 
-                        ? 'bg-gradient-to-r from-primary to-primary-hover text-white shadow-lg' 
+                        ? 'bg-primary text-on-flame shadow-lg' 
                         : 'text-text-secondary hover:text-text-primary'
                     }`}
                   >
@@ -618,7 +618,7 @@ const CommunityContent = () => {
                     onClick={() => setSelectedCategory('artist')}
                     className={`flex items-center px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-colors whitespace-nowrap ${
                       selectedCategory === 'artist' 
-                        ? 'bg-gradient-to-r from-primary to-primary-light text-white shadow-lg' 
+                        ? 'bg-primary text-on-flame shadow-lg' 
                         : 'text-gray-400 hover:text-white'
                     }`}
                   >
@@ -628,7 +628,7 @@ const CommunityContent = () => {
                     onClick={() => setSelectedCategory('trending')}
                     className={`flex items-center px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm transition-colors whitespace-nowrap ${
                       selectedCategory === 'trending' 
-                        ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-gray-900 font-medium shadow-lg' 
+                        ? 'bg-primary text-gray-900 font-medium shadow-lg' 
                         : 'text-gray-400 hover:text-white'
                     }`}
                   >
@@ -666,7 +666,7 @@ const CommunityContent = () => {
                           </div>
                           <div className="flex items-center space-x-2">
                             {vibe.category === 'trending' && (
-                              <span className="bg-gradient-to-r from-amber-500 to-yellow-500 text-gray-900 text-xs font-medium px-2 py-1 rounded-full flex items-center">
+                              <span className="bg-primary text-gray-900 text-xs font-medium px-2 py-1 rounded-full flex items-center">
                                 <FaFire className="mr-1 text-xs" /> {t('flip')}
                               </span>
                             )}
@@ -756,7 +756,7 @@ const CommunityContent = () => {
                                         placeholder={t('writeComment')}
                                         className="flex-1 bg-surface text-text-primary rounded-l-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                                       />
-                                      <button onClick={() => submitComment(vibe.id)} className="bg-gradient-to-r from-primary to-primary-hover text-white px-4 rounded-r-lg text-sm font-medium hover:from-primary-hover hover:to-primary transition-colors">{t('post')}</button>
+                                      <button onClick={() => submitComment(vibe.id)} className="bg-primary text-on-flame px-4 rounded-r-lg text-sm font-medium hover:from-primary-hover hover:to-primary transition-colors">{t('post')}</button>
                                     </div>
                                   </div>
                                 )}
@@ -785,7 +785,7 @@ const CommunityContent = () => {
                     <button
                       key={filter}
                       onClick={() => setArtistFilter(filter)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${artistFilter === filter ? 'bg-primary text-text-primary' : 'bg-surface text-text-secondary hover:bg-surface-elevated'}`}
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${artistFilter === filter ? 'bg-primary text-on-flame' : 'bg-surface text-text-secondary hover:bg-surface-elevated'}`}
                     >
                       {t(filter as any)}
                     </button>
@@ -813,7 +813,7 @@ const CommunityContent = () => {
                         </div>
                         <button
                           onClick={() => toggleFollowArtist(artist._id || artist.id)}
-                          className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${followedArtists[artist._id || artist.id] ? 'bg-surface text-text-primary' : 'bg-primary text-text-primary hover:from-primary-hover hover:to-primary'}`}
+                          className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${followedArtists[artist._id || artist.id] ? 'bg-surface text-text-primary' : 'bg-primary text-on-flame hover:from-primary-hover hover:to-primary'}`}
                         >
                           {followedArtists[artist._id || artist.id] ? t('following') : t('follow')}
                         </button>
@@ -831,7 +831,7 @@ const CommunityContent = () => {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[70] p-4">
           <div className="bg-gray-800 rounded-2xl w-full max-w-md p-6 border border-gray-700 shadow-2xl">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-xl font-bold text-text-primary">{t('shareVibe')}</h3>
+              <h3 className="text-xl font-bold text-text-primary font-display">{t('shareVibe')}</h3>
               <button onClick={() => setShowCreateModal(false)} className="text-gray-400 hover:text-white">✕</button>
             </div>
             
@@ -921,8 +921,8 @@ const CommunityContent = () => {
                           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
                         />
                         <div className="flex flex-col items-center">
-                          <span className="text-xs text-gray-400">📷 Upload Custom Thumbnail</span>
-                          <span className="text-[10px] text-gray-500 mt-1">Optional - Replace auto-generated thumbnail</span>
+                          <span className="text-xs text-gray-400">Upload Custom Thumbnail</span>
+                          <span className="text-[10px] text-gray-500 mt-1">Optional - replace auto-generated thumbnail</span>
                         </div>
                       </div>
                     )}
@@ -944,7 +944,7 @@ const CommunityContent = () => {
               <button
                 onClick={createVibe}
                 disabled={isUploading || (!newVibe.trim() && !mediaFile)}
-                className="w-full bg-gradient-to-r from-primary to-primary-hover text-white py-3 rounded-xl font-bold hover:shadow-lg disabled:opacity-50 transition-all mt-2"
+                className="w-full bg-primary text-on-flame py-3 rounded-xl font-bold hover:shadow-lg disabled:opacity-50 transition-all mt-2"
               >
                 {isUploading ? t('uploading') : t('postVibe')}
               </button>
@@ -961,14 +961,14 @@ const CommunityContent = () => {
             <div className="space-y-4">
               {recommendedArtists.map((artist: any) => (
                 <div key={artist._id} className="flex items-center gap-3 p-3 rounded-xl bg-gray-700/30">
-                  <img src={artist.avatar || '/default-avatar.png'} className="w-12 h-12 rounded-full object-cover" />
+                  <img src={artist.avatar || '/brand/avatar-placeholder.svg'} className="w-12 h-12 rounded-full object-cover" />
                   <div className="flex-1 min-w-0">
                     <h3 className="font-semibold text-sm truncate text-text-primary">{artist.name}</h3>
                     <p className="text-xs text-text-secondary">{t('followersCount', { count: artist.followersCount || 0 })}</p>
                   </div>
                   <button
                     onClick={() => toggleFollowArtist(artist._id)}
-                    className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${followedArtists[artist._id] ? 'bg-surface text-text-primary' : 'bg-primary text-text-primary hover:from-primary-hover hover:to-primary'}`}
+                    className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${followedArtists[artist._id] ? 'bg-surface text-text-primary' : 'bg-primary text-on-flame hover:from-primary-hover hover:to-primary'}`}
                   >
                     {followedArtists[artist._id] ? t('following') : t('follow')}
                   </button>

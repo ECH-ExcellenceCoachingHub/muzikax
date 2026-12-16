@@ -107,14 +107,14 @@ export default function ProfileAnalytics() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-4 text-text-primary">Error Loading Analytics</h2>
+          <h2 className="text-2xl font-bold mb-4 text-text-primary">Error loading analytics</h2>
           <p className="text-gray-400 mb-6 max-w-md">{error || 'Analytics data not available'}</p>
           <div className="flex gap-3 justify-center">
             <button
               onClick={() => router.push('/profile')}
-              className="bg-primary hover:bg-primary/80 text-white font-bold py-2 px-6 rounded-lg transition-all active:scale-95"
+              className="bg-primary hover:bg-primary/80 text-on-flame font-bold py-2 px-6 rounded-full transition-all active:scale-95"
             >
-              Back to Profile
+              Back to profile
             </button>
             <button
               onClick={() => window.location.reload()}
@@ -141,7 +141,7 @@ export default function ProfileAnalytics() {
                 </svg>
               </Link>
               <div>
-                <h1 className="text-2xl font-black text-text-primary">Analytics Dashboard</h1>
+                <h1 className="text-2xl font-black text-text-primary">Analytics dashboard</h1>
                 <p className="text-sm text-gray-400">Track your music performance</p>
               </div>
             </div>
@@ -163,17 +163,17 @@ export default function ProfileAnalytics() {
             onClick={() => setSelectedPeriod('all')}
             className={`px-4 py-2 rounded-lg font-bold text-sm transition-all whitespace-nowrap ${
               selectedPeriod === 'all'
-                ? 'bg-primary text-white'
+                ? 'bg-primary text-on-flame'
                 : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
             }`}
           >
-            All Time
+            All time
           </button>
           <button
             onClick={() => setSelectedPeriod('month')}
             className={`px-4 py-2 rounded-lg font-bold text-sm transition-all whitespace-nowrap ${
               selectedPeriod === 'month'
-                ? 'bg-primary text-white'
+                ? 'bg-primary text-on-flame'
                 : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
             }`}
           >
@@ -183,7 +183,7 @@ export default function ProfileAnalytics() {
             onClick={() => setSelectedPeriod('week')}
             className={`px-4 py-2 rounded-lg font-bold text-sm transition-all whitespace-nowrap ${
               selectedPeriod === 'week'
-                ? 'bg-primary text-white'
+                ? 'bg-primary text-on-flame'
                 : 'bg-gray-800 text-gray-400 hover:bg-gray-700'
             }`}
           >
@@ -202,33 +202,33 @@ export default function ProfileAnalytics() {
               </div>
               <span className="text-xs text-primary font-bold uppercase tracking-wider">+12%</span>
             </div>
-            <p className="text-gray-400 text-sm font-medium mb-1">Total Plays</p>
+            <p className="text-gray-400 text-sm font-medium mb-1">Total plays</p>
             <p className="text-3xl font-black text-white">{analytics.totalPlays.toLocaleString()}</p>
           </div>
 
-          <div className="bg-gradient-to-br from-[#10B981]/10 to-[#10B981]/5 rounded-2xl p-6 border border-[#10B981]/20">
+          <div className="bg-gradient-to-br from-[#3DD68C]/10 to-[#3DD68C]/5 rounded-2xl p-6 border border-[#3DD68C]/20">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-[#10B981]/20 rounded-xl flex items-center justify-center">
-                <svg className="w-6 h-6 text-[#10B981]" fill="currentColor" viewBox="0 0 20 20">
+              <div className="w-12 h-12 bg-[#3DD68C]/20 rounded-xl flex items-center justify-center">
+                <svg className="w-6 h-6 text-[#3DD68C]" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
                 </svg>
               </div>
-              <span className="text-xs text-[#10B981] font-bold uppercase tracking-wider">Active</span>
+              <span className="text-xs text-[#3DD68C] font-bold uppercase tracking-wider">Active</span>
             </div>
-            <p className="text-gray-400 text-sm font-medium mb-1">Monthly Listeners</p>
+            <p className="text-gray-400 text-sm font-medium mb-1">Monthly listeners</p>
             <p className="text-3xl font-black text-white">{analytics.monthlyListeners.toLocaleString()}</p>
           </div>
 
-          <div className="bg-gradient-to-br from-[#EF4444]/10 to-[#EF4444]/5 rounded-2xl p-6 border border-[#EF4444]/20">
+          <div className="bg-gradient-to-br from-[#FF5A4E]/10 to-[#FF5A4E]/5 rounded-2xl p-6 border border-[#FF5A4E]/20">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-[#EF4444]/20 rounded-xl flex items-center justify-center">
-                <svg className="w-6 h-6 text-[#EF4444]" fill="currentColor" viewBox="0 0 20 20">
+              <div className="w-12 h-12 bg-[#FF5A4E]/20 rounded-xl flex items-center justify-center">
+                <svg className="w-6 h-6 text-[#FF5A4E]" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
                 </svg>
               </div>
-              <span className="text-xs text-[#EF4444] font-bold uppercase tracking-wider">+8%</span>
+              <span className="text-xs text-[#FF5A4E] font-bold uppercase tracking-wider">+8%</span>
             </div>
-            <p className="text-gray-400 text-sm font-medium mb-1">Unique Listeners</p>
+            <p className="text-gray-400 text-sm font-medium mb-1">Unique listeners</p>
             <p className="text-3xl font-black text-white">{analytics.totalUniquePlays.toLocaleString()}</p>
           </div>
 
@@ -241,7 +241,7 @@ export default function ProfileAnalytics() {
               </div>
               <span className="text-xs text-[#8B5CF6] font-bold uppercase tracking-wider">+15%</span>
             </div>
-            <p className="text-gray-400 text-sm font-medium mb-1">Total Likes</p>
+            <p className="text-gray-400 text-sm font-medium mb-1">Total likes</p>
             <p className="text-3xl font-black text-white">{analytics.totalLikes.toLocaleString()}</p>
           </div>
 
@@ -254,7 +254,7 @@ export default function ProfileAnalytics() {
               </div>
               <span className="text-xs text-primary-light font-bold uppercase tracking-wider">Active</span>
             </div>
-            <p className="text-gray-400 text-sm font-medium mb-1">Total Tracks</p>
+            <p className="text-gray-400 text-sm font-medium mb-1">Total tracks</p>
             <p className="text-3xl font-black text-white">{analytics.totalTracks}</p>
           </div>
         </div>
@@ -269,7 +269,7 @@ export default function ProfileAnalytics() {
                 </svg>
               </div>
               <div>
-                <h2 className="text-xl font-black text-text-primary">Listener Geography</h2>
+                <h2 className="text-xl font-black text-text-primary">Listener geography</h2>
                 <p className="text-sm text-gray-400">Where your fans are listening from</p>
               </div>
             </div>
@@ -305,7 +305,7 @@ export default function ProfileAnalytics() {
               </svg>
             </div>
             <div>
-              <h2 className="text-xl font-black text-text-primary">Track Performance</h2>
+              <h2 className="text-xl font-black text-text-primary">Track performance</h2>
               <p className="text-sm text-gray-400">How each of your tracks is performing</p>
             </div>
           </div>
@@ -320,18 +320,18 @@ export default function ProfileAnalytics() {
                 >
                   <div className="aspect-square relative overflow-hidden">
                     <img
-                      src={track.coverURL || '/placeholder-cover.jpg'}
+                      src={track.coverURL || '/brand/cover-placeholder.svg'}
                       alt={track.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement
-                        target.src = '/placeholder-cover.jpg'
+                        target.src = '/brand/cover-placeholder.svg'
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"></div>
                     <div className="absolute bottom-3 left-3 right-3">
                       <div className="flex gap-2 text-xs">
-                        <span className="px-2 py-1 bg-primary text-white font-black uppercase rounded">
+                        <span className="px-2 py-1 bg-primary text-on-flame font-black uppercase rounded">
                           {track.type}
                         </span>
                       </div>
@@ -349,11 +349,11 @@ export default function ProfileAnalytics() {
                       </div>
                       <div>
                         <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Unique</p>
-                        <p className="text-lg font-black text-[#10B981]">{track.uniquePlays?.toLocaleString() || 0}</p>
+                        <p className="text-lg font-black text-[#3DD68C]">{track.uniquePlays?.toLocaleString() || 0}</p>
                       </div>
                       <div>
                         <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Likes</p>
-                        <p className="text-lg font-black text-[#EF4444]">{track.likes.toLocaleString()}</p>
+                        <p className="text-lg font-black text-[#FF5A4E]">{track.likes.toLocaleString()}</p>
                       </div>
                     </div>
                   </div>

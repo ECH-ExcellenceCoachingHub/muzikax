@@ -37,7 +37,7 @@ Looking forward, the potential for Rwandan Afrobeats to influence global music t
       date: "2024-01-15",
       category: "Culture",
       readTime: "8 min read",
-      image: "/placeholder-blog-1.jpg",
+      image: "/brand/cover-placeholder.svg",
       slug: "rise-of-rwandan-afrobeats"
     },
     {
@@ -59,7 +59,7 @@ The future looks bright for African music distribution. As technology continues 
       date: "2024-01-10",
       category: "Technology",
       readTime: "6 min read",
-      image: "/placeholder-blog-2.jpg",
+      image: "/brand/cover-placeholder.svg",
       slug: "technology-transforming-african-music"
     },
     {
@@ -88,7 +88,7 @@ Remember that sustainable careers are built gradually. Focus on consistent growt
       date: "2024-01-05",
       category: "Career",
       readTime: "10 min read",
-      image: "/placeholder-blog-3.jpg",
+      image: "/brand/cover-placeholder.svg",
       slug: "sustainable-careers-for-artists"
     },
     {
@@ -120,7 +120,7 @@ The journey from bedroom producer to studio professional takes time and practice
       date: "2023-12-28",
       category: "Production",
       readTime: "12 min read",
-      image: "/placeholder-blog-4.jpg",
+      image: "/brand/cover-placeholder.svg",
       slug: "music-production-guide"
     }
   ];
@@ -134,10 +134,10 @@ The journey from bedroom producer to studio professional takes time and practice
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-16">
+      <div className="bg-primary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">MuzikaX Blog</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">MuzikaX blog</h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Insights, stories, and resources for music creators and enthusiasts
             </p>
@@ -154,7 +154,7 @@ The journey from bedroom producer to studio professional takes time and practice
               onClick={() => setSelectedCategory(category)}
               className={`px-6 py-2 rounded-full font-medium transition-all ${
                 selectedCategory === category
-                  ? "bg-primary text-white"
+                  ? "bg-primary text-on-flame"
                   : "bg-gray-800 text-gray-300 hover:bg-gray-700"
               }`}
             >
@@ -190,7 +190,7 @@ The journey from bedroom producer to studio professional takes time and practice
                 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-light rounded-full flex items-center justify-center">
+                    <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
                       <span className="text-white font-bold">
                         {post.author.split(' ').map(n => n[0]).join('')}
                       </span>
@@ -205,7 +205,7 @@ The journey from bedroom producer to studio professional takes time and practice
                     href={`/blog/${post.slug}`}
                     className="text-primary hover:text-primary font-medium flex items-center gap-1 group-hover:gap-2 transition-all"
                   >
-                    Read More
+                    Read more
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
                     </svg>
@@ -218,7 +218,7 @@ The journey from bedroom producer to studio professional takes time and practice
 
         {/* Newsletter Signup */}
         <div className="mt-16 bg-gradient-to-r from-primary/10 to-primary-light/10 rounded-xl p-8 border border-primary/20 text-center">
-          <h2 className="text-2xl font-bold mb-4 text-text-primary">Stay Updated</h2>
+          <h2 className="text-2xl font-bold mb-4 text-text-primary">Stay updated</h2>
           <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
             Subscribe to our newsletter for the latest music industry insights, artist spotlights, and platform updates delivered to your inbox.
           </p>
@@ -229,7 +229,7 @@ The journey from bedroom producer to studio professional takes time and practice
               placeholder="Enter your email"
               className="flex-1 px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-white placeholder-gray-400"
             />
-            <button className="bg-gradient-to-r from-primary to-primary-light text-white px-6 py-3 rounded-lg font-semibold hover:from-primary hover:to-primary-light transition-all">
+            <button className="bg-primary text-on-flame px-6 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all">
               Subscribe
             </button>
           </div>

@@ -17,7 +17,7 @@ interface Creator {
 const generateAvatar = (name: string) => {
   const firstLetter = name.charAt(0).toUpperCase()
   return (
-    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center mx-auto">
+    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-primary flex items-center justify-center mx-auto">
       <span className="text-3xl font-bold text-white">{firstLetter}</span>
     </div>
   )
@@ -182,7 +182,7 @@ export default function ArtistsPage() {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'popular' | 'alphabetical')}
             >
-              <option value="popular">Most Popular</option>
+              <option value="popular">Most popular</option>
               <option value="alphabetical">Alphabetical</option>
             </select>
           </div>

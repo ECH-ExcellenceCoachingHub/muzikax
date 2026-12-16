@@ -108,9 +108,9 @@ export default function MuzikaXStemPlayer({ onClose }: MuzikaXStemPlayerProps) {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
-          <h3 className="text-2xl font-bold flex items-center gap-3 text-text-primary">
-            <span>🎵</span>
-            Stem Player
+          <h3 className="text-2xl font-bold flex items-center gap-3 text-text-primary font-display">
+            <span></span>
+            Stem player
           </h3>
           <button
             onClick={onClose}
@@ -132,7 +132,7 @@ export default function MuzikaXStemPlayer({ onClose }: MuzikaXStemPlayerProps) {
           <div className="mb-6 p-6 bg-green-500/10 border border-green-500/30 rounded-2xl">
             <div className="flex items-center gap-3 text-green-400">
               <div className="w-2 h-2 bg-green-400 rounded-full" />
-              <span>✅ Stems loaded - Perfect quality!</span>
+              <span>Stems loaded - Perfect quality!</span>
             </div>
           </div>
         ) : (
@@ -158,12 +158,12 @@ export default function MuzikaXStemPlayer({ onClose }: MuzikaXStemPlayerProps) {
               !hasStems
                 ? 'bg-gray-800/30 border-gray-700 text-gray-500 cursor-not-allowed opacity-50'
                 : isKaraokeMode
-                  ? 'bg-gradient-to-br from-primary to-primary-light border-white/40 text-white'
+                  ? 'bg-primary border-white/40 text-on-flame'
                   : 'bg-white/5 border-white/10 text-white/70 hover:bg-white/10'
             }`}
           >
-            <div className="text-2xl mb-2">🎤</div>
-            <div className="font-bold">Karaoke Mode</div>
+            <div className="text-2xl mb-2"></div>
+            <div className="font-bold">Karaoke mode</div>
             <div className="text-xs opacity-70">
               {!hasStems ? 'Processing...' : 'Remove vocals'}
             </div>
@@ -180,8 +180,8 @@ export default function MuzikaXStemPlayer({ onClose }: MuzikaXStemPlayerProps) {
                   : 'bg-white/5 border-white/10 text-white/70 hover:bg-white/10'
             }`}
           >
-            <div className="text-2xl mb-2">🎸</div>
-            <div className="font-bold">Instrumental Boost</div>
+            <div className="text-2xl mb-2"></div>
+            <div className="font-bold">Instrumental boost</div>
             <div className="text-xs opacity-70">
               {!hasStems ? 'Processing...' : 'Enhance music'}
             </div>
@@ -191,15 +191,15 @@ export default function MuzikaXStemPlayer({ onClose }: MuzikaXStemPlayerProps) {
         {/* Stem Sliders */}
         {hasStems && (
           <div className="space-y-6 mb-6">
-            <h4 className="text-sm font-semibold text-white/70 uppercase tracking-wider">
-              Stem Mixer
+            <h4 className="text-xs font-extrabold text-text-muted uppercase tracking-[0.12em]">
+              Stem mixer
             </h4>
 
             {[
-              { id: 'vocals', label: 'Vocals', icon: '🎤' },
-              { id: 'drums', label: 'Drums', icon: '🥁' },
-              { id: 'bass', label: 'Bass', icon: '🎸' },
-              { id: 'other', label: 'Other', icon: '🎹' }
+              { id: 'vocals', label: 'Vocals', icon: '' },
+              { id: 'drums', label: 'Drums', icon: '' },
+              { id: 'bass', label: 'Bass', icon: '' },
+              { id: 'other', label: 'Other', icon: '' }
             ].map((stem) => (
               <div key={stem.id} className="bg-white/5 rounded-2xl p-4 border border-white/10">
                 <div className="flex items-center justify-between mb-3">
@@ -230,13 +230,13 @@ export default function MuzikaXStemPlayer({ onClose }: MuzikaXStemPlayerProps) {
           onClick={resetStems}
           className="w-full p-4 bg-white/10 hover:bg-white/20 text-white rounded-2xl font-bold transition-all"
         >
-          🔄 Reset All Stems
+          Reset All Stems
         </button>
 
         {/* Info */}
         <div className="mt-6 p-4 bg-purple-500/10 border border-primary/20 rounded-2xl">
           <p className="text-sm text-purple-200">
-            💡 <strong>Pro Tip:</strong> Pre-processed stems provide studio-quality separation with zero noise!
+            <strong>Pro Tip:</strong> Pre-processed stems provide studio-quality separation with zero noise!
           </p>
         </div>
       </div>

@@ -140,7 +140,7 @@ const PWAInstallPrompt = () => {
         {/* Install */}
         <button
           onClick={installApp}
-          className="flex-shrink-0 bg-gradient-to-r from-primary-light via-primary-hover to-primary text-[#1a1200] font-bold text-xs px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg shadow-md shadow-primary/25 hover:brightness-110 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#121214]"
+          className="flex-shrink-0 bg-primary text-[#171513] font-bold text-xs px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg shadow-md  hover:brightness-110 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#171513]"
         >
           Install
         </button>

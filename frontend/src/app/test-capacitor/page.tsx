@@ -81,7 +81,7 @@ export default function CapacitorTestPage() {
               <span className={`px-3 py-1 rounded-full text-sm ${
                 nativeStatus 
                   ? 'bg-green-600 text-white' 
-                  : 'bg-yellow-600 text-white'
+                  : 'bg-yellow-600 text-on-flame'
               }`}>
                 {nativeStatus ? '✅ Yes' : '⚠️ Web Browser'}
               </span>
@@ -150,13 +150,13 @@ export default function CapacitorTestPage() {
               onClick={handleCameraTest}
               className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg font-medium transition-colors"
             >
-              Take Photo
+              Take photo
             </button>
             <button
               onClick={handleGalleryTest}
               className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg font-medium transition-colors"
             >
-              Pick from Gallery
+              Pick from gallery
             </button>
           </div>
         </div>
@@ -168,14 +168,14 @@ export default function CapacitorTestPage() {
             onClick={handleShareTest}
             className="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-lg font-medium transition-colors"
           >
-            Test Share Dialog
+            Test share dialog
           </button>
         </div>
 
         {/* Test Results */}
         {testResult && (
           <div className="bg-gray-800 rounded-lg p-6 mb-6 border-l-4 border-pink-500">
-            <h2 className="text-lg font-semibold mb-2 text-text-primary">📝 Test Result</h2>
+            <h2 className="text-lg font-semibold mb-2 text-text-primary font-sans">📝 Test Result</h2>
             <p className="text-gray-300">{testResult}</p>
           </div>
         )}

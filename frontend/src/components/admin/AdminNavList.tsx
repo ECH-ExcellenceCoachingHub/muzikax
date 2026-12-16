@@ -28,7 +28,7 @@ export default function AdminNavList({
           {collapsed ? (
             <div className="mx-auto mb-2 h-px w-8 bg-gray-800" aria-hidden="true" />
           ) : (
-            <h2 className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+            <h2 className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-500 font-sans">
               {section.title}
             </h2>
           )}
@@ -54,7 +54,7 @@ export default function AdminNavList({
                   >
                     {active && (
                       <span
-                        className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-gradient-to-b from-primary to-primary-light"
+                        className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-primary"
                         aria-hidden="true"
                       />
                     )}

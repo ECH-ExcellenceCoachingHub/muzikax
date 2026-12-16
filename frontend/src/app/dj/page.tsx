@@ -49,7 +49,7 @@ function Modal({ title, onClose, children, wide }: { title: string; onClose: () 
         className={`w-full ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'} max-h-[90dvh] overflow-y-auto bg-surface-elevated border border-border-medium rounded-t-3xl sm:rounded-2xl shadow-2xl shadow-black/60`}
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-border-light">
-          <h2 className="text-base font-bold text-text-primary">{title}</h2>
+          <h2 className="text-base font-bold text-text-primary font-sans">{title}</h2>
           <button onClick={onClose} aria-label="Close" className="w-8 h-8 rounded-full flex items-center justify-center text-text-secondary hover:text-text-primary hover:bg-surface-overlay">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24"><path strokeLinecap="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
@@ -353,7 +353,7 @@ export default function DJPage() {
           </button>
           <div className="mr-auto">
             <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-primary leading-none">MuzikaX</p>
-            <h1 className="text-base font-extrabold leading-tight">DJ Mode</h1>
+            <h1 className="text-base font-extrabold leading-tight font-sans">DJ mode</h1>
           </div>
 
           {/* Auto DJ */}
@@ -643,7 +643,7 @@ export default function DJPage() {
               <div className="flex flex-wrap justify-end gap-2">
                 <button onClick={() => download(saving.blob, savedMix.title)} className={ghostBtn}>Download</button>
                 {canPublish && !savedMix.publishedTrackId && (
-                  <button onClick={() => doPublish(savedMix._id)} className={primaryBtn}>Publish to Mixes</button>
+                  <button onClick={() => doPublish(savedMix._id)} className={primaryBtn}>Publish to mixes</button>
                 )}
                 <button onClick={() => setSaving(null)} className={ghostBtn}>Done</button>
               </div>

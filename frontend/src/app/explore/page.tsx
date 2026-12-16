@@ -500,7 +500,7 @@ function ExploreContent() {
       {/* Main Content */}
       <main className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 pt-16 sm:pt-20 md:pt-16 lg:pt-8 pb-32 space-y-4 sm:space-y-6 md:space-y-8">
       {/* Mobile Header with Back Button */}
-      <div className="md:hidden sticky top-0 z-50 bg-gradient-to-r from-amber-500 via-amber-500/95 to-orange-600 backdrop-blur-md border-b border-white/10 shadow-2xl">
+      <div className="md:hidden sticky top-0 z-50 bg-primary backdrop-blur-md border-b border-white/10 shadow-2xl">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-3">
             <button
@@ -525,7 +525,7 @@ function ExploreContent() {
             onClick={() => handleCategoryClick('')}
             className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap flex-shrink-0 transition-all duration-200 active:scale-95 ${
               selectedCategory === null
-                ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-lg shadow-amber-500/30 scale-105'
+                ? 'bg-primary text-black shadow-lg shadow-amber-500/30 scale-105'
                 : 'bg-white/5 text-white/80 hover:text-white hover:bg-white/10 border border-white/10'
             }`}
           >
@@ -537,7 +537,7 @@ function ExploreContent() {
               onClick={() => handleCategoryClick(category.id)}
               className={`px-3 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap flex-shrink-0 transition-all duration-200 active:scale-95 ${
                 selectedCategory === category.id
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-lg shadow-amber-500/30 scale-105'
+                  ? 'bg-primary text-black shadow-lg shadow-amber-500/30 scale-105'
                   : 'bg-white/5 text-white/80 hover:text-white hover:bg-white/10 border border-white/10'
               }`}
             >
@@ -582,7 +582,7 @@ function ExploreContent() {
             <button
               className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all flex-shrink-0 ${
                 selectedCategory === null
-                  ? 'bg-gradient-to-r from-primary to-primary-hover text-white shadow-lg shadow-primary/20 scale-105'
+                  ? 'bg-primary text-on-flame shadow-lg  scale-105'
                   : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50 border border-gray-700/50 hover:scale-105'
               }`}
               onClick={() => handleCategoryClick('')}
@@ -595,7 +595,7 @@ function ExploreContent() {
                 key={category.id}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 whitespace-nowrap flex-shrink-0 ${
                   selectedCategory === category.id
-                    ? 'bg-gradient-to-r from-primary-light to-primary-hover text-gray-900 shadow-lg shadow-primary-light/30 scale-105 ring-2 ring-primary-light/40'
+                    ? 'bg-primary text-gray-900 shadow-lg  scale-105 ring-2 ring-primary-light/40'
                     : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50 border border-gray-700/50 hover:scale-105 hover:text-white'
                 }`}
                 onClick={() => handleCategoryClick(category.id)}
@@ -614,7 +614,7 @@ function ExploreContent() {
                   </svg>
                 </summary>
                 <div className="fixed z-50 inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8" onClick={(e) => e.stopPropagation()}>
-                  <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-2xl shadow-primary/50 border border-gray-700/50 max-h-[80vh] w-full max-w-md overflow-hidden">
+                  <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-2xl  border border-gray-700/50 max-h-[80vh] w-full max-w-md overflow-hidden">
                     <div className="p-4 border-b border-gray-700/50 flex justify-between items-center">
                       <h3 className="text-lg font-bold text-text-primary">{t('moreGenres')}</h3>
                       <button 
@@ -636,7 +636,7 @@ function ExploreContent() {
                             key={category.id}
                             className={`px-3 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap ${
                               selectedCategory === category.id
-                                ? 'bg-gradient-to-r from-primary-light to-primary-hover text-gray-900 shadow-lg shadow-primary-light/20'
+                                ? 'bg-primary text-gray-900 shadow-lg '
                                 : 'bg-gray-700/50 text-gray-300 hover:bg-gray-600/50'
                             }`}
                             onClick={() => {
@@ -757,7 +757,7 @@ function ExploreContent() {
             <button
               className={`flex items-center gap-2 py-2.5 px-5 sm:px-6 rounded-full transition-all duration-300 font-semibold text-xs sm:text-sm whitespace-nowrap flex-shrink-0 ${
                 activeTab === 'tracks'
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-md'
+                  ? 'bg-primary text-black shadow-md'
                   : 'text-white/50 hover:text-white/80 hover:bg-white/5'
               }`}
               onClick={() => setActiveTab('tracks')}
@@ -768,7 +768,7 @@ function ExploreContent() {
             <button
               className={`flex items-center gap-2 py-2.5 px-5 sm:px-6 rounded-full transition-all duration-300 font-semibold text-xs sm:text-sm whitespace-nowrap flex-shrink-0 ${
                 activeTab === 'beats'
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-md'
+                  ? 'bg-primary text-black shadow-md'
                   : 'text-white/50 hover:text-white/80 hover:bg-white/5'
               }`}
               onClick={() => setActiveTab('beats')}
@@ -779,7 +779,7 @@ function ExploreContent() {
             <button
               className={`flex items-center gap-2 py-2.5 px-5 sm:px-6 rounded-full transition-all duration-300 font-semibold text-xs sm:text-sm whitespace-nowrap flex-shrink-0 ${
                 activeTab === 'albums'
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-md'
+                  ? 'bg-primary text-black shadow-md'
                   : 'text-white/50 hover:text-white/80 hover:bg-white/5'
               }`}
               onClick={() => setActiveTab('albums')}
@@ -790,7 +790,7 @@ function ExploreContent() {
             <button
               className={`flex items-center gap-2 py-2.5 px-5 sm:px-6 rounded-full transition-all duration-300 font-semibold text-xs sm:text-sm whitespace-nowrap flex-shrink-0 ${
                 activeTab === 'playlists'
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-md'
+                  ? 'bg-primary text-black shadow-md'
                   : 'text-white/50 hover:text-white/80 hover:bg-white/5'
               }`}
               onClick={() => setActiveTab('playlists')}
@@ -801,7 +801,7 @@ function ExploreContent() {
             <button
               className={`flex items-center gap-2 py-2.5 px-5 sm:px-6 rounded-full transition-all duration-300 font-semibold text-xs sm:text-sm whitespace-nowrap flex-shrink-0 ${
                 activeTab === 'creators'
-                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-black shadow-md'
+                  ? 'bg-primary text-black shadow-md'
                   : 'text-white/50 hover:text-white/80 hover:bg-white/5'
               }`}
               onClick={() => setActiveTab('creators')}
@@ -834,7 +834,7 @@ function ExploreContent() {
                                 id: beat.id,
                                 title: beat.title,
                                 artist: beat.artist,
-                                coverImage: beat.coverImage || beat.coverURL || '/placeholder-track.png',
+                                coverImage: beat.coverImage || beat.coverURL || '/brand/cover-placeholder.svg',
                                 audioUrl: beat.audioURL,
                                 plays: beat.plays || 0,
                                 likes: beat.likes || 0,
@@ -851,7 +851,7 @@ function ExploreContent() {
                                   id: b.id,
                                   title: b.title,
                                   artist: b.artist,
-                                  coverImage: b.coverImage || b.coverURL || '/placeholder-track.png',
+                                  coverImage: b.coverImage || b.coverURL || '/brand/cover-placeholder.svg',
                                   audioUrl: b.audioURL || '',
                                   plays: b.plays || 0,
                                   likes: b.likes || 0,
@@ -881,12 +881,12 @@ function ExploreContent() {
                           {/* Track Cover */}
                           <div className="relative w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden">
                             <img 
-                              src={beat.coverImage || beat.coverURL || '/placeholder-track.png'} 
+                              src={beat.coverImage || beat.coverURL || '/brand/cover-placeholder.svg'} 
                               alt={beat.title} 
                               className="w-full h-full object-cover"
                               onError={(e) => {
                                 const target = e.target as HTMLImageElement;
-                                target.src = '/placeholder-track.png';
+                                target.src = '/brand/cover-placeholder.svg';
                               }}
                             />
                             {/* Beat badge */}
@@ -948,12 +948,12 @@ function ExploreContent() {
                       <div key={`beat-${beat.id}-desktop`} className="group card-bg rounded-lg sm:rounded-2xl overflow-hidden">
                         <div className="relative">
                           <img 
-                            src={beat.coverImage || beat.coverURL || '/placeholder-track.png'} 
+                            src={beat.coverImage || beat.coverURL || '/brand/cover-placeholder.svg'} 
                             alt={beat.title} 
                             className="w-full aspect-square sm:h-48 md:h-56 object-cover"
                             onError={(e) => {
                               const target = e.target as HTMLImageElement;
-                              target.src = '/placeholder-track.png';
+                              target.src = '/brand/cover-placeholder.svg';
                             }}
                           />
                           <div className="absolute top-3 left-3">
@@ -968,8 +968,8 @@ function ExploreContent() {
                           </div>
                           {beat.paymentType === 'paid' && beat.price && (
                             <div className="absolute top-10 right-3">
-                              <span className="px-2 py-1 text-xs rounded-full bg-yellow-600 text-white">
-                                {beat.price.toLocaleString()} RWF
+                              <span className="px-2 py-1 text-xs rounded-full bg-yellow-600 text-on-flame">
+                                RWF {beat.price.toLocaleString('en-US')}
                               </span>
                             </div>
                           )}
@@ -981,7 +981,7 @@ function ExploreContent() {
                                     id: beat.id,
                                     title: beat.title,
                                     artist: beat.artist,
-                                    coverImage: beat.coverImage || beat.coverURL || '/placeholder-track.png',
+                                    coverImage: beat.coverImage || beat.coverURL || '/brand/cover-placeholder.svg',
                                     audioUrl: beat.audioURL,
                                     plays: beat.plays || 0,
                                     likes: beat.likes || 0,
@@ -998,7 +998,7 @@ function ExploreContent() {
                                       id: b.id,
                                       title: b.title,
                                       artist: b.artist,
-                                      coverImage: b.coverImage || b.coverURL || '/placeholder-track.png',
+                                      coverImage: b.coverImage || b.coverURL || '/brand/cover-placeholder.svg',
                                       audioUrl: b.audioURL || '',
                                       plays: b.plays || 0,
                                       likes: b.likes || 0,
@@ -1044,7 +1044,7 @@ function ExploreContent() {
                                     id: beat.id,
                                     title: beat.title,
                                     artist: beat.artist,
-                                    coverImage: beat.coverImage || beat.coverURL || '/placeholder-track.png',
+                                    coverImage: beat.coverImage || beat.coverURL || '/brand/cover-placeholder.svg',
                                     audioUrl: beat.audioURL || '',
                                     duration: undefined,
                                     creatorId: beat.creatorId,
@@ -1121,12 +1121,12 @@ function ExploreContent() {
                   <div key={`album-${album.id}`} className="group card-bg rounded-lg xs:rounded-xl sm:rounded-2xl overflow-hidden">
                     <div className="relative">
                       <img 
-                        src={album.coverImage || album.coverURL || '/placeholder-album.png'} 
+                        src={album.coverImage || album.coverURL || '/brand/cover-placeholder.svg'} 
                         alt={album.title} 
                         className="w-full aspect-square sm:h-48 md:h-56 object-cover"
                         onError={(e) => {
                           const target = e.target as HTMLImageElement;
-                          target.src = '/placeholder-album.png';
+                          target.src = '/brand/cover-placeholder.svg';
                         }}
                       />
                       
@@ -1136,7 +1136,7 @@ function ExploreContent() {
                           {/* Second layer */}
                           <div className="absolute top-1 left-1 w-full h-full rounded-xl overflow-hidden shadow-lg border border-white/20 pointer-events-none">
                             <img 
-                              src={album.coverImage || album.coverURL || '/placeholder-album.png'} 
+                              src={album.coverImage || album.coverURL || '/brand/cover-placeholder.svg'} 
                               alt={album.title} 
                               className="w-full h-full object-cover opacity-80"
                             />
@@ -1146,7 +1146,7 @@ function ExploreContent() {
                           {(album.tracks?.length || 0) > 3 && (
                             <div className="absolute top-2 left-2 w-full h-full rounded-xl overflow-hidden shadow-lg border border-white/15 pointer-events-none">
                               <img 
-                                src={album.coverImage || album.coverURL || '/placeholder-album.png'} 
+                                src={album.coverImage || album.coverURL || '/brand/cover-placeholder.svg'} 
                                 alt={album.title} 
                                 className="w-full h-full object-cover opacity-60"
                               />
@@ -1173,7 +1173,7 @@ function ExploreContent() {
                                   id: firstTrack._id || firstTrack.id,
                                   title: firstTrack.title,
                                   artist: album.artist,
-                                  coverImage: album.coverImage || album.coverURL || '/placeholder-album.png',
+                                  coverImage: album.coverImage || album.coverURL || '/brand/cover-placeholder.svg',
                                   audioUrl: firstTrack.audioURL,
                                   plays: firstTrack.plays || 0,
                                   likes: firstTrack.likes || 0,
@@ -1187,7 +1187,7 @@ function ExploreContent() {
                                     id: t._id || t.id || 'unknown',
                                     title: t.title,
                                     artist: album.artist,
-                                    coverImage: album.coverImage || album.coverURL || '/placeholder-album.png',
+                                    coverImage: album.coverImage || album.coverURL || '/brand/cover-placeholder.svg',
                                     audioUrl: t.audioURL,
                                     plays: t.plays || 0,
                                     likes: t.likes || 0,
@@ -1224,7 +1224,7 @@ function ExploreContent() {
                               }
                             }
                           }}
-                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-primary flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-lg hover:bg-[#E67E00] hover:scale-105">
+                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-primary flex items-center justify-center text-on-flame opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-lg hover:bg-[#E5560A] hover:scale-105">
                           <svg className="w-6 h-6 sm:w-7 sm:h-7 ml-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd"></path>
                           </svg>
@@ -1273,13 +1273,13 @@ function ExploreContent() {
                     <div className="relative">
                       <img 
                         src={playlist.tracks && playlist.tracks.length > 0 ? 
-                          (playlist.tracks[0].coverURL || '/placeholder-playlist.png') : 
-                          '/placeholder-playlist.png'} 
+                          (playlist.tracks[0].coverURL || '/brand/cover-placeholder.svg') : 
+                          '/brand/cover-placeholder.svg'} 
                         alt={playlist.name} 
                         className="w-full aspect-square sm:h-48 md:h-56 object-cover"
                         onError={(e) => {
                           const target = e.target as HTMLImageElement;
-                          target.src = '/placeholder-playlist.png';
+                          target.src = '/brand/cover-placeholder.svg';
                         }}
                       />
                       
@@ -1290,8 +1290,8 @@ function ExploreContent() {
                           <div className="absolute top-1 left-1 w-full h-full rounded-xl overflow-hidden shadow-lg border border-white/20 pointer-events-none">
                             <img 
                               src={playlist.tracks && playlist.tracks.length > 0 ? 
-                                (playlist.tracks[0].coverURL || '/placeholder-playlist.png') : 
-                                '/placeholder-playlist.png'} 
+                                (playlist.tracks[0].coverURL || '/brand/cover-placeholder.svg') : 
+                                '/brand/cover-placeholder.svg'} 
                               alt={playlist.name} 
                               className="w-full h-full object-cover opacity-80"
                             />
@@ -1302,8 +1302,8 @@ function ExploreContent() {
                             <div className="absolute top-2 left-2 w-full h-full rounded-xl overflow-hidden shadow-lg border border-white/15 pointer-events-none">
                               <img 
                                 src={playlist.tracks && playlist.tracks.length > 0 ? 
-                                  (playlist.tracks[0].coverURL || '/placeholder-playlist.png') : 
-                                  '/placeholder-playlist.png'} 
+                                  (playlist.tracks[0].coverURL || '/brand/cover-placeholder.svg') : 
+                                  '/brand/cover-placeholder.svg'} 
                                 alt={playlist.name} 
                                 className="w-full h-full object-cover opacity-60"
                               />
@@ -1332,7 +1332,7 @@ function ExploreContent() {
                                   title: firstTrack.title,
                                   artist: typeof firstTrack.creatorId === 'object' && firstTrack.creatorId !== null ? 
                                     (firstTrack.creatorId as any).name : 'Unknown Artist',
-                                  coverImage: firstTrack.coverURL || '/placeholder-playlist.png',
+                                  coverImage: firstTrack.coverURL || '/brand/cover-placeholder.svg',
                                   audioUrl: firstTrack.audioURL,
                                   plays: firstTrack.plays || 0,
                                   likes: firstTrack.likes || 0,
@@ -1346,7 +1346,7 @@ function ExploreContent() {
                                   title: t.title,
                                   artist: typeof t.creatorId === 'object' && t.creatorId !== null ? 
                                     (t.creatorId as any).name : 'Unknown Artist',
-                                  coverImage: t.coverURL || '/placeholder-playlist.png',
+                                  coverImage: t.coverURL || '/brand/cover-placeholder.svg',
                                   audioUrl: t.audioURL,
                                   plays: t.plays || 0,
                                   likes: t.likes || 0,
@@ -1384,7 +1384,7 @@ function ExploreContent() {
                               }
                             }
                           }}
-                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-primary flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-lg hover:bg-[#E67E00] hover:scale-105">
+                          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-primary flex items-center justify-center text-on-flame opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-lg hover:bg-[#E5560A] hover:scale-105">
                           <svg className="w-6 h-6 sm:w-7 sm:h-7 ml-1" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd"></path>
                           </svg>
@@ -1438,7 +1438,7 @@ function ExploreContent() {
                               id: track.id,
                               title: track.title,
                               artist: track.artist,
-                              coverImage: track.coverImage || track.coverURL || '/placeholder-track.png',
+                              coverImage: track.coverImage || track.coverURL || '/brand/cover-placeholder.svg',
                               audioUrl: fullTrack.audioURL,
                               plays: fullTrack.plays || 0,
                               likes: fullTrack.likes || 0,
@@ -1485,12 +1485,12 @@ function ExploreContent() {
                         {/* Track Cover */}
                         <div className="relative w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden">
                           <img 
-                            src={track.coverImage || track.coverURL || '/placeholder-track.png'} 
+                            src={track.coverImage || track.coverURL || '/brand/cover-placeholder.svg'} 
                             alt={track.title} 
                             className="w-full h-full object-cover"
                             onError={(e) => {
                               const target = e.target as HTMLImageElement;
-                              target.src = '/placeholder-track.png';
+                              target.src = '/brand/cover-placeholder.svg';
                             }}
                           />
                           {/* Play Button Overlay */}
@@ -1540,12 +1540,12 @@ function ExploreContent() {
                     <div key={`track-${track.id}-desktop`} className="group card-bg rounded-lg sm:rounded-2xl overflow-hidden">
                       <div className="relative">
                         <img 
-                          src={track.coverImage || track.coverURL || '/placeholder-track.png'} 
+                          src={track.coverImage || track.coverURL || '/brand/cover-placeholder.svg'} 
                           alt={track.title} 
                           className="w-full aspect-square sm:h-48 md:h-56 object-cover"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;
-                            target.src = '/placeholder-track.png';
+                            target.src = '/brand/cover-placeholder.svg';
                           }}
                         />
                         <div className="absolute inset-0 flex items-end justify-end p-2 sm:p-3 pointer-events-none">
@@ -1557,7 +1557,7 @@ function ExploreContent() {
                                   id: track.id,
                                   title: track.title,
                                   artist: track.artist,
-                                  coverImage: track.coverImage || track.coverURL || '/placeholder-track.png',
+                                  coverImage: track.coverImage || track.coverURL || '/brand/cover-placeholder.svg',
                                   audioUrl: fullTrack.audioURL,
                                   plays: fullTrack.plays || 0,
                                   likes: fullTrack.likes || 0,
@@ -1631,7 +1631,7 @@ function ExploreContent() {
                                     id: track._id || track.id || 'unknown',
                                     title: track.title,
                                     artist: track.artist,
-                                    coverImage: track.coverImage || track.coverURL || '/placeholder-track.png',
+                                    coverImage: track.coverImage || track.coverURL || '/brand/cover-placeholder.svg',
                                     audioUrl: fullTrack.audioURL,
                                     duration: fullTrack.duration ? (fullTrack.duration.includes(':') ? 
                                       (() => {
@@ -1734,7 +1734,7 @@ function ExploreContent() {
                     </div>
                     
                     <button 
-                      className={`w-full py-2 xs:py-2.5 sm:py-3 rounded-lg font-bold hover:opacity-90 transition-all duration-300 text-xs xs:text-sm sm:text-base shadow-md hover:shadow-lg transform hover:-translate-y-0.5 ${followStatus[creator._id || creator.id || ''] ? 'bg-gray-600 text-white' : 'bg-gradient-to-r from-primary-light to-primary-hover text-gray-900'}`}
+                      className={`w-full py-2 xs:py-2.5 sm:py-3 rounded-lg font-bold hover:opacity-90 transition-all duration-300 text-xs xs:text-sm sm:text-base shadow-md hover:shadow-lg transform hover:-translate-y-0.5 ${followStatus[creator._id || creator.id || ''] ? 'bg-gray-600 text-white' : 'bg-primary text-gray-900'}`}
                       onClick={async (e) => {
                         e.stopPropagation();
                         const creatorId = creator._id || creator.id;

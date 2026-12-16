@@ -201,7 +201,7 @@ export default function ItecPayPayment({ trackId, trackTitle, price, onClose, on
           <div className="flex items-center justify-between gap-4 rounded-xl bg-surface-elevated border border-border-light px-4 py-3.5 mb-5">
             <p className="text-sm font-medium text-text-primary truncate">{trackTitle}</p>
             <p className="flex-shrink-0 font-display font-bold text-lg text-primary">
-              {price.toLocaleString()} <span className="text-xs font-medium text-text-muted">RWF</span>
+              <span className="text-xs font-medium text-text-muted">RWF</span> {price.toLocaleString('en-US')}
             </p>
           </div>
 
@@ -279,9 +279,9 @@ export default function ItecPayPayment({ trackId, trackTitle, price, onClose, on
               <button
                 onClick={pay}
                 disabled={!canPay}
-                className="w-full rounded-xl bg-primary-gradient py-3.5 font-semibold text-black shadow-lg shadow-primary/20 transition hover:brightness-110 active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
+                className="w-full rounded-xl bg-primary-gradient py-3.5 font-semibold text-black shadow-lg  transition hover:brightness-110 active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
               >
-                Pay {price.toLocaleString()} RWF
+                Pay RWF {price.toLocaleString('en-US')}
               </button>
             </div>
           )}
@@ -302,7 +302,7 @@ export default function ItecPayPayment({ trackId, trackTitle, price, onClose, on
               <div>
                 <p className="font-display font-semibold text-lg text-text-primary">Approve on your phone</p>
                 <p className="mt-1 text-sm text-text-secondary">
-                  Enter your {method === 'airtel' ? 'Airtel Money' : 'MoMo'} PIN to pay {price.toLocaleString()} RWF.
+                  Enter your {method === 'airtel' ? 'Airtel Money' : 'MoMo'} PIN to pay RWF {price.toLocaleString('en-US')}.
                 </p>
               </div>
               <div className="w-full rounded-full h-1.5 bg-surface-elevated overflow-hidden">

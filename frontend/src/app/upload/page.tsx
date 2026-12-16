@@ -443,7 +443,7 @@ export default function Upload() {
     if (result.trackId) {
       setStemProcessingStatus('queued');
       setEstimatedTime(result.estimatedTime || '2-3 minutes');
-      alert(`✅ Track uploaded! 🎵 Stem separation started (${result.estimatedTime || '2-3 min'})`);
+      alert(`Track uploaded! Stem separation started (${result.estimatedTime || '2-3 min'})`);
       
       // Start polling for stem completion
       pollStemCompletion(result.trackId);
@@ -702,7 +702,7 @@ export default function Upload() {
                 </svg>
               </div>
               
-              <h2 className="text-base sm:text-lg md:text-2xl font-bold mb-1 sm:mb-2 md:mb-3 text-text-primary">Become a Creator</h2>
+              <h2 className="text-base sm:text-lg md:text-2xl font-bold mb-1 sm:mb-2 md:mb-3 text-text-primary font-sans md:font-display">Become a creator</h2>
               <p className="text-gray-400 text-xs sm:text-sm md:text-base mb-3 sm:mb-4 md:mb-6">
                 You need to upgrade your account to upload music. Please select your creator type below.
               </p>
@@ -714,7 +714,7 @@ export default function Upload() {
                     type="button"
                     className={`py-1.5 sm:py-2 md:py-3 px-1 sm:px-2 rounded-lg text-xs sm:text-sm md:text-base font-medium transition-all ${
                       selectedCreatorType === type
-                        ? 'bg-primary text-white'
+                        ? 'bg-primary text-on-flame'
                         : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50'
                     }`}
                     onClick={() => setSelectedCreatorType(type)}
@@ -753,7 +753,7 @@ export default function Upload() {
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-8 sm:mb-12">
               <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold gradient-text mb-3 sm:mb-4 text-text-primary">
-                Upload Your Music
+                Upload your music
               </h1>
               <p className="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto">
                 Share your creations with the world. Upload your tracks and connect with fans across Rwanda and beyond.
@@ -767,17 +767,17 @@ export default function Upload() {
                   onClick={() => setIsAlbumUpload(false)}
                   className={`px-4 py-2 rounded-lg font-medium transition-all ${
                     !isAlbumUpload
-                      ? 'bg-primary text-white'
+                      ? 'bg-primary text-on-flame'
                       : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
                   }`}
                 >
-                  Single Track
+                  Single track
                 </button>
                 <button
                   onClick={() => setIsAlbumUpload(true)}
                   className={`px-4 py-2 rounded-lg font-medium transition-all ${
                     isAlbumUpload
-                      ? 'bg-primary text-white'
+                      ? 'bg-primary text-on-flame'
                       : 'bg-gray-800 text-gray-300 hover:bg-gray-700'
                   }`}
                 >
@@ -792,7 +792,7 @@ export default function Upload() {
                 <>
                   {/* Audio Upload Section */}
                   <div className="card-bg rounded-2xl p-5 sm:p-6">
-                    <h2 className="text-lg sm:text-xl font-medium mb-4 text-text-primary">Audio File</h2>
+                    <h2 className="text-lg sm:text-xl font-medium mb-4 text-text-primary font-sans sm:font-display">Audio file</h2>
                     
                     {!audioUrl ? (
                       <div className="flex flex-col space-y-2">
@@ -800,7 +800,7 @@ export default function Upload() {
                           type="file"
                           accept="audio/*"
                           onChange={handleAudioFileChange}
-                          className="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/80"
+                          className="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-on-flame hover:file:bg-primary/80"
                         />
                         {uploadProgress['audio'] > 0 && uploadProgress['audio'] <= 100 && (
                           <div className="space-y-1 mt-2">
@@ -827,7 +827,7 @@ export default function Upload() {
 
                   {/* Cover Image Upload Section */}
                   <div className="card-bg rounded-2xl p-5 sm:p-6">
-                    <h2 className="text-lg sm:text-xl font-medium mb-4 text-text-primary">Cover Image</h2>
+                    <h2 className="text-lg sm:text-xl font-medium mb-4 text-text-primary font-sans sm:font-display">Cover image</h2>
                     
                     {!coverUrl ? (
                       <div className="flex flex-col space-y-2">
@@ -835,7 +835,7 @@ export default function Upload() {
                           type="file"
                           accept="image/*"
                           onChange={handleCoverFileChange}
-                          className="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/80"
+                          className="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-on-flame hover:file:bg-primary/80"
                         />
                         {uploadProgress['cover'] > 0 && uploadProgress['cover'] <= 100 && (
                           <div className="space-y-1 mt-2">
@@ -873,7 +873,7 @@ export default function Upload() {
                   <div className="space-y-5 sm:space-y-6 card-bg rounded-2xl p-5 sm:p-6">
                     <div>
                       <label htmlFor="title" className="block text-sm font-medium text-gray-300 mb-2">
-                        Track Title
+                        Track title
                       </label>
                       <input
                         type="text"
@@ -939,7 +939,7 @@ export default function Upload() {
                       {type === 'beat' && (
                         <div>
                           <label htmlFor="paymentType" className="block text-sm font-medium text-gray-300 mb-2">
-                            Payment Type
+                            Payment type
                           </label>
                           <select
                             id="paymentType"
@@ -984,7 +984,7 @@ export default function Upload() {
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                       <div>
                         <label htmlFor="releaseDate" className="block text-sm font-medium text-gray-300 mb-2">
-                          Release Date
+                          Release date
                         </label>
                         <input
                           type="date"
@@ -1006,7 +1006,7 @@ export default function Upload() {
                           className="w-full px-3 py-2 sm:px-4 sm:py-3 bg-gray-800/50 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-sm sm:text-base"
                         >
                           <option value="public">Public</option>
-                          <option value="fans">Fans Only</option>
+                          <option value="fans">Fans only</option>
                           <option value="private">Private</option>
                         </select>
                       </div>
@@ -1058,7 +1058,7 @@ export default function Upload() {
                   <div className="space-y-5 sm:space-y-6 card-bg rounded-2xl p-5 sm:p-6">
                     <div>
                       <label htmlFor="albumTitle" className="block text-sm font-medium text-gray-300 mb-2">
-                        Album Title
+                        Album title
                       </label>
                       <input
                         type="text"
@@ -1073,7 +1073,7 @@ export default function Upload() {
 
                     <div>
                       <label htmlFor="albumDescription" className="block text-sm font-medium text-gray-300 mb-2">
-                        Album Description
+                        Album description
                       </label>
                       <textarea
                         id="albumDescription"
@@ -1088,7 +1088,7 @@ export default function Upload() {
                     {/* Album Cover Upload Section */}
                     <div>
                       <label className="block text-sm font-medium text-gray-300 mb-2">
-                        Album Cover Image
+                        Album cover image
                       </label>
                       {!albumCoverUrl ? (
                         <div className="flex flex-col space-y-2">
@@ -1096,7 +1096,7 @@ export default function Upload() {
                             type="file"
                             accept="image/*"
                             onChange={handleAlbumCoverFileChange}
-                            className="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/80"
+                            className="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-on-flame hover:file:bg-primary/80"
                           />
                           {uploadProgress['album-cover'] > 0 && uploadProgress['album-cover'] <= 100 && (
                             <div className="space-y-1 mt-2">
@@ -1134,13 +1134,13 @@ export default function Upload() {
                   {/* Album Tracks */}
                   <div className="card-bg rounded-2xl p-5 sm:p-6">
                     <div className="flex justify-between items-center mb-4">
-                      <h2 className="text-lg sm:text-xl font-medium text-text-primary">Album Tracks</h2>
+                      <h2 className="text-lg sm:text-xl font-medium text-text-primary font-sans sm:font-display">Album tracks</h2>
                       <button
                         type="button"
                         onClick={addAlbumTrack}
-                        className="px-3 py-1 bg-primary text-white rounded-lg hover:bg-primary/80 transition-colors text-sm"
+                        className="px-3 py-1 bg-primary text-on-flame rounded-full hover:bg-primary/80 transition-colors text-sm"
                       >
-                        Add Track
+                        Add track
                       </button>
                     </div>
 
@@ -1166,14 +1166,14 @@ export default function Upload() {
                             </div>
 
                             <div className="mb-4">
-                              <h4 className="text-gray-300 text-sm mb-2">Audio File</h4>
+                              <h4 className="text-gray-300 text-sm mb-2">Audio file</h4>
                               {!track.audioUrl ? (
                                 <div className="flex flex-col space-y-2">
                                   <input
                                     type="file"
                                     accept="audio/*"
                                     onChange={(e) => handleAlbumAudioFileChange(e, track.id)}
-                                    className="w-full text-sm text-gray-400 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/80"
+                                    className="w-full text-sm text-gray-400 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-on-flame hover:file:bg-primary/80"
                                   />
                                   {uploadProgress[`album-audio-${track.id}`] > 0 && uploadProgress[`album-audio-${track.id}`] <= 100 && (
                                     <div className="w-full mt-2">
@@ -1206,7 +1206,7 @@ export default function Upload() {
                                     type="file"
                                     accept="image/*"
                                     onChange={(e) => handleAlbumTrackCoverFileChange(e, track.id)}
-                                    className="w-full text-sm text-gray-400 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/80"
+                                    className="w-full text-sm text-gray-400 file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-on-flame hover:file:bg-primary/80"
                                   />
                                   {uploadProgress[`album-cover-${track.id}`] > 0 && uploadProgress[`album-cover-${track.id}`] <= 100 && (
                                     <div className="w-full mt-2">
@@ -1235,7 +1235,7 @@ export default function Upload() {
                             <div className="space-y-3">
                               <div>
                                 <label className="block text-gray-300 text-xs mb-1">
-                                  Track Title
+                                  Track title
                                 </label>
                                 <input
                                   type="text"
@@ -1295,7 +1295,7 @@ export default function Upload() {
 
                               <div>
                                 <label className="block text-gray-300 text-xs mb-1">
-                                  Release Date
+                                  Release date
                                 </label>
                                 <input
                                   type="date"
@@ -1351,7 +1351,7 @@ export default function Upload() {
                   <svg className="w-4 h-4 sm:w-5 sm:h-5 text-primary-light" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                     <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd"></path>
                   </svg>
-                  Upload Tips
+                  Upload tips
                 </h3>
                 <ul className="text-xs sm:text-sm text-gray-400 space-y-1">
                   <li>• High quality audio files (320kbps MP3 or lossless) sound best</li>
@@ -1368,7 +1368,7 @@ export default function Upload() {
                   disabled={isUploading || (!isAlbumUpload && !audioUrl) || (isAlbumUpload && albumTracks.length === 0)}
                   className={`px-5 py-2.5 sm:px-6 sm:py-3 rounded-lg font-medium transition-all ${
                     !isUploading && ((isAlbumUpload && albumTracks.length > 0) || (!isAlbumUpload && audioUrl))
-                      ? 'gradient-primary text-white hover:opacity-90'
+                      ? 'gradient-primary text-on-flame hover:opacity-90'
                       : 'bg-gray-800 text-gray-500 cursor-not-allowed'
                   } text-sm sm:text-base`}
                 >
@@ -1387,7 +1387,7 @@ export default function Upload() {
                     <div className="space-y-3">
                       <div className="flex items-center space-x-3">
                         <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-primary"></div>
-                        <p className="text-white font-medium">🎵 Stem Separation Queued</p>
+                        <p className="text-white font-medium">Stem Separation Queued</p>
                       </div>
                       <p className="text-gray-400 text-sm">
                         Your track is being processed in the background. Estimated time: {estimatedTime}
@@ -1407,7 +1407,7 @@ export default function Upload() {
                   {stemProcessingStatus === 'processing' && (
                     <div className="space-y-3">
                       <div className="flex items-center space-x-3">
-                        <div className="animate-pulse text-2xl">⚙️</div>
+                        <div className="animate-pulse text-2xl"></div>
                         <p className="text-white font-medium">Processing Stems...</p>
                       </div>
                       <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
@@ -1425,8 +1425,8 @@ export default function Upload() {
                   {stemProcessingStatus === 'completed' && (
                     <div className="space-y-3">
                       <div className="flex items-center space-x-3">
-                        <div className="text-2xl">✅</div>
-                        <p className="text-green-400 font-medium">🎉 Perfect Stems Ready!</p>
+                        <div className="text-2xl"></div>
+                        <p className="text-green-400 font-medium">Perfect Stems Ready!</p>
                       </div>
                       <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
                         <div 
@@ -1449,8 +1449,8 @@ export default function Upload() {
                   {stemProcessingStatus === 'failed' && (
                     <div className="space-y-3">
                       <div className="flex items-center space-x-3">
-                        <div className="text-2xl">⚠️</div>
-                        <p className="text-yellow-400 font-medium">Stem Processing Incomplete</p>
+                        <div className="text-2xl"></div>
+                        <p className="text-yellow-400 font-medium">Stem processing incomplete</p>
                       </div>
                       <p className="text-sm text-gray-400">
                         The stem separation took longer than expected. Your track is still available with standard playback.

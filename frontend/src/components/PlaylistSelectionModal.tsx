@@ -83,7 +83,7 @@ const PlaylistSelectionModal = ({ isOpen, onClose, onTrackAdded }: PlaylistSelec
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
       <div className="card-bg rounded-2xl p-6 max-w-md w-full border border-gray-700/50">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-xl font-bold text-text-primary">Add to Playlist</h3>
+          <h3 className="text-xl font-bold text-text-primary font-display">Add to playlist</h3>
           <button 
             onClick={onClose}
             className="text-gray-400 hover:text-white transition-colors"
@@ -106,7 +106,7 @@ const PlaylistSelectionModal = ({ isOpen, onClose, onTrackAdded }: PlaylistSelec
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-400 mb-2">
-                    Select Playlist
+                    Select playlist
                   </label>
                   <select
                     value={selectedPlaylistId}
@@ -129,7 +129,7 @@ const PlaylistSelectionModal = ({ isOpen, onClose, onTrackAdded }: PlaylistSelec
                     className={`flex-1 px-4 py-2 rounded-lg font-medium ${
                       loading || !selectedPlaylistId
                         ? 'bg-gray-700 text-gray-400 cursor-not-allowed'
-                        : 'bg-primary text-white hover:bg-primary/90'
+                        : 'bg-primary text-on-flame hover:bg-primary/90 hover:text-on-flame'
                     } transition-colors`}
                   >
                     {loading ? 'Adding...' : 'Add to Playlist'}
@@ -153,9 +153,9 @@ const PlaylistSelectionModal = ({ isOpen, onClose, onTrackAdded }: PlaylistSelec
                     router.push('/playlists?create=true');
                     onClose();
                   }}
-                  className="px-4 py-2 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors"
+                  className="px-4 py-2 bg-primary text-on-flame rounded-full font-medium hover:bg-primary/90 transition-colors"
                 >
-                  Create New Playlist
+                  Create new playlist
                 </button>
               </div>
             )}
@@ -164,7 +164,7 @@ const PlaylistSelectionModal = ({ isOpen, onClose, onTrackAdded }: PlaylistSelec
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-400 mb-2">
-                Playlist Name
+                Playlist name
               </label>
               <input
                 type="text"
@@ -182,7 +182,7 @@ const PlaylistSelectionModal = ({ isOpen, onClose, onTrackAdded }: PlaylistSelec
                 className={`flex-1 px-4 py-2 rounded-lg font-medium ${
                   loading || !newPlaylistName.trim()
                     ? 'bg-gray-700 text-gray-400 cursor-not-allowed'
-                    : 'bg-primary text-white hover:bg-primary/90'
+                    : 'bg-primary text-on-flame hover:bg-primary/90 hover:text-on-flame'
                 } transition-colors`}
               >
                 {loading ? 'Creating...' : 'Create Playlist'}

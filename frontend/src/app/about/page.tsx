@@ -11,21 +11,21 @@ export default function AboutUs() {
       name: "Tuyizere Dieudonne",
       role: "Co-Founder & CEO",
       bio: "Passionate about Rwandan music and technology, bringing artists and fans together through innovative digital solutions. With over 8 years in tech entrepreneurship and a deep understanding of Rwanda's creative economy, he leads MuzikaX's vision of becoming Africa's premier music platform.",
-      image: "/placeholder-ceo.jpg",
+      image: "/brand/avatar-placeholder.svg",
       social: { twitter: "https://twitter.com/tuyizered", linkedin: "https://linkedin.com/in/tuyizered" }
     },
     {
       name: "Mugisha Jean Pierre",
       role: "Co-Founder & Head of Artist Relations",
       bio: "Award-winning music artist with deep connections in Rwanda's music industry, helping artists thrive on digital platforms. As both creator and curator, he bridges the gap between traditional Rwandan music and modern digital distribution, ensuring authentic cultural representation.",
-      image: "/placeholder-team.jpg",
+      image: "/brand/avatar-placeholder.svg",
       social: { twitter: "https://twitter.com/jeanpierrem", linkedin: "https://linkedin.com/in/jeanpierrem" }
     },
     {
       name: "Umutesi Sarah",
       role: "Chief Technology Officer",
       bio: "Former software engineer at leading tech companies, specializing in scalable music streaming architectures. Leads our engineering team in building robust, high-performance systems that deliver seamless music experiences to users across Africa.",
-      image: "/placeholder-cto.jpg",
+      image: "/brand/avatar-placeholder.svg",
       social: { twitter: "https://twitter.com/umutess", linkedin: "https://linkedin.com/in/umutess" }
     }
   ];
@@ -56,12 +56,12 @@ export default function AboutUs() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-20">
+      <div className="bg-primary py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 text-text-primary">About MuzikaX</h1>
             <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto">
-              Connecting Rwandan Music Creators with Fans Worldwide
+              Connecting African music creators with fans worldwide
             </p>
           </div>
         </div>
@@ -77,52 +77,52 @@ export default function AboutUs() {
               onClick={() => setActiveTab("mission")}
               className={`px-6 py-3 font-medium rounded-t-lg transition-all ${
                   activeTab === "mission"
-                    ? "btn-primary text-white"
+                    ? "btn-primary text-on-flame"
                     : "text-gray-400 hover:text-white hover:bg-gray-700/50"
                 }`}
               >
-                Our Mission
+                Our mission
               </button>
               <button
                 onClick={() => setActiveTab("vision")}
                 className={`px-6 py-3 font-medium rounded-t-lg transition-all ${
                   activeTab === "vision"
-                    ? "btn-primary text-white"
+                    ? "btn-primary text-on-flame"
                     : "text-gray-400 hover:text-white hover:bg-gray-700/50"
                 }`}
               >
-                Our Vision
+                Our vision
               </button>
               <button
                 onClick={() => setActiveTab("values")}
                 className={`px-6 py-3 font-medium rounded-t-lg transition-all ${
                   activeTab === "values"
-                    ? "btn-primary text-white"
+                    ? "btn-primary text-on-flame"
                     : "text-gray-400 hover:text-white hover:bg-gray-700/50"
                 }`}
               >
-                Core Values
+                Core values
               </button>
           </div>
 
           <div className="min-h-[200px]">
             {activeTab === "mission" && (
               <div>
-                <h2 className="text-2xl font-bold mb-4 text-text-primary">Our Mission</h2>
+                <h2 className="text-2xl font-bold mb-4 text-text-primary">Our mission</h2>
                 <p className="text-gray-300 text-lg leading-relaxed">
                   To empower Rwandan and African music creators by providing them with a world-class digital platform that connects them directly with fans globally, while preserving and promoting the rich musical heritage of Rwanda and Africa.
                 </p>
                 <div className="grid md:grid-cols-3 gap-6 mt-8">
                   <div className="bg-gray-700/30 p-6 rounded-lg">
-                    <h3 className="text-xl font-semibold mb-3 text-text-primary">Artist Empowerment</h3>
+                    <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">Artist empowerment</h3>
                     <p className="text-gray-300">Providing tools and opportunities for Rwandan and African artists to showcase their talent and build sustainable careers.</p>
                   </div>
                   <div className="bg-gray-700/30 p-6 rounded-lg">
-                    <h3 className="text-xl font-semibold mb-3 text-text-primary">Cultural Preservation</h3>
+                    <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">Cultural preservation</h3>
                     <p className="text-gray-300">Celebrating and preserving Rwanda's and Africa's diverse musical traditions while fostering innovation.</p>
                   </div>
                   <div className="bg-gray-700/30 p-6 rounded-lg">
-                    <h3 className="text-xl font-semibold mb-3 text-text-primary">Global Reach</h3>
+                    <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">Global reach</h3>
                     <p className="text-gray-300">Breaking geographical barriers to bring Rwandan and African music to audiences worldwide.</p>
                   </div>
                 </div>
@@ -131,12 +131,12 @@ export default function AboutUs() {
 
             {activeTab === "vision" && (
               <div>
-                <h2 className="text-2xl font-bold mb-4 text-text-primary">Our Vision</h2>
+                <h2 className="text-2xl font-bold mb-4 text-text-primary">Our vision</h2>
                 <p className="text-gray-300 text-lg leading-relaxed">
                   To become Africa's leading music platform that champions local artists while building bridges between African music and the global community, creating economic opportunities and cultural exchange.
                 </p>
                 <div className="mt-8 p-6 bg-gradient-to-r from-primary/20 to-primary-light/20 rounded-lg border border-primary/30">
-                  <h3 className="text-xl font-semibold mb-3 text-text-primary">Long-term Goals</h3>
+                  <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">Long-term goals</h3>
                   <ul className="text-gray-300 space-y-2">
                     <li>• Establish MuzikaX as the premier destination for African music discovery</li>
                     <li>• Support 10,000+ African artists in building sustainable music careers</li>
@@ -149,22 +149,22 @@ export default function AboutUs() {
 
             {activeTab === "values" && (
               <div>
-                <h2 className="text-2xl font-bold mb-4 text-text-primary">Core Values</h2>
+                <h2 className="text-2xl font-bold mb-4 text-text-primary">Core values</h2>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="bg-gray-700/30 p-6 rounded-lg">
-                    <h3 className="text-xl font-semibold mb-3 text-text-primary">Artist First</h3>
+                    <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">Artist first</h3>
                     <p className="text-gray-300">We prioritize the needs and success of music creators above all else.</p>
                   </div>
                   <div className="bg-gray-700/30 p-6 rounded-lg">
-                    <h3 className="text-xl font-semibold mb-3 text-text-primary">Cultural Authenticity</h3>
+                    <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">Cultural authenticity</h3>
                     <p className="text-gray-300">We celebrate genuine artistic expression and cultural diversity.</p>
                   </div>
                   <div className="bg-gray-700/30 p-6 rounded-lg">
-                    <h3 className="text-xl font-semibold mb-3 text-text-primary">Innovation</h3>
+                    <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">Innovation</h3>
                     <p className="text-gray-300">We continuously evolve to meet the changing needs of artists and fans.</p>
                   </div>
                   <div className="bg-gray-700/30 p-6 rounded-lg">
-                    <h3 className="text-xl font-semibold mb-3 text-text-primary">Community</h3>
+                    <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">Community</h3>
                     <p className="text-gray-300">We build meaningful connections between artists, fans, and culture.</p>
                   </div>
                 </div>
@@ -175,7 +175,7 @@ export default function AboutUs() {
 
         {/* Story Section */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Our Story</h2>
+          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Our story</h2>
           <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
             <div className="prose prose-invert max-w-none">
               <p className="text-gray-300 text-lg leading-relaxed mb-6">
@@ -199,20 +199,20 @@ export default function AboutUs() {
 
         {/* Milestones Timeline */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Our Journey</h2>
+          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Our journey</h2>
           <div className="relative">
             {/* Vertical line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-primary to-primary-light"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary"></div>
             
             <div className="space-y-12">
               {milestones.map((milestone, index) => (
                 <div key={index} className={`relative flex items-center ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}>
                   <div className={`w-5/12 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
                     <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-6 border border-gray-700">
-                      <span className="inline-block px-3 py-1 bg-primary text-white text-sm font-medium rounded-full mb-3">
+                      <span className="inline-block px-3 py-1 bg-primary text-on-flame text-sm font-medium rounded-full mb-3">
                         {milestone.year}
                       </span>
-                      <h3 className="text-xl font-bold mb-2 text-text-primary">{milestone.title}</h3>
+                      <h3 className="text-xl font-bold mb-2 text-text-primary font-display">{milestone.title}</h3>
                       <p className="text-gray-300">{milestone.description}</p>
                     </div>
                   </div>
@@ -229,16 +229,16 @@ export default function AboutUs() {
 
         {/* Team Section */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Meet Our Team</h2>
+          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Meet our team</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {teamMembers.map((member, index) => (
               <div key={index} className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-6 border border-gray-700 text-center hover:transform hover:scale-105 transition-all duration-300">
-                <div className="w-24 h-24 bg-gradient-to-br from-primary to-primary-light rounded-full mx-auto mb-4 flex items-center justify-center">
+                <div className="w-24 h-24 bg-primary rounded-full mx-auto mb-4 flex items-center justify-center">
                   <span className="text-2xl font-bold text-white">
                     {member.name.split(' ').map(n => n[0]).join('')}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold mb-2 text-text-primary">{member.name}</h3>
+                <h3 className="text-xl font-bold mb-2 text-text-primary font-display">{member.name}</h3>
                 <p className="text-primary font-medium mb-3">{member.role}</p>
                 <p className="text-gray-300 text-sm mb-4">{member.bio}</p>
                 <div className="flex justify-center space-x-4">
@@ -260,10 +260,10 @@ export default function AboutUs() {
 
         {/* Impact Section */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Our Impact</h2>
+          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Our impact</h2>
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
-              <h3 className="text-xl font-bold mb-4 text-text-primary">Empowering Local Artists</h3>
+              <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Empowering local artists</h3>
               <p className="text-gray-300 mb-4">
                 We've helped over 200 Rwandan artists reach global audiences, providing them with tools to distribute their music professionally and earn sustainable income from their creative work.
               </p>
@@ -284,7 +284,7 @@ export default function AboutUs() {
             </div>
             
             <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
-              <h3 className="text-xl font-bold mb-4 text-text-primary">Cultural Preservation</h3>
+              <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Cultural preservation</h3>
               <p className="text-gray-300 mb-4">
                 Beyond entertainment, we're actively preserving and promoting Rwanda's rich musical heritage by documenting traditional sounds, supporting cultural fusion projects, and educating global audiences about Rwandan music.
               </p>
@@ -308,30 +308,30 @@ export default function AboutUs() {
 
         {/* Technology Innovation */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Technology & Innovation</h2>
+          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Technology & innovation</h2>
           <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
             <div className="grid md:grid-cols-3 gap-8">
               <div className="text-center">
-                <div className="w-16 h-16 bg-gradient-to-br from-primary to-primary-light rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl font-bold text-white">⚡</span>
+                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl font-bold text-white"></span>
                 </div>
-                <h3 className="text-lg font-bold mb-2 text-text-primary">High Performance</h3>
+                <h3 className="text-lg font-bold mb-2 text-text-primary">High performance</h3>
                 <p className="text-gray-300 text-sm">Optimized streaming technology delivering crystal-clear audio with minimal buffering, even on limited bandwidth connections.</p>
               </div>
               
               <div className="text-center">
-                <div className="w-16 h-16 bg-gradient-to-br from-primary to-primary-light rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl font-bold text-white">🤖</span>
+                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl font-bold text-white"></span>
                 </div>
-                <h3 className="text-lg font-bold mb-2 text-text-primary">AI-Powered Discovery</h3>
+                <h3 className="text-lg font-bold mb-2 text-text-primary">AI-Powered discovery</h3>
                 <p className="text-gray-300 text-sm">Intelligent recommendation algorithms that learn your taste while introducing you to authentic Rwandan and African artists.</p>
               </div>
               
               <div className="text-center">
-                <div className="w-16 h-16 bg-gradient-to-br from-primary to-primary-light rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl font-bold text-white">🌍</span>
+                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl font-bold text-white"></span>
                 </div>
-                <h3 className="text-lg font-bold mb-2 text-text-primary">Africa-First Design</h3>
+                <h3 className="text-lg font-bold mb-2 text-text-primary">Africa-First design</h3>
                 <p className="text-gray-300 text-sm">Built specifically for African internet conditions and user behaviors, ensuring reliable performance across diverse network environments.</p>
               </div>
             </div>
@@ -340,11 +340,11 @@ export default function AboutUs() {
 
         {/* Community Engagement */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Community & Partnerships</h2>
+          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Community & partnerships</h2>
           <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
             <div className="grid md:grid-cols-2 gap-8 mb-8">
               <div>
-                <h3 className="text-xl font-bold mb-4 text-text-primary">Artist Development Programs</h3>
+                <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Artist development programs</h3>
                 <p className="text-gray-300 mb-4">
                   We invest in artist growth through workshops, mentorship programs, and educational resources. Our quarterly artist development series covers everything from music production to business strategy.
                 </p>
@@ -365,14 +365,14 @@ export default function AboutUs() {
               </div>
               
               <div>
-                <h3 className="text-xl font-bold mb-4 text-text-primary">Strategic Partnerships</h3>
+                <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Strategic partnerships</h3>
                 <p className="text-gray-300 mb-4">
                   Collaborating with music institutions, cultural organizations, and technology partners to strengthen Rwanda's position in the global music industry.
                 </p>
                 <ul className="space-y-2 text-gray-300">
                   <li className="flex items-center">
                     <span className="text-primary mr-2">•</span>
-                    Ministry of Sports & Culture partnerships
+                    Ministry of sports & culture partnerships
                   </li>
                   <li className="flex items-center">
                     <span className="text-primary mr-2">•</span>
@@ -387,16 +387,16 @@ export default function AboutUs() {
             </div>
             
             <div className="text-center pt-6 border-t border-gray-700">
-              <h3 className="text-lg font-bold mb-3 text-text-primary">Join Our Growing Community</h3>
+              <h3 className="text-lg font-bold mb-3 text-text-primary">Join our growing community</h3>
               <p className="text-gray-300 mb-4 max-w-2xl mx-auto">
                 Whether you're an artist looking to grow your career, a music enthusiast discovering new sounds, or a partner interested in supporting Rwanda's creative economy, there's a place for you in the MuzikaX community.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/artists" className="bg-gradient-to-r from-primary to-primary-light text-white px-6 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all inline-flex items-center justify-center">
-                  For Artists
+                <Link href="/artists" className="bg-primary text-on-flame px-6 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all inline-flex items-center justify-center">
+                  For artists
                 </Link>
                 <Link href="/community" className="border border-gray-600 text-gray-300 px-6 py-3 rounded-full font-semibold hover:bg-gray-700/50 transition-colors inline-flex items-center justify-center">
-                  Join Community
+                  Join community
                 </Link>
               </div>
             </div>
@@ -405,34 +405,34 @@ export default function AboutUs() {
 
         {/* Stats Section */}
         <div className="bg-gradient-to-r from-primary/10 to-primary-light/10 rounded-xl p-8 border border-primary/20">
-          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">By The Numbers</h2>
+          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">By the numbers</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
               <div className="text-4xl font-bold text-primary mb-2">50K+</div>
-              <div className="text-gray-300">Active Users</div>
+              <div className="text-gray-300">Active users</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-primary mb-2">200+</div>
-              <div className="text-gray-300">Partner Artists</div>
+              <div className="text-gray-300">Partner artists</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-primary mb-2">1M+</div>
-              <div className="text-gray-300">Streams Monthly</div>
+              <div className="text-gray-300">Streams monthly</div>
             </div>
             <div>
               <div className="text-4xl font-bold text-primary mb-2">15+</div>
-              <div className="text-gray-300">Countries Reached</div>
+              <div className="text-gray-300">Countries reached</div>
             </div>
           </div>
         </div>
 
         {/* Future Vision */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Looking Forward</h2>
+          <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Looking forward</h2>
           <div className="bg-gradient-to-r from-primary/10 to-primary-light/10 rounded-xl p-8 border border-primary/20">
             <div className="grid md:grid-cols-2 gap-8 items-center">
               <div>
-                <h3 className="text-2xl font-bold mb-4 text-text-primary">Our 2025 Vision</h3>
+                <h3 className="text-2xl font-bold mb-4 text-text-primary font-display">Our 2025 Vision</h3>
                 <p className="text-gray-300 mb-6">
                   We're building toward a future where MuzikaX becomes the definitive platform for African music discovery and artist development. Our roadmap includes expanded features, deeper community engagement, and enhanced tools for creators.
                 </p>
@@ -443,7 +443,7 @@ export default function AboutUs() {
                       <span className="text-white font-bold text-sm">1</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-white mb-1">Pan-African Expansion</h4>
+                      <h4 className="font-semibold text-white mb-1">Pan-African expansion</h4>
                       <p className="text-gray-300 text-sm">Extending our platform to serve artists and fans across the entire African continent with localized experiences.</p>
                     </div>
                   </div>
@@ -453,7 +453,7 @@ export default function AboutUs() {
                       <span className="text-white font-bold text-sm">2</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-white mb-1">Advanced Creator Tools</h4>
+                      <h4 className="font-semibold text-white mb-1">Advanced creator tools</h4>
                       <p className="text-gray-300 text-sm">Launching sophisticated analytics, fan engagement features, and monetization options for serious artists.</p>
                     </div>
                   </div>
@@ -463,7 +463,7 @@ export default function AboutUs() {
                       <span className="text-white font-bold text-sm">3</span>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-white mb-1">Cultural Heritage Projects</h4>
+                      <h4 className="font-semibold text-white mb-1">Cultural heritage projects</h4>
                       <p className="text-gray-300 text-sm">Initiating large-scale documentation and preservation projects for traditional African musical traditions.</p>
                     </div>
                   </div>
@@ -471,7 +471,7 @@ export default function AboutUs() {
               </div>
               
               <div className="bg-gray-800/30 rounded-lg p-6 border border-gray-700">
-                <h4 className="font-semibold text-white mb-4">Stay Updated on Our Journey</h4>
+                <h4 className="font-semibold text-white mb-4">Stay updated on our journey</h4>
                 <p className="text-gray-300 text-sm mb-4">
                   Subscribe to our newsletter for exclusive updates on platform developments, artist features, and industry insights.
                 </p>
@@ -481,7 +481,7 @@ export default function AboutUs() {
                     placeholder="Your email address" 
                     className="flex-1 px-4 py-2 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
                   />
-                  <button className="bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-primary transition-colors whitespace-nowrap">
+                  <button className="bg-primary text-on-flame px-4 py-2 rounded-full font-medium hover:bg-primary transition-colors whitespace-nowrap">
                     Subscribe
                   </button>
                 </div>

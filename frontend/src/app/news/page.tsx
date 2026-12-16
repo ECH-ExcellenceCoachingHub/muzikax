@@ -39,7 +39,7 @@ The success of this inaugural event has already sparked discussions about making
       date: "2024-01-20",
       category: "Events",
       readTime: "6 min read",
-      image: "/placeholder-news-1.jpg",
+      image: "/brand/cover-placeholder.svg",
       tags: ["Festival", "Pan-African", "Rwanda", "Collaboration"]
     },
     {
@@ -68,7 +68,7 @@ Looking ahead, industry experts predict African streaming revenues could double 
       date: "2024-01-18",
       category: "Industry",
       readTime: "5 min read",
-      image: "/placeholder-news-2.jpg",
+      image: "/brand/cover-placeholder.svg",
       tags: ["Streaming", "Revenue", "Growth", "Statistics"]
     },
     {
@@ -101,7 +101,7 @@ Applications open next month, with the first cohort beginning training in March 
       date: "2024-01-15",
       category: "Company",
       readTime: "4 min read",
-      image: "/placeholder-news-3.jpg",
+      image: "/brand/cover-placeholder.svg",
       tags: ["Education", "Development", "Artists", "Program"]
     },
     {
@@ -139,7 +139,7 @@ Initial pilot projects focusing on royal court music and regional folk tradition
       date: "2024-01-12",
       category: "Culture",
       readTime: "7 min read",
-      image: "/placeholder-news-4.jpg",
+      image: "/brand/cover-placeholder.svg",
       tags: ["UNESCO", "Preservation", "Tradition", "Culture"]
     }
   ];
@@ -153,10 +153,10 @@ Initial pilot projects focusing on royal court music and regional folk tradition
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-16">
+      <div className="bg-primary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Music Industry News</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Music industry news</h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Stay updated with the latest developments in African music, industry trends, and cultural initiatives
             </p>
@@ -173,7 +173,7 @@ Initial pilot projects focusing on royal court music and regional folk tradition
               onClick={() => setSelectedCategory(category)}
               className={`px-6 py-2 rounded-full font-medium transition-all ${
                 selectedCategory === category
-                  ? "bg-primary text-white"
+                  ? "bg-primary text-on-flame"
                   : "bg-gray-800 text-gray-300 hover:bg-gray-700"
               }`}
             >
@@ -189,7 +189,7 @@ Initial pilot projects focusing on royal court music and regional folk tradition
               <div className="md:flex">
                 <div className="md:w-2/3 p-8">
                   <div className="flex items-center gap-4 mb-4">
-                    <span className="px-3 py-1 bg-primary text-white text-sm font-medium rounded-full">
+                    <span className="px-3 py-1 bg-primary text-on-flame text-sm font-medium rounded-full">
                       {filteredArticles[0].category}
                     </span>
                     <span className="text-gray-300 text-sm">{filteredArticles[0].date}</span>
@@ -207,7 +207,7 @@ Initial pilot projects focusing on royal court music and regional folk tradition
                   
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-light rounded-full flex items-center justify-center">
+                      <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
                         <span className="text-white font-bold">
                           {filteredArticles[0].author.split(' ').map(n => n[0]).join('')}
                         </span>
@@ -220,15 +220,15 @@ Initial pilot projects focusing on royal court music and regional folk tradition
                     
                     <Link 
                       href={`/news/${filteredArticles[0].id}`}
-                      className="bg-gradient-to-r from-primary to-primary-light text-white px-6 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all"
+                      className="bg-primary text-on-flame px-6 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all"
                     >
-                      Read Full Story
+                      Read full story
                     </Link>
                   </div>
                 </div>
                 
                 <div className="md:w-1/3 bg-gray-800/30 flex items-center justify-center p-8">
-                  <div className="text-6xl">📰</div>
+                  <div className="text-6xl"></div>
                 </div>
               </div>
             </div>
@@ -250,7 +250,7 @@ Initial pilot projects focusing on royal court music and regional folk tradition
                   <span className="text-gray-400 text-xs">{article.date}</span>
                 </div>
                 
-                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors text-text-primary">
+                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors text-text-primary font-display">
                   <Link href={`/news/${article.id}`}>
                     {article.title}
                   </Link>
@@ -273,7 +273,7 @@ Initial pilot projects focusing on royal court music and regional folk tradition
                 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 bg-gradient-to-br from-primary to-primary-light rounded-full flex items-center justify-center">
+                    <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
                       <span className="text-white text-xs font-bold">
                         {article.author.split(' ').map(n => n[0]).join('')}
                       </span>
@@ -290,7 +290,7 @@ Initial pilot projects focusing on royal court music and regional folk tradition
 
         {/* Newsletter Signup */}
         <div className="mt-16 bg-gradient-to-r from-primary/10 to-primary-light/10 rounded-xl p-8 border border-primary/20 text-center">
-          <h2 className="text-2xl font-bold mb-4 text-text-primary">Stay Informed</h2>
+          <h2 className="text-2xl font-bold mb-4 text-text-primary">Stay informed</h2>
           <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
             Get weekly updates on African music industry news, artist spotlights, and cultural developments delivered directly to your inbox.
           </p>
@@ -301,7 +301,7 @@ Initial pilot projects focusing on royal court music and regional folk tradition
               placeholder="Enter your email"
               className="flex-1 px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-white placeholder-gray-400"
             />
-            <button className="bg-gradient-to-r from-primary to-primary-light text-white px-6 py-3 rounded-lg font-semibold hover:from-primary hover:to-primary-light transition-all">
+            <button className="bg-primary text-on-flame px-6 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all">
               Subscribe
             </button>
           </div>

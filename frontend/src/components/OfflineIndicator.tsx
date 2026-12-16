@@ -32,7 +32,7 @@ export default function OfflineIndicator() {
       {/* Persistent Status Bar */}
       <div className={`fixed top-0 left-0 right-0 z-[9999] py-2 px-4 text-center text-sm font-medium transition-all duration-300 ${
         isOfflineMode 
-          ? 'bg-orange-600 text-white' 
+          ? 'bg-orange-600 text-on-flame' 
           : 'bg-green-600 text-white'
       }`}>
         <div className="flex items-center justify-center gap-2">
@@ -50,7 +50,7 @@ export default function OfflineIndicator() {
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
                   </svg>
-                  Open Local Player
+                  Open local player
                 </Link>
               )}
             </>
@@ -59,7 +59,7 @@ export default function OfflineIndicator() {
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
               </svg>
-              <span>Back Online - Full features restored</span>
+              <span>Back online - full features restored</span>
             </>
           )}
         </div>
@@ -70,7 +70,7 @@ export default function OfflineIndicator() {
         <div className="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-[9999] animate-bounce-in">
           <div className={`px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 ${
             isOfflineMode 
-              ? 'bg-orange-600 text-white' 
+              ? 'bg-orange-600 text-on-flame' 
               : 'bg-green-600 text-white'
           }`}>
             {isOfflineMode ? (

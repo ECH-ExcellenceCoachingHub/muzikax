@@ -301,7 +301,7 @@ export default function MuzikaXSoundEngine({ audioElement, onClose }: MuzikaXSou
         {/* Header */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-5 sm:px-6 py-4 bg-surface-elevated/95 backdrop-blur border-b border-border-light">
           <div className="min-w-0">
-            <h2 className="text-lg font-bold text-text-primary">Sound</h2>
+            <h2 className="text-lg font-bold text-text-primary font-sans">Sound</h2>
             <p className="text-xs text-text-secondary">Equalizer and effects · applies to everything you play</p>
           </div>
           <div className="flex items-center gap-3">

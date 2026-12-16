@@ -28,7 +28,7 @@ interface PartnerPromotionProps {
 
 const PartnerPromotion: React.FC<PartnerPromotionProps> = ({
   variant = 'button',
-  buttonText = '🎧 Support us – Download partner app',
+  buttonText = 'Support us – Download partner app',
   rewardText = 'Watch an ad / install app to get 30 minutes ad-free',
   showAfterVisits = 3,
   autoHideTimeout = 30
@@ -148,7 +148,7 @@ const PartnerPromotion: React.FC<PartnerPromotionProps> = ({
               onClick={handleRewardClick}
               className="px-6 py-2 btn-primary rounded-full font-bold transition-all duration-300 transform hover:scale-105"
             >
-              Watch & Get Reward
+              Watch & get reward
             </button>
             <button
               onClick={handleNeverShowAgain}

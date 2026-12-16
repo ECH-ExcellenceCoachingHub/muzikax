@@ -30,10 +30,10 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-16">
+      <div className="bg-primary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Privacy Policy</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Privacy policy</h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Protecting your personal information is our priority. This policy explains how we collect, use, and protect your data.
             </p>
@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
           {/* Table of Contents - Sticky sidebar */}
           <div className="lg:w-1/4">
             <div className="sticky top-24 bg-gray-800/50 backdrop-blur-lg rounded-xl p-6 border border-gray-700">
-              <h2 className="text-lg font-semibold mb-4 text-text-primary">Table of Contents</h2>
+              <h2 className="text-lg font-semibold mb-4 text-text-primary font-sans">Table of contents</h2>
               <nav className="space-y-2">
                 {sections.map((section) => (
                   <button
@@ -57,7 +57,7 @@ export default function PrivacyPolicy() {
                     onClick={() => scrollToSection(section.id)}
                     className={`block text-left w-full px-3 py-2 rounded-lg transition-all ${
                       activeSection === section.id
-                        ? "bg-primary text-white"
+                        ? "bg-primary text-on-flame"
                         : "text-gray-300 hover:text-white hover:bg-gray-700/50"
                     }`}
                   >
@@ -85,7 +85,7 @@ export default function PrivacyPolicy() {
               <section id="information-collection" className="mb-12 scroll-mt-24">
                 <h2 className="text-2xl font-bold mb-4 text-text-primary">2. Information We Collect</h2>
                 
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">2.1 Information You Provide</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">2.1 Information You Provide</h3>
                 <p className="text-gray-300 mb-4">
                   We collect information you provide directly to us, including:
                 </p>
@@ -97,7 +97,7 @@ export default function PrivacyPolicy() {
                   <li><strong>Preferences:</strong> Language settings, notification preferences, playlist information</li>
                 </ul>
 
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">2.2 Information Collected Automatically</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">2.2 Information Collected Automatically</h3>
                 <p className="text-gray-300 mb-4">
                   When you access our Services, we automatically collect certain information:
                 </p>
@@ -108,13 +108,13 @@ export default function PrivacyPolicy() {
                   <li><strong>Location Data:</strong> Approximate location based on IP address</li>
                 </ul>
 
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">2.3 Information from Third Parties</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">2.3 Information from Third Parties</h3>
                 <p className="text-gray-300">
                   We may receive information about you from third parties, including:
                 </p>
                 <ul className="list-disc list-inside text-gray-300 space-y-2 ml-4 mt-2">
                   <li>Social media platforms when you connect your accounts</li>
-                  <li>Analytics providers who help us understand Service usage</li>
+                  <li>Analytics providers who help us understand service usage</li>
                   <li>Advertising partners for targeted advertising purposes</li>
                 </ul>
               </section>
@@ -141,12 +141,12 @@ export default function PrivacyPolicy() {
                   We may share your information in the following circumstances:
                 </p>
                 
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">4.1 With Your Consent</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">4.1 With Your Consent</h3>
                 <p className="text-gray-300 mb-4">
                   We will share your information when you have given us explicit permission to do so.
                 </p>
 
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">4.2 Service Providers</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">4.2 Service Providers</h3>
                 <p className="text-gray-300 mb-4">
                   We work with trusted third-party service providers who help us operate our platform:
                 </p>
@@ -157,7 +157,7 @@ export default function PrivacyPolicy() {
                   <li>Customer support services</li>
                 </ul>
 
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">4.3 Legal Requirements</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">4.3 Legal Requirements</h3>
                 <p className="text-gray-300">
                   We may disclose your information if required to do so by law or in response to valid requests by public authorities.
                 </p>
@@ -237,7 +237,7 @@ export default function PrivacyPolicy() {
 
               {/* Contact Information */}
               <div className="mt-12 pt-8 border-t border-gray-700">
-                <h2 className="text-2xl font-bold mb-4 text-text-primary">Contact Us</h2>
+                <h2 className="text-2xl font-bold mb-4 text-text-primary">Contact us</h2>
                 <p className="text-gray-300 mb-4">
                   If you have any questions about this Privacy Policy, please contact us:
                 </p>
@@ -248,7 +248,7 @@ export default function PrivacyPolicy() {
                 </div>
                 
                 <div className="mt-6 p-4 bg-blue-900/20 border border-blue-700 rounded-lg">
-                  <h3 className="font-semibold text-blue-300 mb-2 text-text-primary">Data Subject Requests</h3>
+                  <h3 className="font-semibold text-blue-300 mb-2 text-text-primary">Data subject requests</h3>
                   <p className="text-gray-300 text-sm">
                     For requests regarding your personal data rights, please email privacy@muzikax.com with subject line "Data Subject Request".
                   </p>

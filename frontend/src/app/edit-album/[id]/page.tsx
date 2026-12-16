@@ -278,13 +278,13 @@ export default function EditAlbumPage({ params }: { params: Promise<{ id: string
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-white text-center max-w-md p-6">
-          <h2 className="text-xl mb-4 text-text-primary">Access Denied</h2>
+          <h2 className="text-xl mb-4 text-text-primary">Access denied</h2>
           <p className="text-gray-400 mb-6">{error}</p>
           <button 
             onClick={() => router.push('/profile')}
-            className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/80 transition-colors"
+            className="px-4 py-2 bg-primary text-on-flame rounded-full hover:bg-primary/80 transition-colors"
           >
-            Back to Profile
+            Back to profile
           </button>
         </div>
       </div>
@@ -310,7 +310,7 @@ export default function EditAlbumPage({ params }: { params: Promise<{ id: string
             </button>
             
             <h1 className="text-2xl sm:text-3xl font-bold mb-2 text-text-primary">
-              Edit Album
+              Edit album
             </h1>
             <p className="text-gray-400">
               Update your album details
@@ -361,7 +361,7 @@ export default function EditAlbumPage({ params }: { params: Promise<{ id: string
                     <option value="">Select a genre</option>
                     <option value="afrobeat">Afrobeat</option>
                     <option value="amapiano">Amapiano</option>
-                    <option value="hiphop">Hip Hop</option>
+                    <option value="hiphop">Hip hop</option>
                     <option value="rnb">R&B</option>
                     <option value="afropop">Afropop</option>
                     <option value="gospel">Gospel</option>
@@ -402,7 +402,7 @@ export default function EditAlbumPage({ params }: { params: Promise<{ id: string
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex-1 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
+                    className="flex-1 px-6 py-3 bg-primary text-on-flame rounded-full hover:bg-primary/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
                   >
                     {submitting ? 'Updating...' : 'Update Album'}
                   </button>

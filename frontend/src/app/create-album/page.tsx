@@ -323,7 +323,7 @@ export default function CreateAlbum() {
             </button>
             
             <h1 className="text-2xl sm:text-3xl font-bold mb-2 text-text-primary">
-              Create New Album
+              Create new album
             </h1>
             <p className="text-gray-400">
               Organize your tracks into a cohesive album
@@ -396,7 +396,7 @@ export default function CreateAlbum() {
                 
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-2">
-                    Album Cover Image
+                    Album cover image
                   </label>
                   <div className="border-2 border-dashed border-gray-700 rounded-lg p-6 text-center">
                     {coverUrl ? (
@@ -422,7 +422,7 @@ export default function CreateAlbum() {
                           type="file"
                           accept="image/*"
                           onChange={handleCoverFileChange}
-                          className="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary/80"
+                          className="w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-on-flame hover:file:bg-primary/80"
                         />
                         {uploadProgress['cover'] > 0 && uploadProgress['cover'] <= 100 && (
                           <div className="w-full mt-2">
@@ -509,7 +509,7 @@ export default function CreateAlbum() {
                   <button
                     type="submit"
                     disabled={isUploading || !title.trim() || selectedTrackIds.length === 0}
-                    className="flex-1 px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
+                    className="flex-1 px-6 py-3 bg-primary text-on-flame rounded-full hover:bg-primary/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-medium"
                   >
                     {isUploading ? 'Creating Album...' : 'Create Album'}
                   </button>

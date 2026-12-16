@@ -333,7 +333,7 @@ export function Meter({ read, height = 140, width = 6 }: { read: () => number; h
     }
     const ph = peakHold.current.v;
     if (ph > 0.02) {
-      ctx.fillStyle = ph > 0.94 ? '#ef4444' : '#fff';
+      ctx.fillStyle = ph > 0.94 ? '#FF5A4E' : '#fff';
       ctx.fillRect(0, height - ph * height, width, 2);
     }
   });

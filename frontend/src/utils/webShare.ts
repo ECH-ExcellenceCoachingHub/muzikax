@@ -37,7 +37,7 @@ export const shareContent = async (
 ): Promise<{ success: boolean; method: 'native' | 'fallback' | 'copy' }> => {
   const shareData: ShareData = {
     title: '🎵 Check out this track on MuzikaX',
-    text: `Listening to "${trackTitle}" on MuzikaX - Discover Rwandan Music 🎶`,
+    text: `Listening to "${trackTitle}" on MuzikaX: Africa's sound. Worldwide.`,
     url: trackUrl,
   };
 

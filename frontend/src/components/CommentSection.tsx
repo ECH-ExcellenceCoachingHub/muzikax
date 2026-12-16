@@ -90,7 +90,7 @@ export default function CommentSection({ trackId }: CommentSectionProps) {
             disabled={!newComment.trim() || !activeTrackId}
             className={`px-4 py-2 rounded-lg font-medium transition-colors ${
               newComment.trim() && activeTrackId
-                ? 'bg-primary text-white hover:bg-primary/80'
+                ? 'bg-primary text-on-flame hover:bg-primary/80 hover:text-on-flame'
                 : 'bg-gray-700 text-gray-400 cursor-not-allowed'
             }`}
           >

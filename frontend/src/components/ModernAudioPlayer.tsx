@@ -202,7 +202,7 @@ const ModernAudioPlayer = () => {
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
           <div className="bg-gray-800 rounded-xl p-6 w-full max-w-md mx-4">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-xl font-bold text-text-primary">{t('shareTrack')}</h3>
+              <h3 className="text-xl font-bold text-text-primary font-display">{t('shareTrack')}</h3>
               <button 
                 onClick={() => setIsShareModalOpen(false)}
                 className="text-gray-400 hover:text-white"
@@ -305,7 +305,7 @@ const ModernAudioPlayer = () => {
           min-w-[300px] sm:min-w-[340px]
           max-w-[420px]
           rounded-2xl 
-          ${isBeat ? 'bg-gradient-to-br from-gray-900 to-black backdrop-blur-xl border border-primary/30 shadow-2xl shadow-primary/20' : 'bg-black/70 backdrop-blur-xl border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.6)]'} 
+          ${isBeat ? 'bg-gradient-to-br from-gray-900 to-black backdrop-blur-xl border border-primary/30 shadow-2xl ' : 'bg-black/70 backdrop-blur-xl border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.6)]'} 
           z-40 animate-[fadeInUp_0.3s_ease-out]
           sm:z-50
         `}>
@@ -324,18 +324,8 @@ const ModernAudioPlayer = () => {
               <img
                 src={currentTrack.coverImage}
                 alt={currentTrack.title}
-                className={`w-10 h-10 md:w-12 md:h-12 rounded-xl object-cover transition-transform duration-300 ${
-                  isPlaying ? 'scale-105' : ''
-                } ${isBeat ? 'rounded-lg' : ''}`}
+                className="w-10 h-10 md:w-12 md:h-12 rounded-md object-cover"
               />
-              {/* Beat-specific glow effect */}
-              {isBeat && (
-                <div className="absolute -inset-1 bg-primary rounded-lg blur opacity-30 animate-pulse"></div>
-              )}
-              {/* Regular glow effect for non-beats */}
-              {!isBeat && (
-                <div className="absolute -inset-1 bg-gradient-to-r from-#FF8C00 to-purple-500 blur opacity-30 rounded-xl"></div>
-              )}
             </button>
             
             <div className="ml-2 sm:ml-3 flex-1 min-w-0 overflow-hidden">
@@ -381,7 +371,7 @@ const ModernAudioPlayer = () => {
                 className="mt-1 h-1.5 sm:h-1 w-full bg-white/10 rounded-full cursor-pointer touch-manipulation"
               >
                 <div
-                  className="h-full bg-gradient-to-r from-primary to-primary-light rounded-full transition-all"
+                  className="h-full bg-primary rounded-full transition-all"
                   style={{ width: `${(progress / duration) * 100 || 0}%` }}
                 />
               </div>
@@ -413,7 +403,7 @@ const ModernAudioPlayer = () => {
                 onClick={togglePlayPause}
                 className="
                   w-10 h-10 sm:w-11 sm:h-11 rounded-full 
-                  bg-white/10 hover:bg-white/20 
+                  bg-primary hover:bg-primary-hover text-on-flame
                   flex items-center justify-center
                   transition-all
                   min-w-[44px] min-h-[44px]
@@ -424,13 +414,13 @@ const ModernAudioPlayer = () => {
               >
                 {isPlaying ? (
                   /* Pause Icon */
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
                     <rect x="6" y="5" width="4" height="14" rx="1" />
                     <rect x="14" y="5" width="4" height="14" rx="1" />
                   </svg>
                 ) : (
                   /* Play Icon */
-                  <svg className="w-4 h-4 sm:w-5 sm:h-5 text-white ml-[1px]" viewBox="0 0 24 24" fill="currentColor">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5 ml-[1px]" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 )}

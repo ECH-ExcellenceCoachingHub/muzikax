@@ -191,7 +191,7 @@ export default function EditProfile() {
         <div className="mb-6">
           <button
             onClick={() => router.back()}
-            className="text-gray-400 hover:text-primary text-sm font-bold uppercase tracking-widest inline-flex items-center gap-2 transition-all active:scale-95"
+            className="text-gray-400 hover:text-primary text-sm font-semibold inline-flex items-center gap-2 transition-all active:scale-95"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -201,7 +201,7 @@ export default function EditProfile() {
         </div>
 
         {/* Page Title */}
-        <h1 className="text-3xl sm:text-4xl font-black mb-2 text-text-primary">Edit Profile</h1>
+        <h1 className="text-3xl sm:text-4xl font-black mb-2 text-text-primary">Edit profile</h1>
         <p className="text-gray-400 mb-8">Update your profile information and settings</p>
 
         {/* Success Message */}
@@ -232,7 +232,7 @@ export default function EditProfile() {
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Avatar Section */}
           <div className="bg-gray-800/30 backdrop-blur-sm rounded-2xl border border-gray-700/30 p-6">
-            <h3 className="text-lg font-bold mb-4 text-text-primary">Profile Picture</h3>
+            <h3 className="text-lg font-bold mb-4 text-text-primary">Profile picture</h3>
             
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="relative">
@@ -240,7 +240,7 @@ export default function EditProfile() {
                   {avatarPreview ? (
                     <img src={avatarPreview} alt="Avatar" className="w-full h-full object-cover" />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                    <div className="w-full h-full bg-primary flex items-center justify-center">
                       <span className="text-4xl sm:text-5xl font-black text-white">
                         {formData.name.charAt(0).toUpperCase()}
                       </span>
@@ -266,7 +266,7 @@ export default function EditProfile() {
                     <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                     </svg>
-                    Choose Image
+                    Choose image
                   </label>
                 </label>
                 {avatarFile && (
@@ -278,7 +278,7 @@ export default function EditProfile() {
 
           {/* Basic Info Section */}
           <div className="bg-gray-800/30 backdrop-blur-sm rounded-2xl border border-gray-700/30 p-6">
-            <h3 className="text-lg font-bold mb-4 text-text-primary">Basic Information</h3>
+            <h3 className="text-lg font-bold mb-4 text-text-primary">Basic information</h3>
             
             <div className="space-y-4">
               {/* Name */}
@@ -336,7 +336,7 @@ export default function EditProfile() {
 
           {/* Genres Section */}
           <div className="bg-gray-800/30 backdrop-blur-sm rounded-2xl border border-gray-700/30 p-6">
-            <h3 className="text-lg font-bold mb-4 text-text-primary">Music Genres</h3>
+            <h3 className="text-lg font-bold mb-4 text-text-primary">Music genres</h3>
             
             <div className="mb-4">
               <p className="text-sm text-gray-400 mb-3">Select your genres:</p>
@@ -348,7 +348,7 @@ export default function EditProfile() {
                     onClick={() => handleGenreToggle(genre)}
                     className={`px-3 py-1.5 rounded-xl text-sm font-medium transition-all ${
                       formData.genres.includes(genre)
-                        ? 'bg-primary text-white'
+                        ? 'bg-primary text-on-flame'
                         : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
                     }`}
                   >
@@ -406,11 +406,11 @@ export default function EditProfile() {
 
           {/* Contact Section */}
           <div className="bg-gray-800/30 backdrop-blur-sm rounded-2xl border border-gray-700/30 p-6">
-            <h3 className="text-lg font-bold mb-4 text-text-primary">Contact Information</h3>
+            <h3 className="text-lg font-bold mb-4 text-text-primary">Contact information</h3>
             
             <div>
               <label htmlFor="whatsappContact" className="block text-sm font-bold text-gray-300 mb-2">
-                WhatsApp Contact
+                WhatsApp contact
               </label>
               <input
                 type="tel"
@@ -430,7 +430,7 @@ export default function EditProfile() {
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 bg-primary hover:bg-primary/90 disabled:bg-primary/50 text-white font-bold py-3.5 px-6 rounded-2xl transition-all active:scale-95 shadow-lg shadow-primary/20 flex items-center justify-center gap-2"
+              className="flex-1 bg-primary hover:bg-primary/90 disabled:bg-primary/50 text-on-flame font-bold py-3.5 px-6 rounded-full transition-all active:scale-95 shadow-lg  flex items-center justify-center gap-2"
             >
               {saving ? (
                 <>
@@ -442,7 +442,7 @@ export default function EditProfile() {
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  Save Changes
+                  Save changes
                 </>
               )}
             </button>

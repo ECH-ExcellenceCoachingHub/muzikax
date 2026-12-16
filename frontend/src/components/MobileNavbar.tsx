@@ -8,6 +8,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useAudioPlayer } from '../contexts/AudioPlayerContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useOffline } from '../contexts/OfflineContext';
+import BrandLogo from './BrandLogo';
 
 export default function MobileNavbar() {
   const pathname = usePathname();
@@ -163,11 +164,8 @@ export default function MobileNavbar() {
       >
         <div className="flex items-center justify-between h-14 px-3">
           {/* Left: Logo */}
-          <Link href="/" className="flex items-center group flex-shrink-0">
-            <div className="w-8 h-8 rounded-lg overflow-hidden shadow-md">
-              <img src="/muzikax.png" alt="MuzikaX Logo" className="w-full h-full object-cover rounded-lg transition-transform group-hover:scale-[1.04]" />
-            </div>
-            <span className="ml-2 text-xl font-black text-white tracking-tighter">MuzikaX</span>
+          <Link href="/" className="flex items-center group flex-shrink-0" aria-label="MuzikaX home">
+            <BrandLogo height={24} />
           </Link>
 
           {/* Right: Search, Profile (if logged in), and Language */}
@@ -206,7 +204,7 @@ export default function MobileNavbar() {
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
-                <span className="absolute -top-0.5 -right-0.5 text-[8px] font-black uppercase bg-gradient-to-r from-primary to-primary-light text-white px-1 rounded-sm border border-gray-900 shadow-sm leading-none py-0.5 min-w-[16px] text-center">
+                <span className="absolute -top-0.5 -right-0.5 text-[8px] font-black uppercase bg-primary text-on-flame px-1 rounded-full border border-gray-900 shadow-sm leading-none py-0.5 min-w-[16px] text-center">
                   {language === 'en' ? 'EN' : language === 'rw' ? 'RW' : 'SW'}
                 </span>
               </button>
@@ -230,8 +228,8 @@ export default function MobileNavbar() {
             >
               {/* Header with Close Button */}
               <div className="px-6 py-4 border-b border-gray-800/50 flex items-center justify-between">
-                <h2 className="text-base font-semibold text-text-primary">
-                  Select Language
+                <h2 className="text-base font-semibold text-text-primary font-sans">
+                  Select language
                 </h2>
                 <button
                   onClick={() => setShowLanguageModal(false)}
@@ -256,10 +254,9 @@ export default function MobileNavbar() {
                   className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl border transition-colors duration-150 active:scale-[0.99] ${actualLanguage === 'en' ? 'bg-primary/10 border-primary/40' : 'bg-surface border-transparent hover:bg-surface-overlay'}`}
                 >
                   <div className="flex items-center space-x-4">
-                    <span className="text-3xl">🇬🇧</span>
+                    <span className="w-10 h-10 rounded-full border border-border-medium flex items-center justify-center text-xs font-extrabold tracking-[0.12em] text-text-primary">EN</span>
                     <div className="flex flex-col">
-                      <span className="text-base font-semibold text-white">English</span>
-                      <span className="text-xs text-text-muted">United Kingdom</span>
+                      <span className="text-base font-semibold text-text-primary">English</span>
                     </div>
                   </div>
                   <svg className={`w-5 h-5 text-primary ${actualLanguage === 'en' ? '' : 'invisible'}`} fill="currentColor" viewBox="0 0 20 20">
@@ -277,10 +274,9 @@ export default function MobileNavbar() {
                   className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl border transition-colors duration-150 active:scale-[0.99] ${actualLanguage === 'rw' ? 'bg-primary/10 border-primary/40' : 'bg-surface border-transparent hover:bg-surface-overlay'}`}
                 >
                   <div className="flex items-center space-x-4">
-                    <span className="text-3xl">🇷🇼</span>
+                    <span className="w-10 h-10 rounded-full border border-border-medium flex items-center justify-center text-xs font-extrabold tracking-[0.12em] text-text-primary">RW</span>
                     <div className="flex flex-col">
-                      <span className="text-base font-semibold text-white">Kinyarwanda</span>
-                      <span className="text-xs text-text-muted">Rwanda</span>
+                      <span className="text-base font-semibold text-text-primary">Ikinyarwanda</span>
                     </div>
                   </div>
                   <svg className={`w-5 h-5 text-primary ${actualLanguage === 'rw' ? '' : 'invisible'}`} fill="currentColor" viewBox="0 0 20 20">
@@ -298,10 +294,9 @@ export default function MobileNavbar() {
                   className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl border transition-colors duration-150 active:scale-[0.99] ${actualLanguage === 'sw' ? 'bg-primary/10 border-primary/40' : 'bg-surface border-transparent hover:bg-surface-overlay'}`}
                 >
                   <div className="flex items-center space-x-4">
-                    <span className="text-3xl">🇹🇿</span>
+                    <span className="w-10 h-10 rounded-full border border-border-medium flex items-center justify-center text-xs font-extrabold tracking-[0.12em] text-text-primary">SW</span>
                     <div className="flex flex-col">
-                      <span className="text-base font-semibold text-white">Kiswahili</span>
-                      <span className="text-xs text-text-muted">Tanzania/Kenya</span>
+                      <span className="text-base font-semibold text-text-primary">Kiswahili</span>
                     </div>
                   </div>
                   <svg className={`w-5 h-5 text-primary ${actualLanguage === 'sw' ? '' : 'invisible'}`} fill="currentColor" viewBox="0 0 20 20">
@@ -342,7 +337,7 @@ export default function MobileNavbar() {
                 e.preventDefault();
                 togglePlayPause();
               }}
-              className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-primary-hover flex items-center justify-center active:scale-90 transition-transform duration-150 shadow-lg shadow-primary/30 flex-shrink-0"
+              className="w-9 h-9 rounded-full bg-primary flex items-center justify-center active:scale-90 transition-transform duration-150 shadow-lg  flex-shrink-0"
             >
               {isPlaying ? (
                 <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -400,7 +395,7 @@ export default function MobileNavbar() {
                 
                 {/* Active dot indicator */}
                 {active && (
-                  <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary rounded-full shadow-lg shadow-primary/50" />
+                  <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-primary rounded-full shadow-lg " />
                 )}
               </Link>
             );

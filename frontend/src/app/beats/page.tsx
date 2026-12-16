@@ -242,7 +242,7 @@ export default function BeatsPage() {
               <FaArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-text-primary">Beats</h1>
+              <h1 className="text-lg font-bold tracking-tight text-text-primary font-sans">Beats</h1>
             </div>
           </div>
         </div>
@@ -307,7 +307,7 @@ export default function BeatsPage() {
                   : 'bg-white/5 text-white/60 hover:bg-white/10 border border-white/10'
               }`}
             >
-              All Genres
+              All genres
             </button>
             {genres.map((genre) => (
               <button
@@ -406,7 +406,7 @@ export default function BeatsPage() {
                 }`}
                 onClick={() => setSelectedGenre(null)}
               >
-                All Genres
+                All genres
               </button>
               
               {genres.slice(0, 10).map((genre) => (
@@ -507,12 +507,12 @@ export default function BeatsPage() {
                       {/* Cover Image */}
                       <div className="relative w-20 h-20 flex-shrink-0 rounded-lg overflow-hidden">
                         <img 
-                          src={track.coverURL || '/placeholder-cover.jpg'} 
+                          src={track.coverURL || '/brand/cover-placeholder.svg'} 
                           alt={track.title} 
                           className="w-full h-full object-cover"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement;
-                            target.src = '/placeholder-cover.jpg';
+                            target.src = '/brand/cover-placeholder.svg';
                           }}
                         />
                         {/* Play overlay */}
@@ -633,7 +633,7 @@ export default function BeatsPage() {
                               }}
                               className="w-full py-2 bg-primary hover:bg-primary/90 text-black rounded-lg text-xs font-semibold transition-colors"
                             >
-                              Buy • {track.price?.toLocaleString()} RWF
+                              Buy beat · RWF {track.price?.toLocaleString('en-US')}
                             </button>
                           ) : (
                             <button 
@@ -653,7 +653,7 @@ export default function BeatsPage() {
                               }}
                               className="w-full py-2 bg-white/10 hover:bg-white/15 text-white rounded-lg text-xs font-medium transition-colors"
                             >
-                              Download Free
+                              Download free
                             </button>
                           )}
                         </div>
@@ -672,12 +672,12 @@ export default function BeatsPage() {
                   <div key={track._id} className="group rounded-xl overflow-hidden mx-surface">
                     <div className="relative aspect-square">
                       <img 
-                        src={track.coverURL || '/placeholder-cover.jpg'} 
+                        src={track.coverURL || '/brand/cover-placeholder.svg'} 
                         alt={track.title} 
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                         onError={(e) => {
                           const target = e.target as HTMLImageElement;
-                          target.src = '/placeholder-cover.jpg';
+                          target.src = '/brand/cover-placeholder.svg';
                         }}
                       />
                       
@@ -688,7 +688,7 @@ export default function BeatsPage() {
                       <div className="absolute top-3 left-3">
                         {isPaid ? (
                           <span className="px-2.5 py-1 bg-primary text-black text-xs font-bold rounded-full shadow-lg">
-                            {track.price?.toLocaleString()} RWF
+                            RWF {track.price?.toLocaleString('en-US')}
                           </span>
                         ) : (
                           <span className="px-2.5 py-1 bg-white/20 backdrop-blur-sm text-white text-xs font-bold rounded-full border border-white/30">
@@ -773,7 +773,7 @@ export default function BeatsPage() {
                               setCurrentPlaylist(playlistTracks);
                             }
                           }}
-                          className="w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-lg shadow-primary/30 transform scale-50 group-hover:scale-100 transition-all duration-300 hover:scale-110"
+                          className="w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-lg  transform scale-50 group-hover:scale-100 transition-all duration-300 hover:scale-110"
                         >
                           <svg className="w-6 h-6 text-black ml-1" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.344-5.891a1.5 1.5 0 000-2.538L6.3 2.84z" />
@@ -821,7 +821,7 @@ export default function BeatsPage() {
                           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                           </svg>
-                          Buy Now • {track.price?.toLocaleString()} RWF
+                          Buy beat · RWF {track.price?.toLocaleString('en-US')}
                         </button>
                       ) : (
                         <button 
@@ -844,7 +844,7 @@ export default function BeatsPage() {
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                           </svg>
-                          Download Free
+                          Download free
                         </button>
                       )}
                     </div>

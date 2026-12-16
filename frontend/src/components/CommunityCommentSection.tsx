@@ -120,7 +120,7 @@ export default function CommunityCommentSection({
             disabled={!newComment.trim() || isSubmitting}
             className={`px-4 py-2 rounded-lg font-medium text-sm transition-colors ${
               newComment.trim() && !isSubmitting
-                ? 'bg-primary text-white hover:bg-primary/80'
+                ? 'bg-primary text-on-flame hover:bg-primary/80 hover:text-on-flame'
                 : 'bg-gray-700 text-gray-400 cursor-not-allowed'
             }`}
           >
@@ -164,7 +164,7 @@ export default function CommunityCommentSection({
                       className="w-7 h-7 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center border border-primary/30">
+                    <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center border border-primary/30">
                       <span className="text-white font-bold text-[10px]">
                         {comment.username ? comment.username.charAt(0).toUpperCase() : '?'}
                       </span>
@@ -231,7 +231,7 @@ export default function CommunityCommentSection({
                                   className="w-5 h-5 rounded-full object-cover"
                                 />
                               ) : (
-                                <div className="w-5 h-5 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center border border-primary/30">
+                                <div className="w-5 h-5 rounded-full bg-primary flex items-center justify-center border border-primary/30">
                                   <span className="text-white font-bold text-[8px]">
                                     {reply.username ? reply.username.charAt(0).toUpperCase() : '?'}
                                   </span>

@@ -120,25 +120,25 @@ export default function ChartsAnalyticsPage() {
         <StatCard
           title="Total Tracks Tracked"
           value={stats?.totalChartsTracked.toLocaleString() || "0"}
-          icon="🎵"
+          icon=""
           color="from-blue-500 to-blue-600"
         />
         <StatCard
           title="Cache Hit Rate"
           value={`${stats?.cacheHitRate.toFixed(1)}%`}
-          icon="⚡"
+          icon=""
           color="from-green-500 to-green-600"
         />
         <StatCard
           title="Fraud Attempts Blocked"
           value={stats?.fraudAttemptsDetected.toString() || "0"}
-          icon="🛡️"
+          icon=""
           color="from-red-500 to-red-600"
         />
         <StatCard
           title="Active Connections"
           value={stats?.websocketConnections.toString() || "0"}
-          icon="📡"
+          icon=""
           color="from-purple-500 to-purple-600"
         />
       </div>
@@ -147,7 +147,7 @@ export default function ChartsAnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         <div className="bg-gray-800/50 rounded-xl p-6 border border-gray-700">
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-            <span>📊</span> Performance Metrics
+            <span></span> Performance metrics
           </h2>
           <div className="space-y-4">
             <MetricRow label="Average Chart Velocity" value={stats?.avgChartVelocity.toFixed(2) || "0"} unit="plays/day" />
@@ -159,12 +159,12 @@ export default function ChartsAnalyticsPage() {
 
         <div className="bg-gray-800/50 rounded-xl p-6 border border-gray-700">
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-            <span>🚀</span> Fastest Rising Track
+            <span></span> Fastest rising track
           </h2>
           {stats?.fastestRisingTrack ? (
             <div className="flex items-center gap-4">
               <img
-                src={stats.fastestRisingTrack.coverURL || "/placeholder-playlist.png"}
+                src={stats.fastestRisingTrack.coverURL || "/brand/cover-placeholder.svg"}
                 alt={stats.fastestRisingTrack.title}
                 className="w-20 h-20 rounded-lg object-cover"
               />
@@ -191,7 +191,7 @@ export default function ChartsAnalyticsPage() {
       <div className="w-full">
         <div className="bg-gray-800/50 rounded-xl p-6 border border-gray-700">
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-            <span>🏆</span> Top 10 Global Charts
+            <span></span> Top 10 Global Charts
           </h2>
           <div className="overflow-x-auto">
             <table className="w-full">
@@ -214,7 +214,7 @@ export default function ChartsAnalyticsPage() {
                         <span className="font-bold text-lg">#{index + 1}</span>
                         {index < 3 && (
                           <span className="text-xl">
-                            {index === 0 ? "🥇" : index === 1 ? "🥈" : "🥉"}
+                            {index === 0 ? "" : index === 1 ? "" : ""}
                           </span>
                         )}
                       </div>
@@ -243,7 +243,7 @@ export default function ChartsAnalyticsPage() {
       <div className="mt-8">
         <div className="bg-gray-800/50 rounded-xl p-6 border border-gray-700">
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-            <span>💚</span> System Health
+            <span></span> System health
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <HealthIndicator

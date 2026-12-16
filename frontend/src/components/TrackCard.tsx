@@ -143,8 +143,8 @@ export default function TrackCard({
           {/* Price overlay for paid beats */}
           {track.type === 'beat' && (track.paymentType === 'paid' || fullTrackData?.paymentType === 'paid') && (track.price || fullTrackData?.price) && (
             <div className="absolute top-2 right-2 z-10 pointer-events-none">
-              <span className="px-1.5 py-0.5 bg-yellow-600/90 backdrop-blur-sm text-white text-[10px] font-bold rounded shadow-lg">
-                {(track.price || fullTrackData?.price)?.toLocaleString()} RWF
+              <span className="px-1.5 py-0.5 bg-yellow-600/90 backdrop-blur-sm text-on-flame text-[10px] font-bold rounded shadow-lg">
+                RWF {(track.price || fullTrackData?.price)?.toLocaleString('en-US')}
               </span>
             </div>
           )}
@@ -269,7 +269,7 @@ export default function TrackCard({
                     audioUrl: fullTrackData?.audioURL || fullTrackData?.audioUrl
                   });
                 }}
-                className="w-full h-full btn-primary text-white rounded-lg text-[10px] sm:text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200"
+                className="w-full h-full btn-primary text-on-flame rounded-lg text-[10px] sm:text-xs font-bold flex items-center justify-center gap-1.5 transition-all duration-200"
               >
                 <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>

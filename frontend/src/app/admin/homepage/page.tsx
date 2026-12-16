@@ -289,7 +289,7 @@ export default function HomepageManagement() {
         {/* Slides Management */}
         <div className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 mb-8">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold">Hero Slider Slides</h2>
+            <h2 className="text-2xl font-bold">Hero slider slides</h2>
             <button
               onClick={() => setShowAddForm(!showAddForm)}
               className="px-4 py-2 btn-primary rounded-lg font-medium"
@@ -301,7 +301,7 @@ export default function HomepageManagement() {
           {/* Add New Slide Form */}
           {showAddForm && (
             <div className="bg-gray-700/50 rounded-lg p-6 mb-6">
-              <h3 className="text-xl font-semibold mb-4">Add New Slide</h3>
+              <h3 className="text-xl font-semibold mb-4 font-display">Add new slide</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
                   <label className="block text-sm font-medium mb-2">Title</label>
@@ -333,11 +333,11 @@ export default function HomepageManagement() {
                     placeholder="https://share.google/FILE_ID or Google Drive link"
                   />
                   <p className="text-xs text-gray-400 mt-1">
-                    💡 Supports: Google Share (share.google/...), Drive, Photos, Unsplash, Imgur, Cloudinary
+                    Supports: Google Share (share.google/...), Drive, Photos, Unsplash, Imgur, Cloudinary
                   </p>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2">CTA Button Text</label>
+                  <label className="block text-sm font-medium mb-2">CTA button text</label>
                   <input
                     type="text"
                     value={newSlide.cta}
@@ -347,7 +347,7 @@ export default function HomepageManagement() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2">Slide Type</label>
+                  <label className="block text-sm font-medium mb-2">Slide type</label>
                   <select
                     value={newSlide.type}
                     onChange={(e) => setNewSlide({ ...newSlide, type: e.target.value as any })}
@@ -360,7 +360,7 @@ export default function HomepageManagement() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2">Navigation Link</label>
+                  <label className="block text-sm font-medium mb-2">Navigation link</label>
                   <select
                     value={navigationPresets.find(p => p.value === newSlide.link)?.value || 'custom'}
                     onChange={(e) => {
@@ -395,7 +395,7 @@ export default function HomepageManagement() {
                 onClick={handleAddSlide}
                 className="px-6 py-2 btn-primary rounded-lg font-medium"
               >
-                Add Slide
+                Add slide
               </button>
             </div>
           )}
@@ -412,7 +412,7 @@ export default function HomepageManagement() {
                 className="bg-gray-700/50 rounded-lg p-4 cursor-move hover:bg-gray-600/50 transition-colors"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 text-gray-400 text-2xl">☰</div>
+                  <div className="flex-shrink-0 text-gray-400 text-2xl"></div>
                   <img
                     src={convertImageUrl(slide.image)}
                     alt={slide.title}
@@ -561,11 +561,11 @@ export default function HomepageManagement() {
 
         {/* Homepage Sections Toggle */}
         <div className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 mb-8">
-          <h2 className="text-2xl font-bold mb-6">Homepage Sections</h2>
+          <h2 className="text-2xl font-bold mb-6">Homepage sections</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-lg">
               <div>
-                <h3 className="font-semibold">For You Section</h3>
+                <h3 className="font-semibold">For you section</h3>
                 <p className="text-sm text-gray-400">Monthly popular tracks</p>
               </div>
               <button
@@ -577,7 +577,7 @@ export default function HomepageManagement() {
             </div>
             <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-lg">
               <div>
-                <h3 className="font-semibold">Popular Beats</h3>
+                <h3 className="font-semibold">Popular beats</h3>
                 <p className="text-sm text-gray-400">Beat tracks showcase</p>
               </div>
               <button
@@ -589,7 +589,7 @@ export default function HomepageManagement() {
             </div>
             <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-lg">
               <div>
-                <h3 className="font-semibold">Recommended Playlists</h3>
+                <h3 className="font-semibold">Recommended playlists</h3>
                 <p className="text-sm text-gray-400">Curated playlists</p>
               </div>
               <button
@@ -601,7 +601,7 @@ export default function HomepageManagement() {
             </div>
             <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-lg">
               <div>
-                <h3 className="font-semibold">Trending Artists</h3>
+                <h3 className="font-semibold">Trending artists</h3>
                 <p className="text-sm text-gray-400">Popular creators</p>
               </div>
               <button
@@ -616,7 +616,7 @@ export default function HomepageManagement() {
 
         {/* Slider Settings */}
         <div className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6 mb-8">
-          <h2 className="text-2xl font-bold mb-6">Slider Settings</h2>
+          <h2 className="text-2xl font-bold mb-6">Slider settings</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm font-medium mb-2">Auto-Play Interval (ms)</label>
@@ -629,7 +629,7 @@ export default function HomepageManagement() {
               <p className="text-xs text-gray-400 mt-1">Default: 5000ms (5 seconds)</p>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2">Current Slide Index</label>
+              <label className="block text-sm font-medium mb-2">Current slide index</label>
               <input
                 type="number"
                 value={content.currentSlide}

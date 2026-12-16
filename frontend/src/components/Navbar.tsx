@@ -7,6 +7,7 @@ import { useAuth } from '../contexts/AuthContext'
 import { useLanguage } from '../contexts/LanguageContext'
 import notificationService from '../services/notificationService'
 import LanguageModal from './LanguageModal'
+import BrandLogo from './BrandLogo'
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -18,6 +19,7 @@ export default function Navbar() {
   const { t, language: actualLanguage, setLanguage } = useLanguage()
   const router = useRouter()
   const pathname = usePathname()
+  const sidebarVisible = !(pathname?.startsWith('/admin') || ['/player', '/dj', '/login', '/register'].includes(pathname || ''))
   
   // Use mounted state to avoid hydration mismatch
   const mountedAuth = mounted ? actualAuth : false;
@@ -65,24 +67,24 @@ export default function Navbar() {
 
   // App-like categories similar to Spotify/Apple Music
   const categories = [
-    { id: 'home', name: t('home'), icon: '🏠' },
-    { id: 'charts', name: t('charts'), icon: '📊' },
-    { id: 'beats', name: t('beats'), icon: '🎵' },
-    { id: 'mixes', name: t('mixes'), icon: '🎧' },
-    { id: 'afrobeat', name: 'Afrobeat', icon: '🌍' },
-    { id: 'hiphop', name: 'Hip Hop', icon: '🎤' },
-    { id: 'rnb', name: 'R&B', icon: '🎷' },
-    { id: 'afropop', name: 'Afropop', icon: '🎸' },
-    { id: 'gospel', name: 'Gospel', icon: '⛪' },
-    { id: 'dancehall', name: 'Dancehall', icon: '💃' },
+    { id: 'home', name: t('home'), icon: '' },
+    { id: 'charts', name: t('charts'), icon: '' },
+    { id: 'beats', name: t('beats'), icon: '' },
+    { id: 'mixes', name: t('mixes'), icon: '' },
+    { id: 'afrobeat', name: 'Afrobeat', icon: '' },
+    { id: 'hiphop', name: 'Hip Hop', icon: '' },
+    { id: 'rnb', name: 'R&B', icon: '' },
+    { id: 'afropop', name: 'Afropop', icon: '' },
+    { id: 'gospel', name: 'Gospel', icon: '' },
+    { id: 'dancehall', name: 'Dancehall', icon: '' },
     { id: 'reggae', name: 'Reggae', icon: '🇯🇲' },
-    { id: 'pop', name: 'Pop', icon: '✨' },
-    { id: 'rock', name: 'Rock', icon: '🎸' },
-    { id: 'electronic', name: 'Electronic', icon: '⚡' },
-    { id: 'house', name: 'House', icon: '🏠' },
-    { id: 'jazz', name: 'Jazz', icon: '🎹' },
-    { id: 'soul', name: 'Soul', icon: '❤️' },
-    { id: 'community', name: t('community'), icon: '👥' },
+    { id: 'pop', name: 'Pop', icon: '' },
+    { id: 'rock', name: 'Rock', icon: '' },
+    { id: 'electronic', name: 'Electronic', icon: '' },
+    { id: 'house', name: 'House', icon: '' },
+    { id: 'jazz', name: 'Jazz', icon: '' },
+    { id: 'soul', name: 'Soul', icon: '' },
+    { id: 'community', name: t('community'), icon: '' },
   ];
 
   // Handle category selection
@@ -179,12 +181,12 @@ export default function Navbar() {
         <div className="max-w-[2000px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 gap-4">
             {/* Logo - Left Side */}
-            <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
-              <div className="w-9 h-9 rounded-xl overflow-hidden shadow-lg ring-2 ring-primary/30 transition-all duration-300 group-hover:ring-primary-light/50">
-                <img src="/muzikax.png" alt="MuzikaX Logo" className="w-full h-full object-cover" />
-              </div>
-              <span className="text-xl font-black text-white hidden lg:block">MuzikaX</span>
-            </Link>
+            {/* The sidebar carries the logo on desktop; show it here only where there is no sidebar */}
+            {!sidebarVisible && (
+              <Link href="/" className="flex items-center group flex-shrink-0" aria-label="MuzikaX home">
+                <BrandLogo height={28} />
+              </Link>
+            )}
 
             {/* Search Bar - Modern with Functionality */}
             <form 
@@ -208,7 +210,7 @@ export default function Navbar() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t('searchPlaceholder')}
-                  className="w-full pl-12 pr-24 py-2.5 bg-surface/80 backdrop-blur-sm text-white placeholder-[#71717A] focus:outline-none focus:ring-2 focus:ring-primary/40 focus:bg-surface-elevated transition-all duration-300 rounded-full border border-surface-elevated hover:border-gray-700 text-sm shadow-sm"
+                  className="w-full pl-12 pr-24 py-2.5 bg-surface/80 backdrop-blur-sm text-white placeholder-[#81786E] focus:outline-none focus:ring-2 focus:ring-primary/40 focus:bg-surface-elevated transition-all duration-300 rounded-full border border-surface-elevated hover:border-gray-700 text-sm shadow-sm"
                 />
                 {searchQuery ? (
                   <button
@@ -247,7 +249,7 @@ export default function Navbar() {
                 onClick={() => setShowLanguageModal(true)}
                 className="flex items-center gap-2 px-4 py-2.5 bg-surface hover:bg-surface-elevated border border-surface-elevated text-white rounded-full text-sm font-medium transition-all duration-300 active:scale-95"
               >
-                <span>{language === 'en' ? '🇬🇧' : language === 'rw' ? '🇷🇼' : '🇫🇷'}</span>
+                <span className="text-xs font-extrabold tracking-[0.12em]">{language === 'rw' ? 'RW' : language === 'sw' ? 'SW' : 'EN'}</span>
                 <span className="hidden lg:inline">{t('language')}</span>
               </button>
 
@@ -258,14 +260,14 @@ export default function Navbar() {
                 user?.role === 'admin' && !pathname?.startsWith('/admin') ? (
                   <Link
                     href="/admin"
-                    className="flex items-center px-5 py-2.5 bg-gradient-to-r from-primary to-primary-light hover:from-primary hover:to-primary-light text-black rounded-full text-sm font-bold transition-all duration-300 active:scale-95 shadow-lg shadow-primary/30"
+                    className="flex items-center px-5 py-2.5 bg-primary hover:from-primary hover:to-primary-light text-black rounded-full text-sm font-bold transition-all duration-300 active:scale-95 shadow-lg "
                   >
                     {t('adminDashboard')}
                   </Link>
                 ) : (
                   <Link
                     href="/library"
-                    className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary to-primary-light hover:from-primary hover:to-primary-light text-black rounded-full text-sm font-bold transition-all duration-300 active:scale-95 shadow-lg shadow-primary/30"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-primary hover:from-primary hover:to-primary-light text-black rounded-full text-sm font-bold transition-all duration-300 active:scale-95 shadow-lg "
                   >
                     {user?.avatar ? (
                       <img src={user.avatar} alt={user.name} className="w-5 h-5 rounded-full object-cover" />
@@ -278,7 +280,7 @@ export default function Navbar() {
               ) : (
                 <Link
                   href="/login"
-                  className="flex items-center px-5 py-2.5 bg-gradient-to-r from-primary to-primary-light hover:from-primary hover:to-primary-light text-black rounded-full text-sm font-bold transition-all duration-300 active:scale-95 shadow-lg shadow-primary/30"
+                  className="flex items-center px-5 py-2.5 bg-primary hover:from-primary hover:to-primary-light text-black rounded-full text-sm font-bold transition-all duration-300 active:scale-95 shadow-lg "
                 >
                   {t('login')}
                 </Link>
@@ -315,8 +317,8 @@ export default function Navbar() {
           >
             {/* Header with Close Button */}
             <div className="px-6 py-4 border-b border-gray-800/50 flex items-center justify-between">
-              <h2 className="text-base font-semibold text-text-primary">
-                Select Language
+              <h2 className="text-base font-semibold text-text-primary font-sans">
+                Select language
               </h2>
               <button
                 onClick={() => setShowLanguageModal(false)}
@@ -341,10 +343,9 @@ export default function Navbar() {
                 className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl border transition-colors duration-150 active:scale-[0.99] ${actualLanguage === 'en' ? 'bg-primary/10 border-primary/40' : 'bg-surface border-transparent hover:bg-surface-overlay'}`}
               >
                 <div className="flex items-center space-x-4">
-                  <span className="text-3xl">🇬🇧</span>
+                  <span className="w-10 h-10 rounded-full border border-border-medium flex items-center justify-center text-xs font-extrabold tracking-[0.12em] text-text-primary">EN</span>
                   <div className="flex flex-col">
-                    <span className="text-base font-semibold text-white">English</span>
-                    <span className="text-xs text-text-muted">United Kingdom</span>
+                    <span className="text-base font-semibold text-text-primary">English</span>
                   </div>
                 </div>
                 <svg className={`w-5 h-5 text-primary ${actualLanguage === 'en' ? '' : 'invisible'}`} fill="currentColor" viewBox="0 0 20 20">
@@ -362,10 +363,9 @@ export default function Navbar() {
                 className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl border transition-colors duration-150 active:scale-[0.99] ${actualLanguage === 'rw' ? 'bg-primary/10 border-primary/40' : 'bg-surface border-transparent hover:bg-surface-overlay'}`}
               >
                 <div className="flex items-center space-x-4">
-                  <span className="text-3xl">🇷🇼</span>
+                  <span className="w-10 h-10 rounded-full border border-border-medium flex items-center justify-center text-xs font-extrabold tracking-[0.12em] text-text-primary">RW</span>
                   <div className="flex flex-col">
-                    <span className="text-base font-semibold text-white">Kinyarwanda</span>
-                    <span className="text-xs text-text-muted">Rwanda</span>
+                    <span className="text-base font-semibold text-text-primary">Ikinyarwanda</span>
                   </div>
                 </div>
                 <svg className={`w-5 h-5 text-primary ${actualLanguage === 'rw' ? '' : 'invisible'}`} fill="currentColor" viewBox="0 0 20 20">
@@ -383,10 +383,9 @@ export default function Navbar() {
                 className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl border transition-colors duration-150 active:scale-[0.99] ${actualLanguage === 'sw' ? 'bg-primary/10 border-primary/40' : 'bg-surface border-transparent hover:bg-surface-overlay'}`}
               >
                 <div className="flex items-center space-x-4">
-                  <span className="text-3xl">🇹🇿</span>
+                  <span className="w-10 h-10 rounded-full border border-border-medium flex items-center justify-center text-xs font-extrabold tracking-[0.12em] text-text-primary">SW</span>
                   <div className="flex flex-col">
-                    <span className="text-base font-semibold text-white">Kiswahili</span>
-                    <span className="text-xs text-text-muted">Tanzania/Kenya</span>
+                    <span className="text-base font-semibold text-text-primary">Kiswahili</span>
                   </div>
                 </div>
                 <svg className={`w-5 h-5 text-primary ${actualLanguage === 'sw' ? '' : 'invisible'}`} fill="currentColor" viewBox="0 0 20 20">

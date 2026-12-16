@@ -10,7 +10,7 @@ export default function HelpPage() {
     {
       id: "general",
       title: "General Help",
-      icon: "📖",
+      icon: "",
       items: [
         {
           title: "Getting Started with MuzikaX",
@@ -35,7 +35,7 @@ export default function HelpPage() {
     {
       id: "listeners",
       title: "For Listeners",
-      icon: "🎧",
+      icon: "",
       items: [
         {
           title: "Creating & Managing Playlists",
@@ -66,7 +66,7 @@ export default function HelpPage() {
     {
       id: "artists",
       title: "For Artists & Creators",
-      icon: "🎵",
+      icon: "",
       items: [
         {
           title: "Uploading Your Music",
@@ -97,7 +97,7 @@ export default function HelpPage() {
     {
       id: "technical",
       title: "Technical Support",
-      icon: "🔧",
+      icon: "",
       items: [
         {
           title: "Troubleshooting Playback Issues",
@@ -128,7 +128,7 @@ export default function HelpPage() {
     {
       id: "billing",
       title: "Billing & Subscriptions",
-      icon: "💳",
+      icon: "",
       items: [
         {
           title: "Premium Subscription Plans",
@@ -159,7 +159,7 @@ export default function HelpPage() {
     {
       id: "safety",
       title: "Safety & Privacy",
-      icon: "🔒",
+      icon: "",
       items: [
         {
           title: "Privacy Settings",
@@ -190,10 +190,10 @@ export default function HelpPage() {
   ];
 
   const quickActions = [
-    { title: "Search Help Articles", icon: "🔍", action: "search", href: "/search" },
-    { title: "Contact Support", icon: "💬", action: "contact", href: "/contact" },
-    { title: "View FAQ", icon: "❓", action: "faq", href: "/faq" },
-    { title: "Community Forum", icon: "👥", action: "community", href: "/community" }
+    { title: "Search Help Articles", icon: "", action: "search", href: "/search" },
+    { title: "Contact Support", icon: "", action: "contact", href: "/contact" },
+    { title: "View FAQ", icon: "", action: "faq", href: "/faq" },
+    { title: "Community Forum", icon: "", action: "community", href: "/community" }
   ];
 
   const currentCategory = helpCategories.find(cat => cat.id === activeCategory);
@@ -201,10 +201,10 @@ export default function HelpPage() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-16">
+      <div className="bg-primary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Help Center</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Help center</h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Find answers, guides, and support for everything MuzikaX
             </p>
@@ -227,7 +227,7 @@ export default function HelpPage() {
         
         {/* Quick Actions */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-6 text-center text-text-primary">Quick Actions</h2>
+          <h2 className="text-2xl font-bold mb-6 text-center text-text-primary">Quick actions</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {quickActions.map((action, index) => (
               <Link 
@@ -248,7 +248,7 @@ export default function HelpPage() {
           {/* Sidebar - Category Navigation */}
           <div className="lg:col-span-1">
             <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl border border-gray-700 p-4 sticky top-4">
-              <h3 className="text-lg font-bold mb-4 text-text-primary">Help Categories</h3>
+              <h3 className="text-lg font-bold mb-4 text-text-primary">Help categories</h3>
               <div className="space-y-2">
                 {helpCategories.map((category) => (
                   <button
@@ -268,16 +268,16 @@ export default function HelpPage() {
 
               {/* Additional Resources */}
               <div className="mt-6 pt-6 border-t border-gray-700">
-                <h4 className="text-sm font-semibold text-gray-400 mb-3">Additional Resources</h4>
+                <h4 className="text-sm font-semibold text-gray-400 mb-3">Additional resources</h4>
                 <div className="space-y-2">
                   <Link href="/terms" className="block text-sm text-gray-400 hover:text-primary transition-colors">
-                    Terms of Use
+                    Terms of use
                   </Link>
                   <Link href="/privacy" className="block text-sm text-gray-400 hover:text-primary transition-colors">
-                    Privacy Policy
+                    Privacy policy
                   </Link>
                   <Link href="/copyright" className="block text-sm text-gray-400 hover:text-primary transition-colors">
-                    Copyright Policy
+                    Copyright policy
                   </Link>
                   <Link href="/about" className="block text-sm text-gray-400 hover:text-primary transition-colors">
                     About MuzikaX
@@ -306,7 +306,7 @@ export default function HelpPage() {
                           key={index} 
                           className="bg-gray-700/20 rounded-lg p-6 border border-gray-600/50 hover:border-primary/30 transition-all duration-300"
                         >
-                          <h3 className="text-xl font-semibold mb-2 text-text-primary">{item.title}</h3>
+                          <h3 className="text-xl font-semibold mb-2 text-text-primary font-display">{item.title}</h3>
                           <p className="text-gray-300 mb-4">{item.description}</p>
                           <Link 
                             href={item.link}
@@ -325,7 +325,7 @@ export default function HelpPage() {
 
                 {/* Related Categories */}
                 <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl border border-gray-700 p-6">
-                  <h3 className="text-xl font-bold mb-4 text-text-primary">Related Help Topics</h3>
+                  <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Related help topics</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {helpCategories
                       .filter(cat => cat.id !== activeCategory)
@@ -360,12 +360,12 @@ export default function HelpPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               href="/contact" 
-              className="bg-gradient-to-r from-primary to-primary-light text-white px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all duration-300 inline-flex items-center justify-center"
+              className="bg-primary text-on-flame px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all duration-300 inline-flex items-center justify-center"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
               </svg>
-              Contact Support
+              Contact support
             </Link>
             
             <Link 
@@ -382,23 +382,23 @@ export default function HelpPage() {
 
         {/* Help Statistics */}
         <div className="mt-12 bg-gray-800/30 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
-          <h2 className="text-2xl font-bold mb-6 text-center text-text-primary">Help Center Stats</h2>
+          <h2 className="text-2xl font-bold mb-6 text-center text-text-primary">Help center stats</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
               <div className="text-4xl font-bold text-primary mb-2">50+</div>
-              <div className="text-gray-400 text-sm">Help Articles</div>
+              <div className="text-gray-400 text-sm">Help articles</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-primary-light mb-2">24h</div>
-              <div className="text-gray-400 text-sm">Average Response Time</div>
+              <div className="text-gray-400 text-sm">Average response time</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-primary mb-2">98%</div>
-              <div className="text-gray-400 text-sm">Satisfaction Rate</div>
+              <div className="text-gray-400 text-sm">Satisfaction rate</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-primary-light mb-2">24/7</div>
-              <div className="text-gray-400 text-sm">Support Available</div>
+              <div className="text-gray-400 text-sm">Support available</div>
             </div>
           </div>
         </div>

@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '../../contexts/AuthContext'
 import { useGoogleLogin } from '@react-oauth/google'
 import { useLanguage } from '../../contexts/LanguageContext'
+import BrandLogo from '../../components/BrandLogo'
 
 function LoginContent() {
   const [isLogin, setIsLogin] = useState(false)
@@ -440,24 +441,15 @@ function LoginContent() {
       <div className="w-full max-w-md mx-auto space-y-4 sm:space-y-5 bg-surface/95 sm:bg-surface/98 backdrop-blur-xl rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8 border border-surface-overlay/60 shadow-2xl shadow-black/50 relative z-10 animate-fade-in">
         <div className="text-center">
           <div className="flex justify-center mb-2.5 sm:mb-3">
-            <div className="w-14 h-14 sm:w-18 sm:h-18 md:w-20 md:h-20 rounded-xl overflow-hidden shadow-xl shadow-black/40 bg-black border border-surface-overlay/50">
-              <img 
-                src="/muzikax.png" 
-                alt="MuzikaX - Rwanda's Digital Music Ecosystem" 
-                className="w-full h-full object-cover rounded-xl transition-transform duration-500 hover:scale-110"
-              />
-            </div>
+            <BrandLogo variant="stacked" height={72} />
           </div>
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1 sm:mb-1.5 tracking-tight text-text-primary">
-            MuzikaX
-          </h1>
-          <h2 className="text-base sm:text-lg md:text-xl font-semibold mb-1.5 sm:mb-2 text-text-primary">
+          <h1 className="text-xl sm:text-2xl font-semibold mb-1.5 sm:mb-2 text-text-primary">
             {isLogin ? (t('login') || 'Welcome back') : (t('signUp') || 'Create account')}
-          </h2>
+          </h1>
           <p className="text-gray-400 text-xs sm:text-sm max-w-sm mx-auto leading-relaxed">
             {isLogin 
-              ? 'Sign in to continue your musical journey' 
-              : 'Join Rwandan music creators and fans'}
+              ? 'Log in to keep listening' 
+              : 'Join African music creators and fans'}
           </p>
           {!isLogin && (
             <p className="mt-1 sm:mt-1.5 text-gray-500 text-xs max-w-sm mx-auto">
@@ -474,7 +466,7 @@ function LoginContent() {
           {/* Sliding highlight */}
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%_-_0.25rem)] rounded-lg bg-gradient-to-r from-primary-light via-primary-hover to-primary shadow-lg shadow-primary/30 transition-transform duration-300 ease-out will-change-transform ${
+            className={`pointer-events-none absolute inset-y-1 left-1 w-[calc(50%_-_0.25rem)] rounded-lg bg-primary shadow-lg  transition-transform duration-300 ease-out will-change-transform ${
               isLogin ? 'translate-x-0' : 'translate-x-full'
             }`}
           />
@@ -482,8 +474,8 @@ function LoginContent() {
             type="button"
             role="tab"
             aria-selected={isLogin}
-            className={`relative z-10 flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold tracking-wide transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#121214] touch-manipulation ${
-              isLogin ? 'text-[#1a1200]' : 'text-gray-400 hover:text-white'
+            className={`relative z-10 flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold tracking-wide transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#171513] touch-manipulation ${
+              isLogin ? 'text-[#171513]' : 'text-gray-400 hover:text-white'
             }`}
             onClick={() => {
               setIsLogin(true)
@@ -496,8 +488,8 @@ function LoginContent() {
             type="button"
             role="tab"
             aria-selected={!isLogin}
-            className={`relative z-10 flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold tracking-wide transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#121214] touch-manipulation ${
-              !isLogin ? 'text-[#1a1200]' : 'text-gray-400 hover:text-white'
+            className={`relative z-10 flex-1 py-2.5 px-3 rounded-lg text-sm font-semibold tracking-wide transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#171513] touch-manipulation ${
+              !isLogin ? 'text-[#171513]' : 'text-gray-400 hover:text-white'
             }`}
             onClick={() => {
               setIsLogin(false)
@@ -538,7 +530,7 @@ function LoginContent() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-2.5 sm:py-2.75 px-4 sm:px-5 bg-gradient-to-r from-primary-light via-primary-hover to-primary rounded-lg text-white font-semibold hover:opacity-95 hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-[#121214] text-sm flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0 touch-manipulation"
+                className="w-full py-2.5 sm:py-2.75 px-4 sm:px-5 bg-primary rounded-full text-on-flame font-semibold hover:opacity-95 hover:shadow-lg  transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-[#171513] text-sm flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0 touch-manipulation"
               >
                 {isLoading ? (
                   <>
@@ -614,7 +606,7 @@ function LoginContent() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-2.5 sm:py-2.75 px-4 sm:px-5 gradient-primary rounded-lg text-white font-semibold hover:opacity-95 hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-[#121214] text-sm flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0 touch-manipulation"
+                className="w-full py-2.5 sm:py-2.75 px-4 sm:px-5 gradient-primary rounded-lg text-on-flame font-semibold hover:opacity-95 hover:shadow-lg  transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-[#171513] text-sm flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0 touch-manipulation"
               >
                 {isLoading ? (
                   <>
@@ -624,7 +616,7 @@ function LoginContent() {
                     </svg>
                     Signing in...
                   </>
-                ) : 'Sign in'}
+                ) : 'Log in'}
               </button>
             </div>
           </form>
@@ -635,14 +627,14 @@ function LoginContent() {
           <div className="mt-4 sm:mt-6">
             <div className="text-center mb-4">
               <div className="flex justify-center mb-2">
-                <div className="w-12 h-12 bg-gradient-to-r from-primary-light to-primary rounded-full flex items-center justify-center">
+                <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
                   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
                 </div>
               </div>
-              <h2 className="text-lg font-bold mb-1 text-text-primary">
-                Two-Factor Authentication
+              <h2 className="text-lg font-bold mb-1 text-text-primary font-sans">
+                Two-Factor authentication
               </h2>
               <p className="text-gray-400 text-xs">
                 6-digit code sent to <strong className="text-white">{email}</strong>
@@ -652,7 +644,7 @@ function LoginContent() {
             <form onSubmit={handleOTPVerify} className="space-y-3">
               <div>
                 <label htmlFor="otp" className="block text-sm font-medium text-gray-300 mb-2 text-center">
-                  Enter Verification Code
+                  Enter verification code
                 </label>
                 <input
                   id="otp"
@@ -679,7 +671,7 @@ function LoginContent() {
                 <button
                   type="submit"
                   disabled={isLoading || otp.length !== 6}
-                  className="w-full py-3 px-4 gradient-primary rounded-lg text-white font-medium hover:opacity-90 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-light focus:ring-offset-gray-900 text-base flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="w-full py-3 px-4 gradient-primary rounded-lg text-on-flame font-medium hover:opacity-90 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-light focus:ring-offset-gray-900 text-base flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {isLoading ? (
                     <>
@@ -702,7 +694,7 @@ function LoginContent() {
                   disabled={isLoading}
                   className="text-sm text-primary-light hover:text-primary transition-colors disabled:opacity-50"
                 >
-                  Resend Code
+                  Resend code
                 </button>
                 <p className="text-gray-500 text-xs mt-2">
                   Valid for 10 minutes
@@ -820,11 +812,11 @@ function LoginContent() {
                 <label htmlFor="terms" className="text-gray-400 cursor-pointer">
                   I agree to the{' '}
                   <Link href="/terms" className="text-primary-hover hover:text-primary font-medium transition-colors">
-                    Terms of Service
+                    Terms of service
                   </Link>
                   {' '}and{' '}
                   <Link href="/privacy" className="text-primary-hover hover:text-primary font-medium transition-colors">
-                    Privacy Policy
+                    Privacy policy
                   </Link>
                 </label>
               </div>
@@ -838,7 +830,7 @@ function LoginContent() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-2.5 px-5 gradient-primary rounded-lg text-white font-semibold hover:opacity-95 hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-[#121214] text-sm flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0"
+                className="w-full py-2.5 px-5 gradient-primary rounded-lg text-on-flame font-semibold hover:opacity-95 hover:shadow-lg  transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-[#171513] text-sm flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0"
               >
                 {isLoading ? (
                   <>
@@ -890,7 +882,7 @@ function LoginContent() {
               }}
               className="font-semibold text-primary-hover hover:text-primary transition-colors duration-300 touch-manipulation"
             >
-              {isLogin ? 'Sign up' : 'Sign in'}
+              {isLogin ? 'Sign up' : 'Log in'}
             </button>
           </p>
         </div>
@@ -907,7 +899,7 @@ function LoginContent() {
           >
             {/* Header */}
             <div className="px-5 sm:px-6 py-4 border-b border-surface-overlay/50 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-text-primary">Reset Password</h2>
+              <h2 className="text-lg font-bold text-text-primary font-sans">Reset password</h2>
               <button
                 onClick={() => {
                   setShowForgotPassword(false)
@@ -935,7 +927,7 @@ function LoginContent() {
                   <form onSubmit={handleForgotPasswordSubmit} className="space-y-4">
                     <div>
                       <label htmlFor="resetEmail" className="block text-xs font-semibold text-gray-300 mb-1.5">
-                        Email Address
+                        Email address
                       </label>
                       <input
                         id="resetEmail"
@@ -958,7 +950,7 @@ function LoginContent() {
                     <button
                       type="submit"
                       disabled={isLoading || !resetEmail}
-                      className="w-full py-2.5 px-5 gradient-primary rounded-lg text-white font-semibold hover:opacity-95 hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-[#121214] text-sm flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0"
+                      className="w-full py-2.5 px-5 gradient-primary rounded-lg text-on-flame font-semibold hover:opacity-95 hover:shadow-lg  transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-[#171513] text-sm flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0"
                     >
                       {isLoading ? (
                         <>
@@ -974,12 +966,12 @@ function LoginContent() {
                 </>
               ) : (
                 <div className="text-center py-5">
-                  <div className="w-16 h-16 bg-gradient-to-r from-primary-light to-primary rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg shadow-primary/25">
+                  <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg ">
                     <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold mb-2 text-text-primary">Email Sent!</h3>
+                  <h3 className="text-xl font-bold mb-2 text-text-primary font-display">Email Sent!</h3>
                   <p className="text-xs text-gray-400 mb-4 leading-relaxed">
                     Check your inbox for password reset instructions.
                   </p>
@@ -991,7 +983,7 @@ function LoginContent() {
                     }}
                     className="w-full py-2.5 px-5 bg-surface-elevated/80 hover:bg-surface-overlay/80 backdrop-blur-sm text-white rounded-lg font-semibold transition-all duration-300 text-sm shadow-sm hover:shadow-md"
                   >
-                    Back to Login
+                    Back to log in
                   </button>
                 </div>
               )}
@@ -1011,7 +1003,7 @@ function LoginContent() {
           >
             {/* Header */}
             <div className="px-5 sm:px-6 py-4 border-b border-surface-overlay/50 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-text-primary">Two-Factor Authentication</h2>
+              <h2 className="text-lg font-bold text-text-primary font-sans">Two-Factor authentication</h2>
               <button
                 onClick={() => {
                   setRequires2FA(false)
@@ -1030,7 +1022,7 @@ function LoginContent() {
             {/* Content */}
             <div className="px-5 sm:px-6 py-5">
               <div className="text-center mb-5">
-                <div className="w-16 h-16 bg-gradient-to-r from-primary-light to-primary rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg shadow-primary/25">
+                <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-3 shadow-lg ">
                   <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
@@ -1049,7 +1041,7 @@ function LoginContent() {
               <form onSubmit={handleOTPVerify} className="space-y-4">
                 <div>
                   <label htmlFor="otp-modal" className="block text-xs font-semibold text-gray-300 mb-2 text-center">
-                    Enter Verification Code
+                    Enter verification code
                   </label>
                   <input
                     id="otp-modal"
@@ -1075,7 +1067,7 @@ function LoginContent() {
                 <button
                   type="submit"
                   disabled={isLoading || otp.length !== 6}
-                  className="w-full py-2.5 px-5 gradient-primary rounded-lg text-white font-semibold hover:opacity-95 hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-[#121214] text-sm flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0"
+                  className="w-full py-2.5 px-5 gradient-primary rounded-lg text-on-flame font-semibold hover:opacity-95 hover:shadow-lg  transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-[#171513] text-sm flex items-center justify-center disabled:opacity-70 disabled:cursor-not-allowed transform hover:-translate-y-0.5 active:translate-y-0"
                 >
                   {isLoading ? (
                     <>

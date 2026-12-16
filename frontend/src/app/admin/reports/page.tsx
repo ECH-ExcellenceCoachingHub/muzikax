@@ -167,7 +167,7 @@ export default function AdminReportsPage() {
                 onChange={(e) => handleFilterChange('status', e.target.value)}
                 className="w-full px-3 py-2 bg-gray-800/50 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary"
               >
-                <option value="">All Statuses</option>
+                <option value="">All statuses</option>
                 <option value="pending">Pending</option>
                 <option value="reviewed">Reviewed</option>
                 <option value="resolved">Resolved</option>
@@ -182,7 +182,7 @@ export default function AdminReportsPage() {
                 onChange={(e) => handleFilterChange('reason', e.target.value)}
                 className="w-full px-3 py-2 bg-gray-800/50 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary"
               >
-                <option value="">All Reasons</option>
+                <option value="">All reasons</option>
                 <option value="copyright">Copyright</option>
                 <option value="inappropriate">Inappropriate</option>
                 <option value="other">Other</option>
@@ -190,13 +190,13 @@ export default function AdminReportsPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Sort By</label>
+              <label className="block text-sm font-medium text-gray-300 mb-2">Sort by</label>
               <select
                 value={filters.sortBy}
                 onChange={(e) => handleFilterChange('sortBy', e.target.value)}
                 className="w-full px-3 py-2 bg-gray-800/50 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary"
               >
-                <option value="createdAt">Created Date</option>
+                <option value="createdAt">Created date</option>
                 <option value="status">Status</option>
                 <option value="reason">Reason</option>
               </select>
@@ -317,7 +317,7 @@ function DetailsModal({ report, onUpdateStatus }: { report: Report; onUpdateStat
         onClick={() => setIsOpen(true)}
         className="text-primary hover:text-primary/80 font-medium"
       >
-        View Details
+        View details
       </button>
       
       <ReportDetailsModal 

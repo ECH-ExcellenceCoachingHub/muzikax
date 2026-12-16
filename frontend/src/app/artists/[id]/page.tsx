@@ -66,7 +66,7 @@ interface CreatorStats {
 const generateAvatar = (name: string) => {
   const firstLetter = name.charAt(0).toUpperCase()
   return (
-    <div className="w-32 h-32 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+    <div className="w-32 h-32 rounded-full bg-primary flex items-center justify-center">
       <span className="text-4xl font-bold text-white">{firstLetter}</span>
     </div>
   )
@@ -308,7 +308,7 @@ export default function ArtistProfilePage() {
           <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
-          Back to Artists
+          Back to artists
         </button>
         
         {/* Artist Header Section */}
@@ -321,7 +321,7 @@ export default function ArtistProfilePage() {
             <div className="flex flex-col md:flex-row items-center md:items-end gap-8">
               {/* Profile Picture */}
               <div className="flex-shrink-0 group relative">
-                <div className="absolute -inset-1 bg-gradient-to-r from-primary to-primary-light rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                <div className="absolute -inset-1 bg-primary rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
                 <div className="relative w-32 h-32 md:w-44 md:h-44 rounded-full border-4 border-gray-900 overflow-hidden shadow-2xl">
                   {creator.avatar && creator.avatar.trim() !== '' ? (
                     <img 
@@ -340,7 +340,7 @@ export default function ArtistProfilePage() {
               <div className="text-center md:text-left flex-1">
                 <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
                   <span className="px-3 py-1 bg-primary/10 text-primary text-[10px] uppercase font-bold tracking-widest rounded-full border border-primary/20">
-                    Verified Artist
+                    Verified artist
                   </span>
                   <span className="px-3 py-1 bg-primary-light/10 text-primary-light text-[10px] uppercase font-bold tracking-widest rounded-full border border-primary-light/20 capitalize">
                     {creator.creatorType || 'Artist'}
@@ -364,14 +364,14 @@ export default function ArtistProfilePage() {
                   <div className="w-px h-10 bg-gray-800 hidden md:block"></div>
                   <div className="flex flex-col">
                     <span className="text-white font-bold text-lg">{formatNumber(stats?.totalPlays || 0)}</span>
-                    <span className="text-[10px] uppercase tracking-widest font-medium">Total Plays</span>
+                    <span className="text-[10px] uppercase tracking-widest font-medium">Total plays</span>
                   </div>
                   {stats?.totalUniquePlays !== undefined && (
                     <>
                       <div className="w-px h-10 bg-gray-800 hidden md:block"></div>
                       <div className="flex flex-col">
                         <span className="text-white font-bold text-lg">{formatNumber(stats.totalUniquePlays)}</span>
-                        <span className="text-[10px] uppercase tracking-widest font-medium">Unique Listeners</span>
+                        <span className="text-[10px] uppercase tracking-widest font-medium">Unique listeners</span>
                       </div>
                     </>
                   )}
@@ -389,7 +389,7 @@ export default function ArtistProfilePage() {
                     className={`px-8 py-3.5 rounded-full font-bold text-sm transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-xl ${
                       isFollowing 
                         ? 'bg-gray-800 text-gray-300 border border-gray-700 hover:bg-gray-700' 
-                        : 'bg-primary text-white shadow-primary/20'
+                        : 'bg-primary text-on-flame '
                     }`}
                     onClick={async () => {
                       if (!user) {
@@ -429,7 +429,7 @@ export default function ArtistProfilePage() {
                 <svg className="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                 </svg>
-                Artist Bio
+                Artist bio
               </h2>
               <p className="text-gray-400 leading-relaxed text-sm">
                 {creator.bio || `${creator.name} is a talented ${creator.creatorType || 'artist'} on MuzikaX. Stay tuned for their upcoming releases!`}
@@ -457,7 +457,7 @@ export default function ArtistProfilePage() {
               <h3 className="font-bold mb-4 text-text-primary">Engagement</h3>
               <div className="space-y-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-400 text-sm">Monthly Plays</span>
+                  <span className="text-gray-400 text-sm">Monthly plays</span>
                   <span className="text-white font-bold">{formatNumber(stats?.monthlyPlays || 0)}</span>
                 </div>
                 <div className="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden">
@@ -531,7 +531,7 @@ export default function ArtistProfilePage() {
                         <div className="absolute inset-0 bg-black/50 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                           <button 
                             onClick={() => handlePlayTrack(track)}
-                            className="w-8 h-8 rounded-full gradient-primary flex items-center justify-center text-white"
+                            className="w-8 h-8 rounded-full gradient-primary flex items-center justify-center text-on-flame"
                           >
                             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd"></path>
@@ -591,7 +591,7 @@ export default function ArtistProfilePage() {
                               e.stopPropagation();
                               handlePlayAlbum(album.id);
                             }}
-                            className="w-10 h-10 rounded-full gradient-primary flex items-center justify-center text-white"
+                            className="w-10 h-10 rounded-full gradient-primary flex items-center justify-center text-on-flame"
                           >
                             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd"></path>

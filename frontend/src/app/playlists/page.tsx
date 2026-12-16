@@ -579,9 +579,9 @@ function PlaylistsContent() {
             <div className="text-red-500 text-xl mb-4">Error loading playlists</div>
             <button 
               onClick={fetchPlaylists}
-              className="px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg transition-colors"
+              className="px-4 py-2 bg-primary hover:bg-primary/90 text-on-flame rounded-full transition-colors"
             >
-              Try Again
+              Try again
             </button>
           </div>
         </div>
@@ -604,7 +604,7 @@ function PlaylistsContent() {
             <div className="flex flex-col gap-4 sm:flex-row justify-between items-start sm:items-center gap-6">
               <div className="space-y-2 sm:space-y-3 w-full">
                 <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black drop-shadow-lg leading-tight text-text-primary">
-                  Your Playlists
+                  Your playlists
                 </h1>
                 <p className="text-gray-300 text-sm sm:text-base md:text-lg leading-relaxed">
                   Curate your musical journey • Create, share & discover playlists
@@ -618,13 +618,13 @@ function PlaylistsContent() {
                     router.push('/login');
                   }
                 }}
-                className="group relative px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-primary to-primary-light hover:from-primary-hover hover:to-primary-light text-white font-bold rounded-xl sm:rounded-2xl transition-all duration-300 shadow-xl hover:shadow-2xl hover:shadow-primary/30 hover:scale-105 active:scale-95 min-w-fit overflow-hidden whitespace-nowrap"
+                className="group relative px-6 sm:px-8 py-3 sm:py-4 bg-primary hover:from-primary-hover hover:to-primary-light text-on-flame font-bold rounded-full sm:rounded-2xl transition-all duration-300 shadow-xl hover:shadow-2xl  hover:scale-105 active:scale-95 min-w-fit overflow-hidden whitespace-nowrap"
               >
                 <span className="relative z-10 flex items-center gap-2">
                   <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
                   </svg>
-                  Create Playlist
+                  Create playlist
                 </span>
                 <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
               </button>
@@ -648,7 +648,7 @@ function PlaylistsContent() {
                   onClick={() => setFilterType(filter.id)}
                   className={`group relative px-3 sm:px-4 md:px-6 py-2 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 whitespace-nowrap ${
                     filterType === filter.id 
-                      ? 'bg-gradient-to-r from-primary to-primary-light text-white shadow-xl shadow-primary/30 scale-105' 
+                      ? 'bg-primary text-on-flame shadow-xl  scale-105' 
                       : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white border border-white/10'
                   }`}
                 >
@@ -664,7 +664,7 @@ function PlaylistsContent() {
               {/* Modern Search Input */}
               <div className="md:col-span-2">
                 <label htmlFor="search" className="block text-xs sm:text-sm font-bold text-gray-300 mb-2">
-                  Search Playlists
+                  Search playlists
                 </label>
                 <div className="relative group">
                   <input
@@ -686,7 +686,7 @@ function PlaylistsContent() {
               {/* Modern Sort Dropdown */}
               <div>
                 <label htmlFor="sort" className="block text-xs sm:text-sm font-bold text-gray-300 mb-2">
-                  Sort By
+                  Sort by
                 </label>
                 <select
                   id="sort"
@@ -702,9 +702,9 @@ function PlaylistsContent() {
                   }}
                 >
                   <option value="recommended">Recommended</option>
-                  <option value="recent">Most Recent</option>
-                  <option value="popular">Most Popular</option>
-                  <option value="tracks">Most Tracks</option>
+                  <option value="recent">Most recent</option>
+                  <option value="popular">Most popular</option>
+                  <option value="tracks">Most tracks</option>
                 </select>
               </div>
             </div>
@@ -729,16 +729,16 @@ function PlaylistsContent() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
               </svg>
             </div>
-            <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-text-primary">No playlists found</h3>
+            <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-text-primary font-display">No playlists found</h3>
             <p className="text-gray-400 mb-6 sm:mb-8 text-sm sm:text-base md:text-lg">
               {searchQuery ? 'Try adjusting your search terms or filters' : 'Be the first to create an amazing playlist!'}
             </p>
             {!searchQuery && (
               <button
                 onClick={() => setShowCreateModal(true)}
-                className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-primary to-primary-light hover:from-primary-hover hover:to-primary-light text-white font-bold rounded-xl sm:rounded-2xl transition-all shadow-xl hover:shadow-2xl hover:scale-105 text-sm sm:text-base"
+                className="px-6 sm:px-8 py-3 sm:py-4 bg-primary hover:from-primary-hover hover:to-primary-light text-on-flame font-bold rounded-full sm:rounded-2xl transition-all shadow-xl hover:shadow-2xl hover:scale-105 text-sm sm:text-base"
               >
-                Create Your First Playlist
+                Create your first playlist
               </button>
             )}
           </div>
@@ -764,7 +764,7 @@ function PlaylistsContent() {
                       className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-primary via-primary-hover to-primary-light flex items-center justify-center">
+                    <div className="w-full h-full bg-primary flex items-center justify-center">
                       <svg className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
                       </svg>
@@ -782,7 +782,7 @@ function PlaylistsContent() {
                   
                   {/* Track Count Badge with Modern Design */}
                   <div className="absolute top-2 sm:top-3 right-2 sm:right-3 bg-black/80 backdrop-blur-md text-white text-xs font-bold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-white/20 whitespace-nowrap">
-                    🎵 {playlist.tracks.length} tracks
+                    {playlist.tracks.length} tracks
                   </div>
                   
                   {/* Owner Actions */}
@@ -893,8 +893,8 @@ function PlaylistsContent() {
             <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-primary-light/10 rounded-full blur-3xl -z-10"></div>
             
             <div className="flex justify-between items-center mb-8 relative">
-              <h3 className="text-2xl font-bold text-text-primary">
-                ✨ Create New Playlist
+              <h3 className="text-2xl font-bold text-text-primary font-display">
+                Create New Playlist
               </h3>
               <button 
                 onClick={() => {
@@ -914,7 +914,7 @@ function PlaylistsContent() {
             <div className="space-y-6 relative">
               <div>
                 <label className="block text-sm font-bold text-gray-300 mb-2">
-                  🎵 Playlist Name *
+                  Playlist Name *
                 </label>
                 <input
                   type="text"
@@ -927,7 +927,7 @@ function PlaylistsContent() {
               
               <div>
                 <label className="block text-sm font-bold text-gray-300 mb-2">
-                  📝 Description
+                  Description
                 </label>
                 <textarea
                   value={newPlaylistDescription}
@@ -947,14 +947,14 @@ function PlaylistsContent() {
                   className="w-5 h-5 text-primary bg-gray-800 border-gray-700 rounded focus:ring-primary cursor-pointer"
                 />
                 <label htmlFor="isPublic" className="ml-3 text-sm text-gray-300 cursor-pointer select-none">
-                  🌍 Make this playlist public and shareable
+                  Make this playlist public and shareable
                 </label>
               </div>
               
               {/* Selected Tracks Preview */}
               <div className="pt-2">
                 <div className="flex justify-between items-center mb-3">
-                  <label className="block text-sm font-bold text-gray-300">🎶 Selected Tracks</label>
+                  <label className="block text-sm font-bold text-gray-300">Selected Tracks</label>
                   <span className="text-sm font-bold text-primary bg-primary/10 px-3 py-1 rounded-full">{selectedTracksForNewPlaylist.length} tracks</span>
                 </div>
                 
@@ -980,7 +980,7 @@ function PlaylistsContent() {
                   </div>
                 ) : (
                   <div className="text-center py-6 text-gray-500 text-sm bg-white/5 rounded-2xl border border-white/10">
-                    🎵 No tracks selected yet
+                    No tracks selected yet
                   </div>
                 )}
                 
@@ -989,7 +989,7 @@ function PlaylistsContent() {
                   onClick={() => setShowTrackSelector(true)}
                   className="mt-3 w-full py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-2xl transition-all border border-white/10 hover:border-primary/50"
                 >
-                  {selectedTracksForNewPlaylist.length > 0 ? '➕ Add More Tracks' : '🎵 Select Tracks'}
+                  {selectedTracksForNewPlaylist.length > 0 ? 'Add More Tracks' : 'Select Tracks'}
                 </button>
               </div>
             </div>
@@ -1010,9 +1010,9 @@ function PlaylistsContent() {
               <button
                 onClick={createPlaylist}
                 disabled={creatingPlaylist || selectedTracksForNewPlaylist.length === 0}
-                className="flex-1 px-6 py-3.5 bg-gradient-to-r from-primary to-primary-light hover:from-primary-hover hover:to-primary-light text-white font-bold rounded-2xl transition-all shadow-xl hover:shadow-2xl hover:shadow-primary/30 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 px-6 py-3.5 bg-primary hover:from-primary-hover hover:to-primary-light text-on-flame font-bold rounded-full transition-all shadow-xl hover:shadow-2xl  disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {creatingPlaylist ? '⏳ Creating...' : `✨ Create (${selectedTracksForNewPlaylist.length} tracks)`}
+                {creatingPlaylist ? 'Creating...' : `Create (${selectedTracksForNewPlaylist.length} tracks)`}
               </button>
             </div>
           </div>
@@ -1028,7 +1028,7 @@ function PlaylistsContent() {
             
             <div className="p-6 sm:p-8 pb-4">
               <div className="flex justify-between items-center mb-4">
-                <h3 className="text-xl sm:text-2xl font-bold truncate text-text-primary">{selectedPlaylist.name} Tracks</h3>
+                <h3 className="text-xl sm:text-2xl font-bold truncate text-text-primary font-display">{selectedPlaylist.name} Tracks</h3>
                 <button 
                   onClick={() => {
                     setShowTracksModal(false);
@@ -1058,7 +1058,7 @@ function PlaylistsContent() {
                           className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                         />
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                        <div className="w-full h-full bg-primary flex items-center justify-center">
                           <svg className="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
                           </svg>
@@ -1085,7 +1085,7 @@ function PlaylistsContent() {
                       <button
                         onClick={() => handleAddTrackToPlaylist(track)}
                         disabled={addingTrackId === track._id}
-                        className="p-3 rounded-full bg-gradient-to-r from-primary to-primary-light hover:from-primary-hover hover:to-primary-light text-white transition-all hover:scale-110 disabled:opacity-50 shadow-lg"
+                        className="p-3 rounded-full bg-primary hover:from-primary-hover hover:to-primary-light text-on-flame transition-all hover:scale-110 disabled:opacity-50 shadow-lg"
                         title="Add to playlist"
                       >
                         {addingTrackId === track._id ? (
@@ -1114,7 +1114,7 @@ function PlaylistsContent() {
                   
             <div className="p-8 pb-4">
               <div className="flex justify-between items-center mb-6">
-                <h3 className="text-2xl font-bold text-text-primary">Select Tracks for Playlist</h3>
+                <h3 className="text-2xl font-bold text-text-primary font-display">Select tracks for playlist</h3>
                 <button 
                   onClick={() => {
                     setShowTrackSelector(false);
@@ -1140,7 +1140,7 @@ function PlaylistsContent() {
                   />
                   <button
                     onClick={searchTracks}
-                    className="absolute right-3 top-1/2 transform -translate-y-1/2 p-2.5 bg-gradient-to-r from-primary to-primary-light hover:from-primary-hover hover:to-primary-light text-white rounded-xl transition-all hover:scale-105"
+                    className="absolute right-3 top-1/2 transform -translate-y-1/2 p-2.5 bg-primary hover:from-primary-hover hover:to-primary-light text-on-flame rounded-xl transition-all hover:scale-105"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
@@ -1152,7 +1152,7 @@ function PlaylistsContent() {
               {/* Selected Tracks Summary */}
               <div className="mb-5 p-4 bg-gradient-to-r from-primary/10 to-primary-light/10 rounded-2xl border border-primary/30">
                 <div className="flex justify-between items-center">
-                  <span className="text-sm font-bold text-gray-300">🎶 Selected Tracks</span>
+                  <span className="text-sm font-bold text-gray-300">Selected Tracks</span>
                   <span className="text-sm font-bold text-primary bg-primary/20 px-4 py-1.5 rounded-full">{selectedTracksForNewPlaylist.length} tracks</span>
                 </div>
               </div>
@@ -1165,7 +1165,7 @@ function PlaylistsContent() {
                     key={track._id}
                     className={`flex items-center p-4 rounded-2xl transition-all border ${
                       selectedTracksForNewPlaylist.some(t => t._id === track._id) 
-                        ? 'bg-gradient-to-r from-primary/20 to-primary-light/20 border-primary/50 shadow-lg shadow-primary/20' 
+                        ? 'bg-gradient-to-r from-primary/20 to-primary-light/20 border-primary/50 shadow-lg ' 
                         : 'bg-white/5 border-white/5 hover:bg-white/10 hover:border-primary/30'
                     }`}
                   >
@@ -1177,7 +1177,7 @@ function PlaylistsContent() {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                        <div className="w-full h-full bg-primary flex items-center justify-center">
                           <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
                           </svg>
@@ -1194,7 +1194,7 @@ function PlaylistsContent() {
                       onClick={() => toggleTrackSelection(track)}
                       className={`p-3 rounded-full transition-all hover:scale-110 ${
                         selectedTracksForNewPlaylist.some(t => t._id === track._id) 
-                          ? 'bg-gradient-to-r from-primary to-primary-light text-white shadow-lg' 
+                          ? 'bg-primary text-on-flame shadow-lg' 
                           : 'bg-white/10 text-gray-300 hover:bg-white/20'
                       }`}
                     >
@@ -1214,13 +1214,13 @@ function PlaylistsContent() {
                           
               {trackSearchQuery && searchResults.length === 0 && !searchLoading && (
                 <div className="text-center py-8 text-gray-500">
-                  😕 No tracks found for "{trackSearchQuery}".
+                  No tracks found for "{trackSearchQuery}".
                 </div>
               )}
                           
               {!trackSearchQuery && selectedTracksForNewPlaylist.length === 0 && (
                 <div className="text-center py-8 text-gray-500">
-                  🎵 No tracks selected yet. Search and add tracks to your playlist.
+                  No tracks selected yet. Search and add tracks to your playlist.
                 </div>
               )}
                           
@@ -1236,9 +1236,9 @@ function PlaylistsContent() {
                 onClick={() => {
                   setShowTrackSelector(false);
                 }}
-                className="w-full px-6 py-4 bg-gradient-to-r from-primary to-primary-light hover:from-primary-hover hover:to-primary-light text-white font-bold rounded-2xl transition-all shadow-xl hover:shadow-2xl hover:shadow-primary/30"
+                className="w-full px-6 py-4 bg-primary hover:from-primary-hover hover:to-primary-light text-on-flame font-bold rounded-full transition-all shadow-xl hover:shadow-2xl "
               >
-                ✅ Done ({selectedTracksForNewPlaylist.length} tracks)
+                Done ({selectedTracksForNewPlaylist.length} tracks)
               </button>
             </div>
           </div>
@@ -1253,8 +1253,8 @@ function PlaylistsContent() {
             <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-primary-light/10 rounded-full blur-3xl -z-10"></div>
             
             <div className="flex justify-between items-center mb-8 relative">
-              <h3 className="text-2xl font-bold text-text-primary">
-                ➕ Add to Playlist
+              <h3 className="text-2xl font-bold text-text-primary font-display">
+                Add to Playlist
               </h3>
               <button 
                 onClick={() => {
@@ -1281,7 +1281,7 @@ function PlaylistsContent() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                      <div className="w-full h-full bg-primary flex items-center justify-center">
                         <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
                         </svg>
@@ -1311,7 +1311,7 @@ function PlaylistsContent() {
                     >
                       <div className="flex justify-between items-center">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-primary-light flex items-center justify-center group-hover:scale-105 transition-transform">
+                          <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center group-hover:scale-105 transition-transform">
                             <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
                               <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/>
                             </svg>
@@ -1341,9 +1341,9 @@ function PlaylistsContent() {
                       setSelectedTrackToAdd(null);
                       setShowCreateModal(true);
                     }}
-                    className="px-6 py-3 bg-gradient-to-r from-primary to-primary-light hover:from-primary-hover hover:to-primary-light text-white font-bold rounded-2xl transition-all shadow-lg hover:shadow-xl"
+                    className="px-6 py-3 bg-primary hover:from-primary-hover hover:to-primary-light text-on-flame font-bold rounded-full transition-all shadow-lg hover:shadow-xl"
                   >
-                    ✨ Create New Playlist
+                    Create New Playlist
                   </button>
                 </div>
               )}

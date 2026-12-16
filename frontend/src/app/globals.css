@@ -9,45 +9,166 @@
 }
 
 /* ==========================================================================
+   Brand fonts (MuzikaX Brand Kit v1.0, /public/MuzikaX Brand Kit/05 Fonts)
+   Unbounded = headlines only (never below 20px, never paragraphs)
+   Manrope   = all UI text, body, track titles, buttons
+   ========================================================================== */
+@font-face { font-family: 'Unbounded'; src: url('/fonts/Unbounded-600.woff2') format('woff2'); font-weight: 500 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Unbounded'; src: url('/fonts/Unbounded-800.woff2') format('woff2'); font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-400.woff2') format('woff2'); font-weight: 100 450; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-600.woff2') format('woff2'); font-weight: 451 650; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-800.woff2') format('woff2'); font-weight: 651 900; font-style: normal; font-display: swap; }
+
+/* ==========================================================================
    MuzikaX Design Tokens — single source of truth for colour.
-   Neutral near-black surfaces (no blue / brown tint) + one brand accent.
+   Values come from the brand kit (06 Colours/muzikax-tokens.css).
+   Dark is the default theme.
 
    Surface hierarchy (darkest → lightest):
-     canvas    #0A0A0B  page, navbar, sidebar, player bar
-     surface   #121214  cards, panels, list rows
-     elevated  #1A1A1D  modals, dropdowns, inputs, card hover
-     overlay   #242428  hover/active on elevated, chips, skeletons
+     bg         #0E0D0C  page, navbar, sidebar, player bar (imigongo black)
+     surface    #171513  cards, track rows, player bar, sheets
+     surface-2  #221F1C  raised / hovered surfaces, inputs, skeletons
+     line       #36312C  hairline borders (never text)
+
+   Colour rules:
+     - flame is THE brand colour. Text/icons ON flame or sun are always
+       on-flame (#0E0D0C). White on flame fails contrast.
+     - flame used AS text (links, "See all") uses flame-text.
+     - No gradients on the logo or on buttons: one flat flame.
+     - sun is an accent: one sun element per screen.
    ========================================================================== */
 :root {
   color-scheme: dark;
 
-  /* Surfaces (hex for raw CSS, *-rgb triplets for Tailwind opacity) */
-  --background: #0A0A0B;        --background-rgb: 10 10 11;
-  --background-deep: #060607;   --background-deep-rgb: 6 6 7;
-  --surface: #121214;           --surface-rgb: 18 18 20;
-  --elevated: #1A1A1D;          --elevated-rgb: 26 26 29;
-  --overlay: #242428;           --overlay-rgb: 36 36 40;
+  /* Brand-kit names */
+  --bg: #0E0D0C;
+  --surface-2: #221F1C;
+  --line: #36312C;
+  --text: #F4EEE6;
+  --flame: #FF6A1A;             --flame-rgb: 255 106 26;
+  --on-flame: #0E0D0C;          --on-flame-rgb: 14 13 12;
+  --flame-text: #FF6A1A;
+  --sun: #F5B83D;               --sun-rgb: 245 184 61;
+  --bone: #F4EEE6;              --bone-rgb: 244 238 230;
+  --imigongo-black: #0E0D0C;
+  --focus: #F5B83D;
+  --success: #3DD68C;           --success-rgb: 61 214 140;
+  --warning: #F5B83D;           --warning-rgb: 245 184 61;
+  --danger: #FF5A4E;            --danger-rgb: 255 90 78;
+  --info: #5DB8EE;              --info-rgb: 93 184 238;
 
-  /* Brand accent — MuzikaX orange */
-  --primary: #FF8C00;           --primary-rgb: 255 140 0;
-  --primary-hover: #FFA126;     --primary-hover-rgb: 255 161 38;
-  --primary-light: #FFB020;     --primary-light-rgb: 255 176 32;
-  --primary-glow: rgba(255, 140, 0, 0.25);
-  --primary-gradient: linear-gradient(135deg, #FF8C00 0%, #FFB020 100%);
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 24px; --radius-pill: 999px;
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* App token names (used by Tailwind classes across the app) mapped onto the
+     brand kit. *-rgb triplets let Tailwind opacity modifiers work. */
+  --background: #0E0D0C;        --background-rgb: 14 13 12;
+  --background-deep: #0E0D0C;   --background-deep-rgb: 14 13 12;
+  --surface: #171513;           --surface-rgb: 23 21 19;
+  --elevated: #221F1C;          --elevated-rgb: 34 31 28;
+  --overlay: #2B2723;           --overlay-rgb: 43 39 35;
+  --card-bg: #0E0D0C;
+
+  /* Primary = flame. primary-hover / primary-light stay flame (slightly
+     lighter on hover) so old `from-primary to-primary-light` gradients
+     render as the single flat flame the brand asks for. */
+  --primary: #FF6A1A;           --primary-rgb: 255 106 26;
+  --primary-hover: #FF7B33;     --primary-hover-rgb: 255 123 51;
+  --primary-light: #FF6A1A;     --primary-light-rgb: 255 106 26;
+  --primary-glow: rgba(255, 106, 26, 0.18);
+  --primary-gradient: #FF6A1A;
 
   /* Text */
-  --text-primary: #F4F4F5;      --text-primary-rgb: 244 244 245;
-  --text-secondary: #A1A1AA;    --text-secondary-rgb: 161 161 170;
-  --text-muted: #71717A;        --text-muted-rgb: 113 113 122;
+  --text-primary: #F4EEE6;      --text-primary-rgb: 244 238 230;
+  --text-secondary: #A79E93;    --text-secondary-rgb: 167 158 147;
+  --text-muted: #A79E93;        --text-muted-rgb: 167 158 147;
 
-  /* Borders — translucent white so they sit correctly on every surface */
-  --border-light: rgba(255, 255, 255, 0.06);
-  --border-medium: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  /* Borders: the brand "line" hairline */
+  --border-light: #2A2622;
+  --border-medium: #36312C;
+  --border-strong: #4A433C;
 
   /* Glass (used sparingly: navbar / player over content) */
-  --glass-bg: rgba(10, 10, 11, 0.80);
-  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(14, 13, 12, 0.85);
+  --glass-border: #2A2622;
+}
+
+/* Light theme (editorial pages, press and print). Opt in with data-theme="light". */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F6F1EA; --surface-2: #EDE6DB; --line: #D9D0C3; --text: #161412;
+  --flame-text: #A93600; --focus: #A93600;
+  --success: #17693F; --success-rgb: 23 105 63;
+  --warning: #8A5A00; --warning-rgb: 138 90 0;
+  --danger: #B3221A;  --danger-rgb: 179 34 26;
+  --info: #155E8C;    --info-rgb: 21 94 140;
+  --background: #F6F1EA;  --background-rgb: 246 241 234;
+  --surface: #FFFFFF;     --surface-rgb: 255 255 255;
+  --elevated: #EDE6DB;    --elevated-rgb: 237 230 219;
+  --overlay: #E3DACD;     --overlay-rgb: 227 218 205;
+  --text-primary: #161412;   --text-primary-rgb: 22 20 18;
+  --text-secondary: #625A51; --text-secondary-rgb: 98 90 81;
+  --text-muted: #625A51;     --text-muted-rgb: 98 90 81;
+  --border-light: #E3DACD; --border-medium: #D9D0C3; --border-strong: #C4B9AA;
+}
+
+/* Base typography */
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headlines: Unbounded, sentence case, slightly tight. h3 and below stay
+     Manrope because they are often used at small sizes (Unbounded never < 20px). */
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+
+  /* Numbers that change (plays, durations, prices, chart positions) */
+  time, .tabular, [data-tabular] { font-variant-numeric: tabular-nums; }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection { background: rgba(255, 106, 26, 0.35); color: var(--text); }
+}
+
+/* Brand type styles (from 06 Colours/muzikax-design-tokens.json) */
+@layer components {
+  .type-display-xl { font-family: var(--font-display); font-size: 64px; line-height: 68px; font-weight: 800; letter-spacing: -0.02em; }
+  .type-display-l  { font-family: var(--font-display); font-size: 44px; line-height: 50px; font-weight: 600; letter-spacing: -0.015em; }
+  .type-h1         { font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.01em; }
+  .type-h2         { font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 600; }
+  .type-title      { font-family: var(--font-sans); font-size: 18px; line-height: 24px; font-weight: 800; }
+  .type-body       { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+  .type-small      { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+  .type-caption    { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; }
+  /* The ONLY all-caps style: "FEATURED TRACK", "NEW RELEASE" */
+  .eyebrow         { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--flame-text); }
+
+  /* Buttons: flame fill + on-flame text, pill radius; secondary = line outline + text */
+  .mx-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    min-height: 44px; padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans); font-weight: 800; font-size: 15px; line-height: 20px;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+  .mx-btn-primary { background: var(--flame); color: var(--on-flame); }
+  .mx-btn-primary:hover { background: var(--primary-hover); }
+  .mx-btn-secondary { background: transparent; color: var(--text-primary); border: 1px solid var(--line); }
+  .mx-btn-secondary:hover { background: var(--surface-2); }
 }
 
 /* Global button styles */
@@ -66,7 +187,7 @@ html {
 body {
   color: var(--text-primary);
   background: var(--background);
-  font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   margin: 0;
   padding: 0;
   overflow-x: hidden;
@@ -125,11 +246,11 @@ img, video, canvas {
   
   /* Modern UI Utilities - Clean Dark Theme */
   .drop-shadow-glow {
-    filter: drop-shadow(0 0 8px var(--primary-glow));
+    filter: none;
   }
   
   .shadow-glow-gold {
-    box-shadow: 0 0 30px var(--primary-glow), 0 0 60px rgba(255, 140, 0, 0.2);
+    box-shadow: none;
   }
   
   /* Glass Effects */
@@ -141,7 +262,7 @@ img, video, canvas {
   
   .glass-strong {
     backdrop-filter: blur(16px);
-    background: rgba(10, 10, 11, 0.8);
+    background: rgba(14, 13, 12, 0.8);
     border: 1px solid var(--border-light);
   }
   
@@ -187,31 +308,31 @@ img, video, canvas {
     min-height: 300px;
   }
   
+  /* Brand button: flat flame, on-flame text, pill. No gradient, no glow. */
   .btn-primary {
-    background: var(--primary-gradient);
-    color: white;
-    font-weight: 600;
-    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: var(--flame);
+    color: var(--on-flame);
+    font-weight: 800;
+    border-radius: var(--radius-pill);
+    transition: background-color 150ms ease;
   }
   
   .btn-primary:hover {
-    box-shadow: 0 8px 25px rgba(255, 140, 0, 0.6);
-    transform: translateY(-2px);
+    background: var(--primary-hover);
   }
   
+  /* Secondary: line outline + text */
   .btn-secondary {
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: white;
-    border: 1px solid var(--glass-border);
-    font-weight: 500;
-    transition: all 0.3s ease;
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    transition: background-color 150ms ease;
   }
   
   .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--surface-2);
     border-color: rgba(255, 255, 255, 0.3);
   }
   
@@ -235,22 +356,22 @@ img, video, canvas {
   }
   
   .scrollbar-thin::-webkit-scrollbar-track {
-    background: #1A1A1D;
+    background: #221F1C;
     border-radius: 3px;
   }
   
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: #2E2E33;
+    background: #36312C;
     border-radius: 3px;
   }
   
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background: #3F3F46;
+    background: #4A433C;
   }
   
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: #2E2E33 #1A1A1D;
+    scrollbar-color: #36312C #221F1C;
   }
   
   /* Additional scrollbar hiding for sidebar */
@@ -296,7 +417,7 @@ img, video, canvas {
   
   /* Animated gradient background */
   .animate-gradient-bg {
-    background: linear-gradient(-45deg, #121214, #1A1A1D, #FF8C00, #FFB020, #1A1A1D, #121214);
+    background: linear-gradient(-45deg, #171513, #221F1C, #FF6A1A, #FF6A1A, #221F1C, #171513);
     background-size: 400% 400%;
     animation: gradient 8s ease infinite;
   }
@@ -476,20 +597,20 @@ img, video, canvas {
   }
   
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 140, 0, 0.4);
+    background: rgba(255, 106, 26, 0.4);
   }
 }
 
 /* Custom utility classes */
 .gradient-border {
   position: relative;
-  background: linear-gradient(90deg, #FF8C00, #FFB020);
+  background: linear-gradient(90deg, #FF6A1A, #FF6A1A);
   padding: 2px;
   border-radius: 16px;
 }
 
 .gradient-border-content {
-  background: #1A1A1D;
+  background: #221F1C;
   border-radius: 14px;
   padding: 16px;
 }
@@ -674,8 +795,8 @@ img, video, canvas {
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(255, 140, 0, 0.2),
-      rgba(255, 176, 32, 0.2),
+      rgba(255, 106, 26, 0.2),
+      rgba(255, 106, 26, 0.2),
       transparent
     );
     transition: left 0.6s ease;
@@ -689,8 +810,8 @@ img, video, canvas {
   /* Animated gradient border */
   .gradient-border-animated {
     position: relative;
-    background: linear-gradient(#121214, #121214) padding-box,
-                linear-gradient(45deg, #FF8C00, #FFB020, #FF8C00) border-box;
+    background: linear-gradient(#171513, #171513) padding-box,
+                linear-gradient(45deg, #FF6A1A, #FF6A1A, #FF6A1A) border-box;
     border: 2px solid transparent;
     border-radius: 16px;
     background-size: 200% 200%;
@@ -713,7 +834,7 @@ img, video, canvas {
   .card-lift-3d:hover {
     transform: translateY(-8px) scale(1.02);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
-                0 0 60px rgba(255, 140, 0, 0.2);
+                0 0 60px rgba(255, 106, 26, 0.2);
   }
   
   /* Neon glow effect */
@@ -723,14 +844,14 @@ img, video, canvas {
   
   @keyframes neonPulse {
     0%, 100% {
-      box-shadow: 0 0 10px rgba(255, 140, 0, 0.5),
-                  0 0 20px rgba(255, 140, 0, 0.3),
-                  0 0 30px rgba(255, 140, 0, 0.1);
+      box-shadow: 0 0 10px rgba(255, 106, 26, 0.5),
+                  0 0 20px rgba(255, 106, 26, 0.3),
+                  0 0 30px rgba(255, 106, 26, 0.1);
     }
     50% {
-      box-shadow: 0 0 20px rgba(255, 140, 0, 0.8),
-                  0 0 30px rgba(255, 140, 0, 0.5),
-                  0 0 40px rgba(255, 140, 0, 0.3);
+      box-shadow: 0 0 20px rgba(255, 106, 26, 0.8),
+                  0 0 30px rgba(255, 106, 26, 0.5),
+                  0 0 40px rgba(255, 106, 26, 0.3);
     }
   }
   
@@ -754,7 +875,7 @@ img, video, canvas {
     left: -50%;
     width: 200%;
     height: 200%;
-    background-image: radial-gradient(circle, rgba(255, 140, 0, 0.3) 1px, transparent 1px);
+    background-image: radial-gradient(circle, rgba(255, 106, 26, 0.3) 1px, transparent 1px);
     background-size: 50px 50px;
     background-position: 0 0;
     opacity: 0;
@@ -818,7 +939,7 @@ img, video, canvas {
     right: -50%;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, rgba(255, 176, 32, 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 106, 26, 0.15) 0%, transparent 70%);
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.4s ease;
@@ -877,12 +998,7 @@ img, video, canvas {
   
   /* Gradient text animated */
   .gradient-text-animated {
-    background: linear-gradient(90deg, #FF8C00, #FFB020, #FF8C00);
-    background-size: 200% auto;
-    color: transparent;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: gradientTextShift 3s linear infinite;
+    color: var(--flame-text);
   }
   
   @keyframes gradientTextShift {
@@ -904,7 +1020,7 @@ img, video, canvas {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    border: 2px solid rgba(255, 140, 0, 0.5);
+    border: 2px solid rgba(255, 106, 26, 0.5);
     animation: pulseRing 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
   }
   
@@ -932,7 +1048,7 @@ img, video, canvas {
   
   /* Progress bar gradient */
   .progress-gradient {
-    background: linear-gradient(90deg, #FF8C00 0%, #FFB020 100%);
+    background: linear-gradient(90deg, #FF6A1A 0%, #FF6A1A 100%);
     position: relative;
     overflow: hidden;
   }
@@ -970,7 +1086,7 @@ img, video, canvas {
     left: 0;
     width: 100%;
     height: 2px;
-    background: linear-gradient(to bottom, rgba(255, 140, 0, 0.8), transparent);
+    background: linear-gradient(to bottom, rgba(255, 106, 26, 0.8), transparent);
     animation: scanline 3s linear infinite;
     pointer-events: none;
   }
@@ -1077,7 +1193,7 @@ img, video, canvas {
 /* Mobile dark mode optimization */
 @media (prefers-color-scheme: dark) {
   .loading-dark-mode {
-    background: linear-gradient(135deg, #121214 0%, #000000 50%, #121214 100%);
+    background: linear-gradient(135deg, #171513 0%, #0E0D0C 50%, #171513 100%);
   }
 }
 
@@ -1146,29 +1262,18 @@ img, video, canvas {
   
   /* Gradient Effects */
   .gradient-mesh {
-    background: radial-gradient(circle at 20% 50%, rgba(255, 176, 32, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 140, 0, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(255, 69, 0, 0.06) 0%, transparent 50%);
+    background: radial-gradient(circle at 20% 50%, rgba(255, 106, 26, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 106, 26, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 106, 26, 0.06) 0%, transparent 50%);
   }
   
+  /* Was a gradient text fill; the brand retires gradients, so it is flame text. */
   .gradient-text {
-    background: var(--primary-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--flame-text);
   }
   
   .gradient-shimmer {
-    background: linear-gradient(
-      90deg,
-      #FFB020 0%,
-      #FFA126 25%,
-      #FF8C00 50%,
-      #FFA126 75%,
-      #FFB020 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmerShift 3s linear infinite;
+    background: var(--flame);
   }
   
   @keyframes shimmerShift {
@@ -1178,21 +1283,15 @@ img, video, canvas {
   
   /* Glow Effects */
   .glow-primary {
-    box-shadow: 0 0 20px rgba(255, 176, 32, 0.5),
-                0 0 40px rgba(255, 176, 32, 0.3),
-                0 0 60px rgba(255, 176, 32, 0.1);
+    box-shadow: none;
   }
   
   .glow-accent {
-    box-shadow: 0 0 20px rgba(255, 161, 38, 0.5),
-                0 0 40px rgba(255, 161, 38, 0.3),
-                0 0 60px rgba(255, 161, 38, 0.1);
+    box-shadow: none;
   }
   
   .glow-gold {
-    box-shadow: 0 0 20px rgba(255, 176, 32, 0.6),
-                0 0 40px rgba(255, 176, 32, 0.4),
-                0 0 60px rgba(255, 176, 32, 0.2);
+    box-shadow: none;
   }
   
   /* Animation Utilities */
@@ -1211,11 +1310,11 @@ img, video, canvas {
   
   @keyframes pulseGlow {
     0%, 100% {
-      box-shadow: 0 0 20px rgba(255, 176, 32, 0.4);
+      box-shadow: 0 0 20px rgba(255, 106, 26, 0.4);
       opacity: 1;
     }
     50% {
-      box-shadow: 0 0 40px rgba(255, 176, 32, 0.8);
+      box-shadow: 0 0 40px rgba(255, 106, 26, 0.8);
       opacity: 0.8;
     }
   }
@@ -1280,7 +1379,7 @@ img, video, canvas {
   .card-hover-lift:hover {
     transform: translateY(-8px) scale(1.02);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
-                0 0 60px rgba(255, 140, 0, 0.2);
+                0 0 60px rgba(255, 106, 26, 0.2);
   }
   
   /* Ripple Effect */
@@ -1333,7 +1432,7 @@ img, video, canvas {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(10, 10, 11, 0.5);
+    background: rgba(14, 13, 12, 0.5);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     z-index: 1;
@@ -1359,12 +1458,9 @@ img, video, canvas {
   }
   
   /* Neon Text */
+  /* Brand: no glow effects. Kept as a plain text colour for old markup. */
   .neon-text {
-    color: #fff;
-    text-shadow: 0 0 10px rgba(255, 140, 0, 0.8),
-                 0 0 20px rgba(255, 140, 0, 0.6),
-                 0 0 30px rgba(255, 140, 0, 0.4),
-                 0 0 40px rgba(255, 140, 0, 0.2);
+    color: var(--text-primary);
   }
   
   /* Image Overlay Play Button */
@@ -1380,7 +1476,7 @@ img, video, canvas {
     left: 50%;
     transform: translate(-50%, -50%) scale(0.8);
     font-size: 3rem;
-    color: white;
+    color: var(--bone);
     opacity: 0;
     transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     z-index: 10;
@@ -1416,21 +1512,21 @@ img, video, canvas {
   
   /* African Dark Theme Utilities */
   .african-dark-card {
-    background: linear-gradient(145deg, rgba(10, 10, 10, 0.9) 0%, rgba(20, 20, 20, 0.8) 100%);
+    background: linear-gradient(145deg, rgba(14, 13, 12, 0.9) 0%, rgba(23, 21, 19, 0.8) 100%);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 176, 32, 0.08);
+    border: 1px solid rgba(255, 106, 26, 0.08);
     border-radius: 20px;
     transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   
   .african-dark-card:hover {
-    background: linear-gradient(145deg, rgba(20, 20, 20, 0.95) 0%, rgba(30, 30, 30, 0.9) 100%);
-    border-color: rgba(255, 176, 32, 0.2);
+    background: linear-gradient(145deg, rgba(23, 21, 19, 0.95) 0%, rgba(34, 31, 28, 0.9) 100%);
+    border-color: rgba(255, 106, 26, 0.2);
     transform: translateY(-4px) scale(1.01);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6),
-                0 0 40px rgba(255, 176, 32, 0.1),
-                inset 0 0 20px rgba(255, 176, 32, 0.05);
+                0 0 40px rgba(255, 106, 26, 0.1),
+                inset 0 0 20px rgba(255, 106, 26, 0.05);
   }
   
   .modern-track-card {
@@ -1438,7 +1534,7 @@ img, video, canvas {
     background: var(--card-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 176, 32, 0.08);
+    border: 1px solid rgba(255, 106, 26, 0.08);
     border-radius: 20px;
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1451,7 +1547,7 @@ img, video, canvas {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(255, 176, 32, 0.03) 0%, transparent 50%, rgba(255, 140, 0, 0.03) 100%);
+    background: linear-gradient(135deg, rgba(255, 106, 26, 0.03) 0%, transparent 50%, rgba(255, 106, 26, 0.03) 100%);
     opacity: 0;
     transition: opacity 0.4s ease;
     pointer-events: none;
@@ -1462,10 +1558,10 @@ img, video, canvas {
   }
   
   .modern-track-card:hover {
-    border-color: rgba(255, 176, 32, 0.25);
+    border-color: rgba(255, 106, 26, 0.25);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7),
-                0 0 30px rgba(255, 176, 32, 0.15),
-                inset 0 0 30px rgba(255, 176, 32, 0.03);
+                0 0 30px rgba(255, 106, 26, 0.15),
+                inset 0 0 30px rgba(255, 106, 26, 0.03);
     transform: translateY(-6px) scale(1.02);
   }
   
@@ -1480,7 +1576,7 @@ img, video, canvas {
     left: -2px;
     right: -2px;
     bottom: -2px;
-    background: linear-gradient(45deg, rgba(255, 176, 32, 0.3), rgba(255, 140, 0, 0.3), rgba(255, 69, 0, 0.3));
+    background: linear-gradient(45deg, rgba(255, 106, 26, 0.3), rgba(255, 106, 26, 0.3), rgba(255, 106, 26, 0.3));
     background-size: 200% 200%;
     border-radius: 20px;
     opacity: 0;
@@ -1666,7 +1762,7 @@ img, video, canvas {
   .mx-card:focus-visible { box-shadow: 0 0 0 2px var(--primary); }
   .mx-card[data-active="true"] {
     background-color: var(--elevated);
-    border-color: rgba(255, 140, 0, 0.45);
+    border-color: rgba(255, 106, 26, 0.45);
   }
 
   /* Artwork */
@@ -1775,7 +1871,7 @@ img, video, canvas {
   }
   .mx-row:focus-visible { box-shadow: 0 0 0 2px var(--primary); }
   .mx-row:active { background-color: rgba(255, 255, 255, 0.06); }
-  .mx-row[data-active="true"] { background-color: rgba(255, 140, 0, 0.10); }
+  .mx-row[data-active="true"] { background-color: rgba(255, 106, 26, 0.10); }
   .mx-row[data-active="true"] .mx-card-title { color: var(--primary); }
   .mx-row .mx-row-play { opacity: 0; transition: opacity 150ms ease; }
   @media (hover: hover) {
@@ -1885,3 +1981,10 @@ img, video, canvas {
 .dj-root select { -webkit-user-select: auto; user-select: auto; }
 .dj-pad { transition: none; }
 .dj-pad:active { transform: scale(0.96); filter: brightness(1.2); }
+
+/* Generated Weave cover (components/WeaveCover.tsx): hide the title on
+   thumbnails too small for 20px Unbounded. */
+.mx-weave-cover { container-type: inline-size; }
+@container (max-width: 119px) {
+  .mx-weave-cover-title { display: none; }
+}

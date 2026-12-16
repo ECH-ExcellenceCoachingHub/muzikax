@@ -88,7 +88,7 @@ const ToastContainer: React.FC = () => {
       case 'error':
         return 'bg-red-500 border-red-400 text-white';
       case 'warning':
-        return 'bg-yellow-500 border-yellow-400 text-white';
+        return 'bg-yellow-500 border-yellow-400 text-on-flame';
       case 'info':
         return 'bg-blue-500 border-blue-400 text-white';
     }

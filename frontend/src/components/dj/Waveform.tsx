@@ -7,7 +7,7 @@ import type { Deck } from './djEngine';
 import { WAVE_RATE } from './analysis';
 import { useFrame } from './controls';
 
-export const HOT_CUE_COLORS = ['#FF8C00', '#22C55E', '#3B82F6', '#EAB308', '#EC4899', '#14B8A6', '#A855F7', '#F97316'];
+export const HOT_CUE_COLORS = ['#FF6A1A', '#22C55E', '#3B82F6', '#EAB308', '#EC4899', '#14B8A6', '#A855F7', '#F97316'];
 
 /** bass-heavy = brand orange, bright = warm white */
 function colorFor(bass: number, alpha = 1) {

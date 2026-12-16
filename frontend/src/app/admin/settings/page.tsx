@@ -88,7 +88,7 @@ export default function SettingsPage() {
                   <div className="space-y-6">
                     <div>
                       <label htmlFor="siteName" className="block text-sm font-medium text-gray-400 mb-1">
-                        Site Name
+                        Site name
                       </label>
                       <input
                         type="text"
@@ -101,7 +101,7 @@ export default function SettingsPage() {
 
                     <div>
                       <label htmlFor="siteDescription" className="block text-sm font-medium text-gray-400 mb-1">
-                        Site Description
+                        Site description
                       </label>
                       <textarea
                         id="siteDescription"
@@ -114,7 +114,7 @@ export default function SettingsPage() {
 
                     <div>
                       <label htmlFor="contactEmail" className="block text-sm font-medium text-gray-400 mb-1">
-                        Contact Email
+                        Contact email
                       </label>
                       <input
                         type="email"
@@ -134,16 +134,16 @@ export default function SettingsPage() {
                         onChange={(e) => setGeneralSettings({...generalSettings, maintenanceMode: e.target.checked})}
                       />
                       <label htmlFor="maintenanceMode" className="ml-2 block text-sm text-gray-400">
-                        Enable Maintenance Mode
+                        Enable maintenance mode
                       </label>
                     </div>
 
                     <div className="pt-4">
                       <button
                         type="submit"
-                        className="px-4 py-2 bg-primary hover:bg-primary/80 text-white rounded-lg transition-colors"
+                        className="px-4 py-2 bg-primary hover:bg-primary/80 text-on-flame rounded-full transition-colors"
                       >
-                        Save General Settings
+                        Save general settings
                       </button>
                     </div>
                   </div>
@@ -163,13 +163,13 @@ export default function SettingsPage() {
                         onChange={(e) => setSecuritySettings({...securitySettings, twoFactorAuth: e.target.checked})}
                       />
                       <label htmlFor="twoFactorAuth" className="ml-2 block text-sm text-gray-400">
-                        Require Two-Factor Authentication for Admins
+                        Require two-Factor authentication for admins
                       </label>
                     </div>
 
                     <div>
                       <label htmlFor="passwordMinLength" className="block text-sm font-medium text-gray-400 mb-1">
-                        Minimum Password Length
+                        Minimum password length
                       </label>
                       <input
                         type="number"
@@ -200,9 +200,9 @@ export default function SettingsPage() {
                     <div className="pt-4">
                       <button
                         type="submit"
-                        className="px-4 py-2 bg-primary hover:bg-primary/80 text-white rounded-lg transition-colors"
+                        className="px-4 py-2 bg-primary hover:bg-primary/80 text-on-flame rounded-full transition-colors"
                       >
-                        Save Security Settings
+                        Save security settings
                       </button>
                     </div>
                   </div>
@@ -222,7 +222,7 @@ export default function SettingsPage() {
                         onChange={(e) => setNotificationSettings({...notificationSettings, emailNotifications: e.target.checked})}
                       />
                       <label htmlFor="emailNotifications" className="ml-2 block text-sm text-gray-400">
-                        Enable Email Notifications
+                        Enable email notifications
                       </label>
                     </div>
 
@@ -235,7 +235,7 @@ export default function SettingsPage() {
                         onChange={(e) => setNotificationSettings({...notificationSettings, userReports: e.target.checked})}
                       />
                       <label htmlFor="userReports" className="ml-2 block text-sm text-gray-400">
-                        Send User Reports Daily
+                        Send user reports daily
                       </label>
                     </div>
 
@@ -248,16 +248,16 @@ export default function SettingsPage() {
                         onChange={(e) => setNotificationSettings({...notificationSettings, systemAlerts: e.target.checked})}
                       />
                       <label htmlFor="systemAlerts" className="ml-2 block text-sm text-gray-400">
-                        System Alerts and Updates
+                        System alerts and updates
                       </label>
                     </div>
 
                     <div className="pt-4">
                       <button
                         type="submit"
-                        className="px-4 py-2 bg-primary hover:bg-primary/80 text-white rounded-lg transition-colors"
+                        className="px-4 py-2 bg-primary hover:bg-primary/80 text-on-flame rounded-full transition-colors"
                       >
-                        Save Notification Settings
+                        Save notification settings
                       </button>
                     </div>
                   </div>
@@ -270,7 +270,7 @@ export default function SettingsPage() {
                   <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
                     <div className="flex justify-between items-start">
                       <div>
-                        <h3 className="font-medium text-white">Spotify Integration</h3>
+                        <h3 className="font-medium text-white">Spotify integration</h3>
                         <p className="text-gray-500 text-sm mt-1">Connect with Spotify for cross-platform sharing</p>
                       </div>
                       <button className="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm transition-colors">
@@ -282,7 +282,7 @@ export default function SettingsPage() {
                   <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
                     <div className="flex justify-between items-start">
                       <div>
-                        <h3 className="font-medium text-white">Apple Music Integration</h3>
+                        <h3 className="font-medium text-white">Apple Music integration</h3>
                         <p className="text-gray-500 text-sm mt-1">Sync with Apple Music library</p>
                       </div>
                       <button className="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm transition-colors">
@@ -306,7 +306,7 @@ export default function SettingsPage() {
                   <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
                     <div className="flex justify-between items-start">
                       <div>
-                        <h3 className="font-medium text-white">Payment Gateway</h3>
+                        <h3 className="font-medium text-white">Payment gateway</h3>
                         <p className="text-gray-500 text-sm mt-1">Configure subscription payments</p>
                       </div>
                       <button className="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-white rounded-lg text-sm transition-colors">
@@ -321,7 +321,7 @@ export default function SettingsPage() {
 
           {/* Platform Information */}
           <div className="card-bg rounded-2xl p-4 sm:p-6">
-            <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">Platform Information</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6 font-sans sm:font-display">Platform information</h2>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
               <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
@@ -330,7 +330,7 @@ export default function SettingsPage() {
               </div>
               
               <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                <div className="text-gray-400 text-sm mb-1">Last Deployment</div>
+                <div className="text-gray-400 text-sm mb-1">Last deployment</div>
                 <div className="text-xl font-bold text-white">Dec 8, 2025</div>
               </div>
               
@@ -340,12 +340,12 @@ export default function SettingsPage() {
               </div>
               
               <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                <div className="text-gray-400 text-sm mb-1">Database Size</div>
+                <div className="text-gray-400 text-sm mb-1">Database size</div>
                 <div className="text-xl font-bold text-white">2.4 GB</div>
               </div>
               
               <div className="border border-gray-800 rounded-xl p-4 sm:p-5">
-                <div className="text-gray-400 text-sm mb-1">Active Connections</div>
+                <div className="text-gray-400 text-sm mb-1">Active connections</div>
                 <div className="text-xl font-bold text-white">1,248</div>
               </div>
               

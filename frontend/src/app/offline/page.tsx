@@ -221,7 +221,7 @@ export default function OfflinePage() {
     >
       {/* Drag & Drop Overlay */}
       {isDragging && (
-        <div className="fixed inset-0 bg-gradient-to-br from-orange-600/90 to-red-600/90 backdrop-blur-sm z-[10000] flex items-center justify-center pointer-events-none">
+        <div className="fixed inset-0 bg-primary backdrop-blur-sm z-[10000] flex items-center justify-center pointer-events-none">
           <div className="text-center text-white px-4">
             <svg className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mx-auto mb-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
@@ -234,7 +234,7 @@ export default function OfflinePage() {
 
       {/* Offline Status Banner */}
       {!isOnline && (
-        <div className="fixed top-0 left-0 right-0 bg-gradient-to-r from-orange-600 to-red-600 text-white py-2 sm:py-3 px-3 sm:px-4 text-center font-medium z-[9999] shadow-lg" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+        <div className="fixed top-0 left-0 right-0 bg-primary text-on-flame py-2 sm:py-3 px-3 sm:px-4 text-center font-medium z-[9999] shadow-lg" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
           <div className="flex items-center justify-center gap-1.5 sm:gap-2">
             <svg className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 01-1.414-2.83m-1.414 5.658a9 9 0 01-2.167-3.244m16.942-12.73a9 9 0 00-12.728 0m0 0l2.829 2.829m-2.829-2.829L3 3m5.658 16.942a9 9 0 01-2.83-1.414" />
@@ -266,7 +266,7 @@ export default function OfflinePage() {
 
         {/* Header */}
         <div className="text-center space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-orange-500 to-red-600 mb-3 sm:mb-4 shadow-2xl shadow-orange-500/30">
+          <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full bg-primary mb-3 sm:mb-4 shadow-2xl shadow-orange-500/30">
             <svg className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
             </svg>
@@ -299,7 +299,7 @@ export default function OfflinePage() {
                 className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-lg sm:rounded-xl object-cover shadow-lg flex-shrink-0" 
               />
               <div className="flex-1 min-w-0">
-                <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold truncate leading-tight text-text-primary">{currentTrack.title}</h2>
+                <h2 className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold truncate leading-tight text-text-primary font-sans md:font-display">{currentTrack.title}</h2>
                 <p className="text-xs sm:text-sm md:text-base text-gray-400 truncate mt-0.5">{currentTrack.artist}</p>
               </div>
             </div>
@@ -312,7 +312,7 @@ export default function OfflinePage() {
                 onClick={handleProgressClick}
               >
                 <div 
-                  className="h-full bg-gradient-to-r from-orange-500 to-red-500 transition-all duration-100"
+                  className="h-full bg-primary transition-all duration-100"
                   style={{ width: `${duration ? (progress / duration) * 100 : 0}%` }}
                 />
               </div>
@@ -326,7 +326,7 @@ export default function OfflinePage() {
             <div className="flex items-center justify-center">
               <button
                 onClick={togglePlayPause}
-                className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-r from-orange-500 to-red-500 flex items-center justify-center hover:from-orange-600 hover:to-red-600 transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-orange-500/30"
+                className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-primary flex items-center justify-center hover:from-orange-600 hover:to-red-600 transition-all transform hover:scale-105 active:scale-95 shadow-lg shadow-orange-500/30"
               >
                 {isPlaying ? (
                   <svg className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -345,27 +345,27 @@ export default function OfflinePage() {
         {/* Local File Upload Section */}
         <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6 space-y-3 sm:space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2 sm:gap-3">
-            <h2 className="text-base sm:text-lg md:text-xl font-semibold text-text-primary">Load More Audio Files</h2>
+            <h2 className="text-base sm:text-lg md:text-xl font-semibold text-text-primary font-sans md:font-display">Load more audio files</h2>
             <div className="flex gap-1.5 sm:gap-2 w-full sm:w-auto">
               <button
                 onClick={requestFileSystemAccess}
-                className="flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-2.5 bg-gradient-to-r from-primary to-primary-light text-white rounded-lg font-medium hover:from-primary-hover hover:to-primary-light transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 active:scale-95 text-xs sm:text-sm md:text-base"
+                className="flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-2.5 bg-primary text-on-flame rounded-full font-medium hover:from-primary-hover hover:to-primary-light transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 active:scale-95 text-xs sm:text-sm md:text-base"
                 title="Modern file picker (recommended)"
               >
                 <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                 </svg>
-                <span className="hidden md:inline">Select Files</span>
+                <span className="hidden md:inline">Select files</span>
                 <span className="md:hidden">Select</span>
               </button>
               <button
                 onClick={openFileDialog}
-                className="flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-2.5 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-lg font-medium hover:from-orange-600 hover:to-red-600 transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 active:scale-95 text-xs sm:text-sm md:text-base"
+                className="flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-2.5 bg-primary text-on-flame rounded-full font-medium hover:from-orange-600 hover:to-red-600 transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 active:scale-95 text-xs sm:text-sm md:text-base"
               >
                 <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                 </svg>
-                <span className="hidden md:inline">Add Files</span>
+                <span className="hidden md:inline">Add files</span>
                 <span className="md:hidden">Add</span>
               </button>
             </div>
@@ -399,7 +399,7 @@ export default function OfflinePage() {
                   className="flex items-center justify-between bg-gray-700/50 rounded-lg p-2 sm:p-3 group mx-surface"
                 >
                   <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded bg-gradient-to-br from-orange-400 to-red-500 flex items-center justify-center flex-shrink-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded bg-primary flex items-center justify-center flex-shrink-0">
                       <svg className="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
                       </svg>
@@ -438,16 +438,16 @@ export default function OfflinePage() {
         {/* Downloaded Tracks Section */}
         {offlineTracks.length > 0 && (
           <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6">
-            <h2 className="text-base sm:text-lg md:text-xl font-semibold mb-2 sm:mb-3 md:mb-4 text-text-primary">Your Downloaded Tracks</h2>
+            <h2 className="text-base sm:text-lg md:text-xl font-semibold mb-2 sm:mb-3 md:mb-4 text-text-primary font-sans md:font-display">Your downloaded tracks</h2>
             <p className="text-xs sm:text-sm md:text-base text-gray-400 mb-3 sm:mb-4">These tracks are available for offline playback</p>
             <Link
               href="/tracks"
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-gradient-to-r from-primary to-primary-light text-white rounded-lg font-medium hover:from-primary-hover hover:to-primary-light transition-all active:scale-95 text-xs sm:text-sm md:text-base"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-primary text-on-flame rounded-full font-medium hover:from-primary-hover hover:to-primary-light transition-all active:scale-95 text-xs sm:text-sm md:text-base"
             >
               <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
-              View Downloaded Tracks
+              View downloaded tracks
             </Link>
           </div>
         )}

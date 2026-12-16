@@ -171,7 +171,7 @@ export default function AdminMessages() {
           {/* Stats */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
             <div className="bg-gray-800 rounded-lg p-4">
-              <p className="text-gray-400 text-sm">Total Messages</p>
+              <p className="text-gray-400 text-sm">Total messages</p>
               <p className="text-2xl font-bold text-green-500">{stats.total}</p>
             </div>
             <div className="bg-gray-800 rounded-lg p-4">
@@ -213,9 +213,9 @@ export default function AdminMessages() {
               >
                 <option value="all">All</option>
                 <option value="feedback">Feedback</option>
-                <option value="bug_report">Bug Report</option>
-                <option value="feature_request">Feature Request</option>
-                <option value="general_inquiry">General Inquiry</option>
+                <option value="bug_report">Bug report</option>
+                <option value="feature_request">Feature request</option>
+                <option value="general_inquiry">General inquiry</option>
               </select>
             </div>
             <button
@@ -362,7 +362,7 @@ export default function AdminMessages() {
                     onClick={() => handleDeleteMessage(selectedMessage._id)}
                     className="w-full mt-3 px-4 py-2 bg-red-900/30 hover:bg-red-900/50 border border-red-700 rounded text-sm text-red-400 transition-colors"
                   >
-                    Delete Message
+                    Delete message
                   </button>
                 </div>
               </div>

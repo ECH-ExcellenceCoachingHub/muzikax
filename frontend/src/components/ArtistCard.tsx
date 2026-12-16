@@ -69,7 +69,7 @@ export default function ArtistCard({ creator, followStatus, setFollowStatus }: A
   const generateAvatar = (name: string) => {
     const firstLetter = name.charAt(0).toUpperCase()
     return (
-      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center mx-auto">
+      <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-primary flex items-center justify-center mx-auto">
         <span className="text-xl sm:text-2xl font-bold text-white">{firstLetter}</span>
       </div>
     )

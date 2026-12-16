@@ -30,7 +30,7 @@ export default function DiscoverPage() {
       id: "afrobeats",
       name: "Afrobeats",
       description: "Contemporary African popular music blending traditional rhythms with modern production, characterized by infectious grooves and danceable beats.",
-      icon: "🎵",
+      icon: "",
       color: "from-yellow-500 to-orange-500",
       artists: 127,
       tracks: 2450
@@ -38,8 +38,8 @@ export default function DiscoverPage() {
     {
       id: "hiphop",
       name: "Hip Hop/Rap",
-      description: "Urban storytelling through rhythmic speech and beats, featuring socially conscious lyrics and innovative flows from Rwanda's vibrant rap scene.",
-      icon: "🎤",
+      description: "Urban storytelling through rhythmic speech and beats, featuring socially conscious lyrics and innovative flows from Africa's vibrant rap scenes.",
+      icon: "",
       color: "from-purple-500 to-pink-500",
       artists: 89,
       tracks: 1890
@@ -47,8 +47,8 @@ export default function DiscoverPage() {
     {
       id: "rnb",
       name: "R&B/Soul",
-      description: "Smooth vocals and emotional expression combine with contemporary production in this soulful genre that's gaining popularity among Rwandan artists.",
-      icon: "💖",
+      description: "Smooth vocals and emotional expression combine with contemporary production in this soulful genre that's gaining popularity across Africa.",
+      icon: "",
       color: "from-red-500 to-pink-500",
       artists: 64,
       tracks: 1230
@@ -57,7 +57,7 @@ export default function DiscoverPage() {
       id: "traditional",
       name: "Traditional/Folk",
       description: "Ancient musical traditions preserved through generations, featuring traditional instruments and cultural storytelling that connects modern audiences to Rwanda's heritage.",
-      icon: "🥁",
+      icon: "",
       color: "from-green-500 to-teal-500",
       artists: 45,
       tracks: 890
@@ -66,16 +66,16 @@ export default function DiscoverPage() {
       id: "electronic",
       name: "Electronic/Dance",
       description: "Modern electronic production meeting African rhythms, creating club-ready anthems and experimental soundscapes that energize dance floors.",
-      icon: "⚡",
+      icon: "",
       color: "from-blue-500 to-cyan-500",
       artists: 73,
       tracks: 1560
     },
     {
       id: "gospel",
-      name: "Gospel/Gospel",
-      description: "Spiritual music combining traditional worship with contemporary sounds, reflecting Rwanda's strong religious heritage through uplifting melodies and inspiring messages.",
-      icon: "⛪",
+      name: "Gospel",
+      description: "Spiritual music combining traditional worship with contemporary sounds, reflecting Africa's strong religious heritage through uplifting melodies and inspiring messages.",
+      icon: "",
       color: "from-indigo-500 to-purple-500",
       artists: 52,
       tracks: 980
@@ -88,42 +88,42 @@ export default function DiscoverPage() {
       name: "Energetic",
       description: "High-energy tracks perfect for workouts, parties, and getting pumped up",
       color: "bg-red-500",
-      icon: "🔥"
+      icon: ""
     },
     {
       id: "chill",
-      name: "Chill Vibes",
+      name: "Chill vibes",
       description: "Relaxed, laid-back music for unwinding and casual listening",
       color: "bg-blue-500",
-      icon: "🌊"
+      icon: ""
     },
     {
       id: "romantic",
       name: "Romantic",
       description: "Love songs and intimate ballads for romantic moments",
       color: "bg-pink-500",
-      icon: "💕"
+      icon: ""
     },
     {
       id: "focus",
-      name: "Focus Mode",
+      name: "Focus mode",
       description: "Instrumental and ambient tracks for concentration and productivity",
       color: "bg-green-500",
-      icon: "🎯"
+      icon: ""
     },
     {
       id: "uplifting",
       name: "Uplifting",
       description: "Positive, motivational music to boost your spirits",
       color: "bg-yellow-500",
-      icon: "✨"
+      icon: ""
     },
     {
       id: "melancholy",
       name: "Melancholy",
       description: "Emotional, introspective tracks for reflective moments",
       color: "bg-purple-500",
-      icon: "🌧️"
+      icon: ""
     }
   ];
 
@@ -133,7 +133,7 @@ export default function DiscoverPage() {
       name: "Bruce Melody",
       genre: "Afrobeats/Hip-Hop",
       followers: "125K",
-      image: "/placeholder-artist-1.jpg",
+      image: "/brand/avatar-placeholder.svg",
       isNew: true
     },
     {
@@ -141,7 +141,7 @@ export default function DiscoverPage() {
       name: "King James",
       genre: "Afrobeats",
       followers: "98K",
-      image: "/placeholder-artist-2.jpg",
+      image: "/brand/avatar-placeholder.svg",
       isNew: false
     },
     {
@@ -149,7 +149,7 @@ export default function DiscoverPage() {
       name: "Miss Shanel",
       genre: "Afropop",
       followers: "87K",
-      image: "/placeholder-artist-3.jpg",
+      image: "/brand/avatar-placeholder.svg",
       isNew: true
     }
   ];
@@ -186,12 +186,14 @@ export default function DiscoverPage() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden bg-background py-16 border-b border-border-light">
+        <div aria-hidden="true" className="absolute inset-0 bg-weave bg-[length:600px_auto] opacity-20" />
+        <div aria-hidden="true" className="absolute inset-0 bg-background/70" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Discover Music</h1>
-            <p className="text-xl text-white/90 max-w-3xl mx-auto">
-              Explore Rwanda's diverse musical landscape through genres, moods, and emerging trends
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Discover music</h1>
+            <p className="text-lg text-text-secondary max-w-3xl mx-auto">
+              Explore Africa's sound through genres, moods and what's rising now.
             </p>
           </div>
         </div>
@@ -204,27 +206,27 @@ export default function DiscoverPage() {
             onClick={() => setActiveTab("genres")}
             className={`px-6 py-3 font-medium rounded-lg transition-all ${
               activeTab === "genres"
-                ? "bg-primary text-white"
+                ? "bg-primary text-on-flame"
                 : "text-gray-400 hover:text-white hover:bg-gray-800"
             }`}
           >
-            By Genre
+            By genre
           </button>
           <button
             onClick={() => setActiveTab("moods")}
             className={`px-6 py-3 font-medium rounded-lg transition-all ${
               activeTab === "moods"
-                ? "bg-primary text-white"
+                ? "bg-primary text-on-flame"
                 : "text-gray-400 hover:text-white hover:bg-gray-800"
             }`}
           >
-            By Mood
+            By mood
           </button>
           <button
             onClick={() => setActiveTab("trends")}
             className={`px-6 py-3 font-medium rounded-lg transition-all ${
               activeTab === "trends"
-                ? "bg-primary text-white"
+                ? "bg-primary text-on-flame"
                 : "text-gray-400 hover:text-white hover:bg-gray-800"
             }`}
           >
@@ -237,7 +239,7 @@ export default function DiscoverPage() {
           <div>
             {!selectedGenre ? (
               <div>
-                <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Explore by Genre</h2>
+                <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Explore by genre</h2>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {genres.map((genre) => (
                     <div
@@ -246,11 +248,11 @@ export default function DiscoverPage() {
                       className="rounded-xl p-6 cursor-pointer group mx-surface"
                     >
                       <div className="flex items-center gap-4 mb-4">
-                        <div className={`w-16 h-16 bg-gradient-to-br ${genre.color} rounded-full flex items-center justify-center text-2xl group-hover:scale-110 transition-transform`}>
+                        <div className={`w-16 h-16 bg-weave bg-[length:180px_auto] bg-center rounded-full border border-border-light group-hover:scale-105 transition-transform`}>
                           {genre.icon}
                         </div>
                         <div>
-                          <h3 className="text-xl font-bold group-hover:text-primary transition-colors text-text-primary">
+                          <h3 className="text-xl font-bold group-hover:text-primary transition-colors text-text-primary font-display">
                             {genre.name}
                           </h3>
                           <p className="text-gray-400 text-sm">
@@ -275,13 +277,13 @@ export default function DiscoverPage() {
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path>
                     </svg>
-                    Back to Genres
+                    Back to genres
                   </button>
                 </div>
 
                 <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-8 border border-gray-700">
                   <div className="flex items-center gap-6 mb-8">
-                    <div className={`w-24 h-24 bg-gradient-to-br ${selectedGenreData.color} rounded-full flex items-center justify-center text-4xl`}>
+                    <div className={`w-24 h-24 bg-weave bg-[length:180px_auto] bg-center rounded-full border border-border-light`}>
                       {selectedGenreData.icon}
                     </div>
                     <div>
@@ -297,12 +299,12 @@ export default function DiscoverPage() {
 
                   <div className="grid md:grid-cols-2 gap-8">
                     <div>
-                      <h3 className="text-xl font-bold mb-4 text-text-primary">Featured Artists</h3>
+                      <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Featured artists</h3>
                       <div className="space-y-4">
                         {[1, 2, 3, 4, 5].map((i) => (
                           <div key={i} className="flex items-center gap-4 p-4 bg-gray-700/30 rounded-lg hover:bg-gray-700/50 transition-colors">
-                            <div className="w-12 h-12 bg-gradient-to-br from-primary to-primary-light rounded-full flex items-center justify-center">
-                              <span className="text-white font-bold">A{i}</span>
+                            <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                              <span className="text-on-flame font-bold">A{i}</span>
                             </div>
                             <div className="flex-1">
                               <h4 className="font-semibold text-white">Artist Name {i}</h4>
@@ -317,11 +319,11 @@ export default function DiscoverPage() {
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-bold mb-4 text-text-primary">Popular Tracks</h3>
+                      <h3 className="text-xl font-bold mb-4 text-text-primary font-display">Popular tracks</h3>
                       <div className="space-y-3">
                         {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
                           <div key={i} className="flex items-center gap-4 p-3 bg-gray-700/30 rounded-lg group mx-surface">
-                            <div className="w-10 h-10 bg-gray-600 rounded flex items-center justify-center text-gray-400 group-hover:bg-primary group-hover:text-white transition-colors">
+                            <div className="w-10 h-10 bg-gray-600 rounded flex items-center justify-center text-gray-400 group-hover:bg-primary group-hover:text-on-flame transition-colors">
                               ▶
                             </div>
                             <div className="flex-1">
@@ -338,7 +340,7 @@ export default function DiscoverPage() {
                   <div className="mt-8 text-center">
                     <Link 
                       href={`/explore/${selectedGenreData.id}`}
-                      className="inline-block bg-gradient-to-r from-primary to-primary-light text-white px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all"
+                      className="inline-block bg-primary text-on-flame px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all"
                     >
                       Explore All {selectedGenreData.name} Music
                     </Link>
@@ -352,24 +354,24 @@ export default function DiscoverPage() {
         {/* Moods Tab */}
         {activeTab === "moods" && (
           <div>
-            <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Find Music by Mood</h2>
+            <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">Find music by mood</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {moods.map((mood) => (
                 <div
                   key={mood.id}
                   className="rounded-xl p-6 group text-center cursor-pointer mx-surface"
                 >
-                  <div className={`${mood.color} w-20 h-20 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 group-hover:scale-110 transition-transform`}>
+                  <div className={`bg-weave bg-[length:180px_auto] bg-center w-20 h-20 rounded-full border border-border-light mx-auto mb-4 group-hover:scale-105 transition-transform`}>
                     {mood.icon}
                   </div>
-                  <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors text-text-primary">
+                  <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors text-text-primary font-display">
                     {mood.name}
                   </h3>
                   <p className="text-gray-300 text-sm mb-4">
                     {mood.description}
                   </p>
                   <button className="text-primary hover:text-primary font-medium transition-colors">
-                    Play Playlist
+                    Play playlist
                   </button>
                 </div>
               ))}
@@ -377,7 +379,7 @@ export default function DiscoverPage() {
 
             {/* Curated Playlists */}
             <div className="mt-16">
-              <h3 className="text-2xl font-bold mb-6 text-center text-text-primary">Curated Mood Playlists</h3>
+              <h3 className="text-2xl font-bold mb-6 text-center text-text-primary font-display">Curated mood playlists</h3>
               <div className="grid md:grid-cols-4 gap-6">
                 {[
                   { name: "Morning Energy", mood: "Energetic", tracks: 25 },
@@ -386,8 +388,8 @@ export default function DiscoverPage() {
                   { name: "Study Focus", mood: "Focus", tracks: 22 }
                 ].map((playlist, index) => (
                   <div key={index} className="rounded-xl p-4 group mx-surface">
-                    <div className="bg-gradient-to-br from-primary to-primary-light h-32 rounded-lg mb-4 flex items-center justify-center group-hover:opacity-90 transition-opacity">
-                      <span className="text-4xl">🎧</span>
+                    <div className="bg-primary h-32 rounded-lg mb-4 flex items-center justify-center group-hover:opacity-90 transition-opacity">
+                      <span className="text-4xl"></span>
                     </div>
                     <h4 className="font-semibold text-white mb-1">{playlist.name}</h4>
                     <p className="text-gray-400 text-sm">{playlist.mood} • {playlist.tracks} tracks</p>
@@ -401,13 +403,13 @@ export default function DiscoverPage() {
         {/* Trends Tab */}
         {activeTab === "trends" && (
           <div>
-            <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">What's Trending</h2>
+            <h2 className="text-3xl font-bold mb-8 text-center text-text-primary">What's trending</h2>
             
             <div className="grid lg:grid-cols-2 gap-8 mb-12">
               {/* Trending Artists */}
               <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-6 border border-gray-700">
-                <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-text-primary">
-                  <span>🔥</span> Trending Artists
+                <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-text-primary font-display">
+                  <span></span> Trending artists
                 </h3>
                 <div className="space-y-4">
                   {trendingArtists.map((artist, index) => (
@@ -415,7 +417,7 @@ export default function DiscoverPage() {
                       <div className="text-2xl font-bold text-primary w-8">
                         #{index + 1}
                       </div>
-                      <div className="w-12 h-12 bg-gradient-to-br from-primary to-primary-light rounded-full flex items-center justify-center">
+                      <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
                         <span className="text-white font-bold text-sm">
                           {artist.name.split(' ').map(n => n[0]).join('')}
                         </span>
@@ -436,8 +438,8 @@ export default function DiscoverPage() {
 
               {/* Trending Tracks */}
               <div className="bg-gray-800/30 backdrop-blur-lg rounded-xl p-6 border border-gray-700">
-                <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-text-primary">
-                  <span>📈</span> Hot Tracks
+                <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-text-primary font-display">
+                  <span></span> Hot tracks
                 </h3>
                 <div className="space-y-4">
                   {trendingTracks.map((track, index) => (
@@ -445,7 +447,7 @@ export default function DiscoverPage() {
                       <div className="text-2xl font-bold text-primary w-8">
                         #{index + 1}
                       </div>
-                      <div className="w-10 h-10 bg-gray-600 rounded flex items-center justify-center text-gray-400 group-hover:bg-primary group-hover:text-white transition-colors">
+                      <div className="w-10 h-10 bg-gray-600 rounded flex items-center justify-center text-gray-400 group-hover:bg-primary group-hover:text-on-flame transition-colors">
                         ▶
                       </div>
                       <div className="flex-1">
@@ -465,28 +467,28 @@ export default function DiscoverPage() {
             </div>
 
             {/* Weekly Charts */}
-            <div className="bg-gradient-to-r from-primary/10 to-primary-light/10 rounded-xl p-8 border border-primary/20">
-              <h3 className="text-2xl font-bold mb-6 text-center text-text-primary">Weekly Top Charts</h3>
+            <div className="bg-surface rounded-3xl p-8 border border-border-light">
+              <h3 className="text-2xl font-bold mb-6 text-center text-text-primary font-display">Weekly top charts</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-primary-light rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
-                    🥇
+                  <div className="w-16 h-16 bg-sun text-on-flame rounded-full flex items-center justify-center mx-auto mb-4 font-display font-extrabold text-2xl tabular-nums">
+                    1
                   </div>
-                  <h4 className="font-bold text-white mb-2">Top Tracks This Week</h4>
+                  <h4 className="font-bold text-white mb-2">Top tracks this week</h4>
                   <p className="text-gray-300 text-sm">Discover the songs everyone's streaming right now</p>
                 </div>
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-[#C0C0C0] rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
-                    🥈
+                  <div className="w-16 h-16 bg-surface-elevated border border-border-medium text-text-primary rounded-full flex items-center justify-center mx-auto mb-4 font-display font-extrabold text-2xl tabular-nums">
+                    2
                   </div>
-                  <h4 className="font-bold text-white mb-2">Rising Stars</h4>
+                  <h4 className="font-bold text-white mb-2">Rising stars</h4>
                   <p className="text-gray-300 text-sm">Artists gaining momentum this week</p>
                 </div>
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-[#CD7F32] rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
-                    🥉
+                  <div className="w-16 h-16 bg-surface-elevated border border-border-medium text-text-primary rounded-full flex items-center justify-center mx-auto mb-4 font-display font-extrabold text-2xl tabular-nums">
+                    3
                   </div>
-                  <h4 className="font-bold text-white mb-2">Breakthrough Hits</h4>
+                  <h4 className="font-bold text-white mb-2">Breakthrough hits</h4>
                   <p className="text-gray-300 text-sm">New releases making waves</p>
                 </div>
               </div>
@@ -494,9 +496,9 @@ export default function DiscoverPage() {
               <div className="text-center mt-8">
                 <Link 
                   href="/charts"
-                  className="inline-block bg-gradient-to-r from-primary to-primary-light text-white px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all"
+                  className="inline-block bg-primary text-on-flame px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all"
                 >
-                  View Full Charts
+                  View full charts
                 </Link>
               </div>
             </div>
@@ -504,7 +506,7 @@ export default function DiscoverPage() {
         )}
 
         {/* Call to Action */}
-        <div className="mt-16 bg-gradient-to-r from-primary/10 to-primary-light/10 rounded-xl p-8 border border-primary/20 text-center">
+        <div className="mt-16 bg-surface rounded-3xl p-8 border border-border-light text-center">
           <h2 className="text-2xl font-bold mb-4 text-text-primary">Ready to Dive Deeper?</h2>
           <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
             Create your personalized music experience with custom playlists, artist recommendations, and exclusive content tailored to your taste.
@@ -512,16 +514,16 @@ export default function DiscoverPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               href="/signup"
-              className="bg-gradient-to-r from-primary to-primary-light text-white px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all inline-flex items-center justify-center"
+              className="bg-primary text-on-flame px-8 py-3 rounded-full font-semibold hover:from-primary hover:to-primary-light transition-all inline-flex items-center justify-center"
             >
-              Create Free Account
+              Create free account
             </Link>
             <button className="border border-gray-600 text-gray-300 px-8 py-3 rounded-full font-semibold hover:bg-gray-700/50 transition-colors inline-flex items-center justify-center">
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
               </svg>
-              Listen Now
+              Listen now
             </button>
           </div>
         </div>

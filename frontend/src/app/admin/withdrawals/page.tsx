@@ -191,7 +191,7 @@ export default function AdminWithdrawals() {
                 : 'text-gray-500 hover:text-gray-300'
             }`}
           >
-            Pending Requests
+            Pending requests
           </button>
           <button
             onClick={() => {
@@ -205,7 +205,7 @@ export default function AdminWithdrawals() {
                 : 'text-gray-500 hover:text-gray-300'
             }`}
           >
-            All Withdrawals
+            All withdrawals
           </button>
           <button
             onClick={() => setActiveTab('dashboard')}
@@ -215,7 +215,7 @@ export default function AdminWithdrawals() {
                 : 'text-gray-500 hover:text-gray-300'
             }`}
           >
-            Earnings Dashboard
+            Earnings dashboard
           </button>
         </div>
 
@@ -233,42 +233,42 @@ export default function AdminWithdrawals() {
             {/* Summary Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <div className="card-bg rounded-2xl p-5 border border-gray-700/50">
-                <p className="text-gray-400 text-sm font-medium">Total Platform Earnings</p>
+                <p className="text-gray-400 text-sm font-medium">Total platform earnings</p>
                 <p className="text-2xl font-bold text-primary mt-2">
                   ₽{dashboard.summary.totalPlatformEarnings.toLocaleString()}
                 </p>
               </div>
               
               <div className="card-bg rounded-2xl p-5 border border-gray-700/50">
-                <p className="text-gray-400 text-sm font-medium">Total Withdrawn</p>
+                <p className="text-gray-400 text-sm font-medium">Total withdrawn</p>
                 <p className="text-2xl font-bold text-green-500 mt-2">
                   ₽{dashboard.summary.totalWithdrawn.toLocaleString()}
                 </p>
               </div>
               
               <div className="card-bg rounded-2xl p-5 border border-gray-700/50">
-                <p className="text-gray-400 text-sm font-medium">Remaining Balance</p>
+                <p className="text-gray-400 text-sm font-medium">Remaining balance</p>
                 <p className="text-2xl font-bold text-blue-500 mt-2">
                   ₽{dashboard.summary.remainingBalance.toLocaleString()}
                 </p>
               </div>
 
               <div className="card-bg rounded-2xl p-5 border border-gray-700/50">
-                <p className="text-gray-400 text-sm font-medium">Total Artists</p>
+                <p className="text-gray-400 text-sm font-medium">Total artists</p>
                 <p className="text-2xl font-bold text-white mt-2">
                   {dashboard.summary.totalArtists}
                 </p>
               </div>
 
               <div className="card-bg rounded-2xl p-5 border border-gray-700/50">
-                <p className="text-gray-400 text-sm font-medium">Total Transactions</p>
+                <p className="text-gray-400 text-sm font-medium">Total transactions</p>
                 <p className="text-2xl font-bold text-white mt-2">
                   {dashboard.summary.totalTransactions}
                 </p>
               </div>
 
               <div className="card-bg rounded-2xl p-5 border border-gray-700/50">
-                <p className="text-gray-400 text-sm font-medium">Pending Approved</p>
+                <p className="text-gray-400 text-sm font-medium">Pending approved</p>
                 <p className="text-2xl font-bold text-amber-500 mt-2">
                   ₽{dashboard.summary.totalApprovedPending.toLocaleString()}
                 </p>
@@ -279,7 +279,7 @@ export default function AdminWithdrawals() {
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
               <div className="card-bg rounded-2xl p-4 border border-gray-700/50 text-center">
                 <p className="text-2xl font-bold text-white">{dashboard.withdrawalStats.totalRequests}</p>
-                <p className="text-gray-400 text-xs mt-1">Total Requests</p>
+                <p className="text-gray-400 text-xs mt-1">Total requests</p>
               </div>
               <div className="card-bg rounded-2xl p-4 border border-gray-700/50 text-center">
                 <p className="text-2xl font-bold text-yellow-500">{dashboard.withdrawalStats.pending}</p>
@@ -302,14 +302,14 @@ export default function AdminWithdrawals() {
             {/* Top Artists */}
             {dashboard.topArtists && dashboard.topArtists.length > 0 && (
               <div className="card-bg rounded-2xl p-5 sm:p-6 border border-gray-700/50">
-                <h2 className="text-lg font-bold text-white mb-4">Top Earning Artists</h2>
+                <h2 className="text-lg font-bold text-white mb-4 font-sans">Top earning artists</h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-gray-700">
                         <th className="text-left py-3 px-4 font-medium text-gray-400">Artist</th>
                         <th className="text-left py-3 px-4 font-medium text-gray-400">Email</th>
-                        <th className="text-right py-3 px-4 font-medium text-gray-400">Total Earnings</th>
+                        <th className="text-right py-3 px-4 font-medium text-gray-400">Total earnings</th>
                         <th className="text-right py-3 px-4 font-medium text-gray-400">Sales</th>
                       </tr>
                     </thead>
@@ -390,7 +390,7 @@ export default function AdminWithdrawals() {
                                   onClick={() => handleMarkPaid(withdrawal)}
                                   className="px-3 py-1 bg-green-600 hover:bg-green-700 rounded text-white text-xs font-medium transition-colors"
                                 >
-                                  Mark Paid
+                                  Mark paid
                                 </button>
                               )}
                             </div>
@@ -436,7 +436,7 @@ export default function AdminWithdrawals() {
         {showApproveModal && selectedWithdrawal && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
             <div className="card-bg rounded-2xl p-6 border border-gray-700/50 max-w-md w-full">
-              <h3 className="text-xl font-bold text-white mb-4">Approve Withdrawal</h3>
+              <h3 className="text-xl font-bold text-white mb-4 font-display">Approve withdrawal</h3>
               <p className="text-gray-400 mb-4">
                 Are you sure you want to approve this withdrawal request of ₽{selectedWithdrawal.amount.toLocaleString()}?
               </p>
@@ -450,7 +450,7 @@ export default function AdminWithdrawals() {
                 <button
                   onClick={submitApprove}
                   disabled={actionLoading}
-                  className="flex-1 px-4 py-2 gradient-primary rounded-lg text-white font-medium hover:opacity-90 disabled:opacity-50"
+                  className="flex-1 px-4 py-2 gradient-primary rounded-lg text-on-flame font-medium hover:opacity-90 disabled:opacity-50"
                 >
                   {actionLoading ? 'Approving...' : 'Approve'}
                 </button>
@@ -463,13 +463,13 @@ export default function AdminWithdrawals() {
         {showRejectModal && selectedWithdrawal && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
             <div className="card-bg rounded-2xl p-6 border border-gray-700/50 max-w-md w-full">
-              <h3 className="text-xl font-bold text-white mb-4">Reject Withdrawal</h3>
+              <h3 className="text-xl font-bold text-white mb-4 font-display">Reject withdrawal</h3>
               <p className="text-gray-400 mb-4">
                 Are you sure you want to reject this withdrawal request?
               </p>
               <div className="mb-4">
                 <label className="block text-sm font-medium text-gray-300 mb-2">
-                  Rejection Reason
+                  Rejection reason
                 </label>
                 <textarea
                   value={rejectReason}
@@ -502,7 +502,7 @@ export default function AdminWithdrawals() {
         {showPaidModal && selectedWithdrawal && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
             <div className="card-bg rounded-2xl p-6 border border-gray-700/50 max-w-md w-full">
-              <h3 className="text-xl font-bold text-white mb-4">Mark as Paid</h3>
+              <h3 className="text-xl font-bold text-white mb-4 font-display">Mark as paid</h3>
               <p className="text-gray-400 mb-4">
                 Mark withdrawal of ₽{selectedWithdrawal.amount.toLocaleString()} as paid
               </p>

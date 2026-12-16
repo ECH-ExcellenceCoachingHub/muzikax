@@ -68,10 +68,10 @@ export default function TrendingVibesSection({ limit = 5 }: TrendingVibesSection
   // thumbnail still reads as MuzikaX instead of a random pastel.
   const getVideoFallbackThumbnail = (vibeId: string) => {
     const gradients = [
-      "linear-gradient(135deg, #1c1408 0%, #0A0A0B 60%, #241705 100%)",
-      "linear-gradient(135deg, #221803 0%, #0A0A0B 55%, #14100a 100%)",
-      "linear-gradient(135deg, #14100a 0%, #0A0A0B 50%, #2a1c06 100%)",
-      "linear-gradient(135deg, #1a1305 0%, #121214 60%, #0A0A0B 100%)",
+      "linear-gradient(135deg, #221F1C 0%, #0E0D0C 60%, #241705 100%)",
+      "linear-gradient(135deg, #221803 0%, #0E0D0C 55%, #171513 100%)",
+      "linear-gradient(135deg, #171513 0%, #0E0D0C 50%, #2a1c06 100%)",
+      "linear-gradient(135deg, #1a1305 0%, #171513 60%, #0E0D0C 100%)",
     ];
 
     const index = vibeId.charCodeAt(vibeId.length - 1) % gradients.length;
@@ -134,7 +134,7 @@ export default function TrendingVibesSection({ limit = 5 }: TrendingVibesSection
         {sectionHeading}
         <button
           onClick={() => router.push("/community")}
-          className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-gray-300 hover:text-black hover:bg-gradient-to-r hover:from-primary-light hover:to-primary hover:border-transparent transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="flex-shrink-0 inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-gray-300 hover:text-black hover:bg-primary hover:border-transparent transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           {t('viewAll')}
           <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -191,7 +191,7 @@ export default function TrendingVibesSection({ limit = 5 }: TrendingVibesSection
                     </div>
                   </>
                 ) : (
-                  <div className="absolute inset-0 flex flex-col justify-center bg-gradient-to-br from-[#1c1408] via-surface to-background px-4 py-5">
+                  <div className="absolute inset-0 flex flex-col justify-center bg-gradient-to-br from-[#221F1C] via-surface to-background px-4 py-5">
                     <FaQuoteLeft className="mb-2.5 w-3.5 h-3.5 shrink-0 text-primary/60" />
                     <p className="line-clamp-4 text-sm leading-relaxed text-gray-200">{vibe.content}</p>
                     {vibe.postType === "audio" && (
@@ -220,7 +220,7 @@ export default function TrendingVibesSection({ limit = 5 }: TrendingVibesSection
                     className="w-8 h-8 shrink-0 rounded-full object-cover ring-1 ring-white/10"
                   />
                 ) : (
-                  <div className="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-primary-light via-primary-hover to-primary flex items-center justify-center ring-1 ring-white/10">
+                  <div className="w-8 h-8 shrink-0 rounded-full bg-primary flex items-center justify-center ring-1 ring-white/10">
                     <span className="text-black font-bold text-xs">{firstLetter}</span>
                   </div>
                 )}

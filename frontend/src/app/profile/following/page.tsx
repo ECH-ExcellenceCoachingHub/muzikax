@@ -213,9 +213,9 @@ export default function FollowingPage() {
           <p className="text-gray-400 mb-6">{error}</p>
           <button
             onClick={() => router.back()}
-            className="bg-primary hover:bg-primary/80 text-white font-bold py-2 px-6 rounded-lg transition-all"
+            className="bg-primary hover:bg-primary/80 text-on-flame font-bold py-2 px-6 rounded-full transition-all"
           >
-            Go Back
+            Go back
           </button>
         </div>
       </div>
@@ -252,7 +252,7 @@ export default function FollowingPage() {
               </svg>
             </button>
             <div className="flex-1 min-w-0">
-              <h1 className="text-lg sm:text-2xl font-black truncate text-text-primary">Following</h1>
+              <h1 className="text-lg sm:text-2xl font-black truncate text-text-primary font-sans sm:font-display">Following</h1>
               <p className="text-xs sm:text-sm text-gray-400 truncate">You follow {following.length} creators</p>
             </div>
           </div>
@@ -278,7 +278,7 @@ export default function FollowingPage() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white font-bold text-lg sm:text-xl">
+                      <div className="w-full h-full bg-primary flex items-center justify-center text-on-flame font-bold text-lg sm:text-xl">
                         {creator.name.charAt(0).toUpperCase()}
                       </div>
                     )}
@@ -308,15 +308,15 @@ export default function FollowingPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
             </div>
-            <h3 className="text-base sm:text-lg font-bold mb-2 text-text-primary">Not Following Anyone Yet</h3>
+            <h3 className="text-base sm:text-lg font-bold mb-2 text-text-primary">Not following anyone yet</h3>
             <p className="text-gray-500 text-xs sm:text-sm max-w-xs mx-auto mb-4 sm:mb-6 px-4">
               Discover amazing creators and follow them to see their latest music here
             </p>
             <button
               onClick={() => router.push('/explore')}
-              className="bg-primary hover:bg-primary/90 text-white font-bold py-2.5 sm:py-3 px-6 sm:px-8 rounded-xl sm:rounded-2xl transition-all active:scale-95 shadow-lg shadow-primary/20 text-sm sm:text-base"
+              className="bg-primary hover:bg-primary/90 text-on-flame font-bold py-2.5 sm:py-3 px-6 sm:px-8 rounded-full sm:rounded-2xl transition-all active:scale-95 shadow-lg  text-sm sm:text-base"
             >
-              Discover Creators
+              Discover creators
             </button>
           </div>
         )}

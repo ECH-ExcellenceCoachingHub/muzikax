@@ -237,8 +237,8 @@ export default function PlaylistDetail() {
 
     const playlistUrl = `${window.location.origin}/playlists/${playlist._id}`;
     const shareData = {
-      title: `🎵 ${playlist.name}`,
-      text: `Check out "${playlist.name}" on MuzikaX - ${playlist.tracks.length} tracks 🎶`,
+      title: `${playlist.name}`,
+      text: `Check out "${playlist.name}" on MuzikaX - ${playlist.tracks.length} tracks `,
       url: playlistUrl,
     };
 
@@ -285,9 +285,9 @@ export default function PlaylistDetail() {
             <div className="text-red-500 text-xl mb-4">{error || 'Playlist not found'}</div>
             <button 
               onClick={() => router.push('/playlists')}
-              className="px-6 py-3 bg-primary hover:bg-primary/90 text-white font-semibold rounded-lg transition-colors"
+              className="px-6 py-3 bg-primary hover:bg-primary/90 text-on-flame font-semibold rounded-full transition-colors"
             >
-              Back to Playlists
+              Back to playlists
             </button>
           </div>
         </div>
@@ -318,7 +318,7 @@ export default function PlaylistDetail() {
                   className="w-full h-full object-cover transform group-hover:scale-[1.04] transition-transform duration-500"
                 />
               ) : (
-                <div className="w-full h-full bg-gradient-to-br from-primary via-primary-light to-primary-light flex items-center justify-center">
+                <div className="w-full h-full bg-primary flex items-center justify-center">
                   <span className="text-5xl sm:text-6xl font-black text-white drop-shadow-lg">
                     {playlist.name.charAt(0).toUpperCase()}
                   </span>
@@ -354,7 +354,7 @@ export default function PlaylistDetail() {
             )}
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 text-[10px] sm:text-xs">
               <div className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1 sm:py-1.5 bg-white/5 rounded-full border border-white/10">
-                <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gradient-to-r from-primary to-primary-light flex items-center justify-center">
+                <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-primary flex items-center justify-center">
                   <span className="text-[10px] sm:text-xs font-bold text-white">
                     {(typeof playlist.userId === 'object' ? playlist.userId.name : 'U').charAt(0).toUpperCase()}
                   </span>
@@ -390,7 +390,7 @@ export default function PlaylistDetail() {
         <div className="flex items-center justify-center md:justify-start gap-2 sm:gap-3 mb-6 sm:mb-8">
           <button
             onClick={handlePlayPlaylist}
-            className="group relative px-5 sm:px-6 lg:px-8 py-2.5 sm:py-3 bg-gradient-to-r from-primary to-primary-light hover:from-primary/90 hover:to-primary-light/90 text-white font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg shadow-primary/30 flex items-center gap-2 overflow-hidden text-sm sm:text-base"
+            className="group relative px-5 sm:px-6 lg:px-8 py-2.5 sm:py-3 bg-primary hover:from-primary/90 hover:to-primary-light/90 text-on-flame font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg  flex items-center gap-2 overflow-hidden text-sm sm:text-base"
           >
             <span className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></span>
             {isPlaying && playlist.tracks.some(t => isCurrentTrack(t._id)) ? (
@@ -401,7 +401,7 @@ export default function PlaylistDetail() {
             ) : (
               <>
                 <FaPlay className="w-4 h-4 sm:w-5 sm:h-5 relative z-10" />
-                <span className="relative z-10">Play All</span>
+                <span className="relative z-10">Play all</span>
               </>
             )}
           </button>
@@ -410,7 +410,7 @@ export default function PlaylistDetail() {
             onClick={handleShufflePlaylist}
             className={`group p-2.5 sm:p-3 lg:p-3.5 rounded-full transition-all duration-300 transform hover:scale-110 active:scale-95 ${
               isShuffled 
-                ? 'bg-gradient-to-r from-primary to-primary-light shadow-lg shadow-primary/30' 
+                ? 'bg-primary shadow-lg ' 
                 : 'bg-white/5 hover:bg-white/10 hover:shadow-lg'
             }`}
             title="Shuffle Playlist"
@@ -495,7 +495,7 @@ export default function PlaylistDetail() {
                           }`}></div>
                         </>
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-primary via-primary-light to-primary-light flex items-center justify-center">
+                        <div className="w-full h-full bg-primary flex items-center justify-center">
                           <span className="text-sm sm:text-base lg:text-lg font-black text-white drop-shadow-lg">
                             {track.title.charAt(0).toUpperCase()}
                           </span>
@@ -521,7 +521,7 @@ export default function PlaylistDetail() {
                       
                       {/* Current track indicator */}
                       {isCurrent && (
-                        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary-light"></div>
+                        <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary"></div>
                       )}
                     </div>
 
@@ -593,12 +593,12 @@ export default function PlaylistDetail() {
               <p className="text-gray-500 text-xs sm:text-sm mb-6">Discover amazing tracks to add to your collection</p>
               <button
                 onClick={() => router.push('/tracks')}
-                className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-primary to-primary-light hover:from-primary/90 hover:to-primary-light/90 text-white font-semibold rounded-full transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg shadow-primary/25 text-sm sm:text-base"
+                className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-primary hover:from-primary/90 hover:to-primary-light/90 text-on-flame font-semibold rounded-full transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg  text-sm sm:text-base"
               >
                 <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-                Find Music to Add
+                Find music to add
               </button>
             </div>
           )}

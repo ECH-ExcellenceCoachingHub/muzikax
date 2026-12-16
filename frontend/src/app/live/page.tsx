@@ -19,11 +19,11 @@ import {
 } from '../../services/djService';
 
 const REACTIONS: { kind: string; glyph: string; label: string }[] = [
-  { kind: 'fire', glyph: '🔥', label: 'Fire' },
-  { kind: 'clap', glyph: '👏', label: 'Applause' },
-  { kind: 'heart', glyph: '❤️', label: 'Love' },
-  { kind: 'hands', glyph: '🙌', label: 'Hands up' },
-  { kind: 'wow', glyph: '😮', label: 'Wow' },
+  { kind: 'fire', glyph: '', label: 'Fire' },
+  { kind: 'clap', glyph: '', label: 'Applause' },
+  { kind: 'heart', glyph: '', label: 'Love' },
+  { kind: 'hands', glyph: '', label: 'Hands up' },
+  { kind: 'wow', glyph: '', label: 'Wow' },
 ];
 
 const since = (iso: string) => {

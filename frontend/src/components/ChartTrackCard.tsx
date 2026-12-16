@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { trackShare, type ChartTrack } from '../services/chartService';
 import { shareContent } from '../utils/webShare';
+import WeaveCover from './WeaveCover';
 
 /** 1234 -> "1,234", 15300 -> "15.3K" — never "0.0K". */
 export function formatCount(n: number | null | undefined): string {
@@ -61,6 +62,7 @@ interface ChartRowProps {
 export default function ChartTrackCard({ track, onPlay, isCurrent, isPlaying, periodLabel }: ChartRowProps) {
   const [sharing, setSharing] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [coverFailed, setCoverFailed] = useState(false);
 
   const artistName =
     typeof track.creatorId === 'object' && track.creatorId !== null ? track.creatorId.name : track.artist || 'Unknown Artist';
@@ -116,12 +118,10 @@ export default function ChartTrackCard({ track, onPlay, isCurrent, isPlaying, pe
       {/* Track */}
       <div className="flex items-center gap-3 min-w-0 flex-1">
         <div className="relative w-12 h-12 md:w-14 md:h-14 shrink-0 rounded-md overflow-hidden bg-surface-elevated">
-          {track.coverURL ? (
-            <img src={track.coverURL} alt="" className="w-full h-full object-cover" loading="lazy" />
+          {track.coverURL && !coverFailed ? (
+            <img src={track.coverURL} alt="" className="w-full h-full object-cover" loading="lazy" onError={() => setCoverFailed(true)} />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-text-muted text-xs font-semibold">
-              {track.title.slice(0, 2).toUpperCase()}
-            </div>
+            <WeaveCover title={track.title} className="w-full h-full" />
           )}
           <span
             className={`absolute inset-0 flex items-center justify-center bg-black/50 transition-opacity duration-150 ${

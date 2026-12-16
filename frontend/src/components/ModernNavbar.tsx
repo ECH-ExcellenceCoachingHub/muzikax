@@ -81,20 +81,20 @@ export default function ModernNavbar() {
 
   // Categories
   const categories = [
-    { id: 'home', name: t('home'), icon: '🏠' },
-    { id: 'charts', name: t('charts'), icon: '📊' },
-    { id: 'beats', name: t('beats'), icon: '🎵' },
-    { id: 'mixes', name: t('mixes'), icon: '🎧' },
-    { id: 'afrobeat', name: 'Afrobeat', icon: '🌍' },
-    { id: 'hiphop', name: 'Hip Hop', icon: '🎤' },
-    { id: 'rnb', name: 'R&B', icon: '🎷' },
-    { id: 'afropop', name: 'Afropop', icon: '🎸' },
-    { id: 'gospel', name: 'Gospel', icon: '⛪' },
-    { id: 'dancehall', name: 'Dancehall', icon: '💃' },
+    { id: 'home', name: t('home'), icon: '' },
+    { id: 'charts', name: t('charts'), icon: '' },
+    { id: 'beats', name: t('beats'), icon: '' },
+    { id: 'mixes', name: t('mixes'), icon: '' },
+    { id: 'afrobeat', name: 'Afrobeat', icon: '' },
+    { id: 'hiphop', name: 'Hip Hop', icon: '' },
+    { id: 'rnb', name: 'R&B', icon: '' },
+    { id: 'afropop', name: 'Afropop', icon: '' },
+    { id: 'gospel', name: 'Gospel', icon: '' },
+    { id: 'dancehall', name: 'Dancehall', icon: '' },
     { id: 'reggae', name: 'Reggae', icon: '🇯🇲' },
-    { id: 'pop', name: 'Pop', icon: '✨' },
-    { id: 'electronic', name: 'Electronic', icon: '⚡' },
-    { id: 'community', name: t('community'), icon: '👥' },
+    { id: 'pop', name: 'Pop', icon: '' },
+    { id: 'electronic', name: 'Electronic', icon: '' },
+    { id: 'community', name: t('community'), icon: '' },
   ]
 
   // Handle category selection
@@ -213,8 +213,8 @@ export default function ModernNavbar() {
                 onClick={() => setShowLanguageModal(true)}
                 className="hidden md:flex items-center gap-2 px-3 py-2.5 rounded-full text-gray-400 hover:text-white hover:bg-white/5 transition-all duration-300"
               >
-                <span className="text-lg">🌐</span>
-                <span className="text-sm font-medium uppercase">{language}</span>
+                <span className="text-lg"></span>
+                <span className="text-sm font-semibold">{language}</span>
               </button>
 
               {/* Notifications */}
@@ -342,7 +342,7 @@ export default function ModernNavbar() {
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                   </svg>
-                  <span className="text-sm">Log In</span>
+                  <span className="text-sm">Log in</span>
                 </button>
               )}
 

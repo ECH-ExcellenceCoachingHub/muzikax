@@ -28,10 +28,10 @@ export default function CopyrightPage() {
   return (
     <div className="min-h-screen text-white bg-background">
       {/* Header */}
-      <div className="bg-gradient-to-r from-primary to-primary-light py-16">
+      <div className="bg-primary py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Copyright Policy</h1>
+            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-text-primary">Copyright policy</h1>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
               Understanding copyright protections and responsibilities on MuzikaX
             </p>
@@ -47,7 +47,7 @@ export default function CopyrightPage() {
           {/* Table of Contents - Sidebar */}
           <div className="lg:w-1/4">
             <div className="sticky top-24 bg-gray-800/50 backdrop-blur-lg rounded-xl p-6 border border-gray-700">
-              <h2 className="text-lg font-semibold mb-4 text-text-primary">Table of Contents</h2>
+              <h2 className="text-lg font-semibold mb-4 text-text-primary font-sans">Table of contents</h2>
               <nav className="space-y-2">
                 {sections.map((section) => (
                   <button
@@ -55,7 +55,7 @@ export default function CopyrightPage() {
                     onClick={() => scrollToSection(section.id)}
                     className={`block text-left w-full px-3 py-2 rounded-lg transition-all ${
                       activeSection === section.id
-                        ? "bg-primary text-white"
+                        ? "bg-primary text-on-flame"
                         : "text-gray-300 hover:text-white hover:bg-gray-700/50"
                     }`}
                   >
@@ -84,14 +84,14 @@ export default function CopyrightPage() {
 
               <section id="user-content" className="mb-12 scroll-mt-24">
                 <h2 className="text-2xl font-bold mb-4 text-text-primary">2. User-Generated Content</h2>
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">2.1 Content Ownership</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">2.1 Content Ownership</h3>
                 <p className="text-gray-300 mb-4">
                   Users retain ownership of the content they upload to MuzikaX, including music, lyrics, artwork, and other creative works. 
                   However, by uploading content, you grant MuzikaX a limited license to display, distribute, and promote your content 
                   through our platform.
                 </p>
                 
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">2.2 Responsibility</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">2.2 Responsibility</h3>
                 <p className="text-gray-300">
                   You are solely responsible for ensuring that any content you upload does not infringe upon the copyrights of others. 
                   You must have the necessary rights, permissions, or licenses to upload and distribute any copyrighted material.
@@ -117,7 +117,7 @@ export default function CopyrightPage() {
 
               <section id="licensing" className="mb-12 scroll-mt-24">
                 <h2 className="text-2xl font-bold mb-4 text-text-primary">4. Licensing</h2>
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">4.1 User Content License</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">4.1 User Content License</h3>
                 <p className="text-gray-300 mb-4">
                   When you upload content to MuzikaX, you grant us a worldwide, non-exclusive, royalty-free license to:
                 </p>
@@ -129,7 +129,7 @@ export default function CopyrightPage() {
                   <li>Create derivative works for technical improvements</li>
                 </ul>
                 
-                <h3 className="text-xl font-semibold mb-3 mt-6 text-text-primary">4.2 Platform License</h3>
+                <h3 className="text-xl font-semibold mb-3 mt-6 text-text-primary font-display">4.2 Platform License</h3>
                 <p className="text-gray-300">
                   Access to MuzikaX is granted under a limited license for personal or commercial use as permitted by our Terms of Use. 
                   This license does not include any right to copy, modify, distribute, or create derivative works from our platform content.
@@ -138,13 +138,13 @@ export default function CopyrightPage() {
 
               <section id="dmca" className="mb-12 scroll-mt-24">
                 <h2 className="text-2xl font-bold mb-4 text-text-primary">5. DMCA Policy</h2>
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">5.1 Reporting Claims</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">5.1 Reporting Claims</h3>
                 <p className="text-gray-300 mb-4">
                   If you believe that your copyrighted work has been copied in a way that constitutes copyright infringement, 
                   you may file a complaint with our designated agent using the DMCA takedown procedure.
                 </p>
                 
-                <h3 className="text-xl font-semibold mb-3 text-text-primary">5.2 Counter-Notification</h3>
+                <h3 className="text-xl font-semibold mb-3 text-text-primary font-display">5.2 Counter-Notification</h3>
                 <p className="text-gray-300">
                   If your content was removed due to a copyright claim, you have the right to file a counter-notification. 
                   This must include specific information as required by the DMCA, including good faith statements about 
@@ -181,14 +181,14 @@ export default function CopyrightPage() {
               <section id="contact" className="mb-12 scroll-mt-24">
                 <h2 className="text-2xl font-bold mb-4 text-text-primary">8. Contact Information</h2>
                 <div className="bg-gray-700/50 rounded-lg p-6">
-                  <h3 className="font-semibold mb-2 text-text-primary">Copyright Agent</h3>
-                  <p className="text-gray-300"><strong>Name:</strong> MuzikaX Copyright Agent</p>
+                  <h3 className="font-semibold mb-2 text-text-primary">Copyright agent</h3>
+                  <p className="text-gray-300"><strong>Name:</strong> MuzikaX copyright agent</p>
                   <p className="text-gray-300"><strong>Email:</strong> copyright@muzikax.com</p>
                   <p className="text-gray-300"><strong>Address:</strong> Kigali, Rwanda</p>
                 </div>
                 
                 <div className="mt-6 bg-blue-900/20 border border-blue-700 rounded-lg p-4">
-                  <h3 className="font-semibold text-blue-300 mb-2 text-text-primary">For DMCA Notifications</h3>
+                  <h3 className="font-semibold text-blue-300 mb-2 text-text-primary">For DMCA notifications</h3>
                   <p className="text-gray-300 text-sm">
                     Please send all DMCA takedown notices to the above email address with "DMCA Notification" in the subject line. 
                     Ensure all required information is included for a valid notification.
@@ -198,17 +198,17 @@ export default function CopyrightPage() {
 
               {/* Related Links */}
               <div className="mt-12 pt-8 border-t border-gray-700">
-                <h2 className="text-2xl font-bold mb-4 text-text-primary">Related Policies</h2>
+                <h2 className="text-2xl font-bold mb-4 text-text-primary">Related policies</h2>
                 <div className="grid md:grid-cols-2 gap-4">
                   <Link href="/terms" className="bg-gray-700/30 hover:bg-gray-700/50 p-4 rounded-lg border border-gray-600 transition-colors">
                     <h3 className="font-semibold flex items-center text-text-primary">
-                      <span className="mr-2">📄</span> Terms of Use
+                      <span className="mr-2"></span> Terms of use
                     </h3>
                     <p className="text-gray-400 text-sm mt-1">Our terms governing the use of the platform</p>
                   </Link>
                   <Link href="/privacy" className="bg-gray-700/30 hover:bg-gray-700/50 p-4 rounded-lg border border-gray-600 transition-colors">
                     <h3 className="font-semibold flex items-center text-text-primary">
-                      <span className="mr-2">🔒</span> Privacy Policy
+                      <span className="mr-2"></span> Privacy policy
                     </h3>
                     <p className="text-gray-400 text-sm mt-1">How we collect and protect your personal information</p>
                   </Link>

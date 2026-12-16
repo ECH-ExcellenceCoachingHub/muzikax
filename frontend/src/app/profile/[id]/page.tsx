@@ -158,10 +158,10 @@ export default function UserProfile() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
-          <h2 className="text-2xl font-bold mb-4 text-text-primary">User Not Found</h2>
+          <h2 className="text-2xl font-bold mb-4 text-text-primary">User not found</h2>
           <p className="text-gray-400 mb-6">{error || 'The user you are looking for does not exist.'}</p>
-          <Link href="/" className="inline-block bg-primary hover:bg-primary/80 text-white py-2 px-6 rounded-lg transition-colors">
-            Back Home
+          <Link href="/" className="inline-block bg-primary hover:bg-primary/80 text-on-flame py-2 px-6 rounded-full transition-colors">
+            Back home
           </Link>
         </div>
       </div>
@@ -189,7 +189,7 @@ export default function UserProfile() {
           <div className={`transition-all duration-300 ${isCompact ? 'flex items-center gap-4' : ''}`}>
             {/* Avatar */}
             <div className={`relative group transition-all duration-300 ${isCompact ? 'w-16 h-16 flex-shrink-0' : 'w-24 h-24 md:w-32 md:h-32'}`}>
-              <div className="absolute -inset-1 bg-gradient-to-r from-primary to-primary-light rounded-full blur opacity-25"></div>
+              <div className="absolute -inset-1 bg-primary rounded-full blur opacity-25"></div>
               <div className="relative rounded-full border-2 border-gray-900 overflow-hidden shadow-xl bg-gray-800">
                 {profile.avatar ? (
                   <img
@@ -198,7 +198,7 @@ export default function UserProfile() {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-br from-primary to-primary-light flex items-center justify-center">
+                  <div className="w-full h-full bg-primary flex items-center justify-center">
                     <span className={`${isCompact ? 'text-2xl' : 'text-3xl md:text-4xl'} font-black text-white`}>
                       {profile.name.charAt(0).toUpperCase()}
                     </span>
@@ -210,11 +210,11 @@ export default function UserProfile() {
             {/* Name & Stats */}
             <div className={`flex-1 ${isCompact ? 'py-2' : 'mt-4 md:mt-6'}`}>
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className={`${isCompact ? 'text-xl' : 'text-3xl md:text-4xl'} font-black tracking-tight transition-all duration-300 text-text-primary`}>
+                <h1 className={`${isCompact ? 'text-xl' : 'text-3xl md:text-4xl'} font-black tracking-tight transition-all duration-300 text-text-primary font-sans`}>
                   {profile.name}
                 </h1>
                 {profile.role === 'creator' && profile.creatorType && (
-                  <span className="px-2 py-1 bg-gradient-to-r from-primary to-primary-light text-white text-xs font-bold rounded-full uppercase tracking-wide">
+                  <span className="px-2 py-1 bg-primary text-on-flame text-xs font-bold rounded-full uppercase tracking-wide">
                     {profile.creatorType}
                   </span>
                 )}
@@ -247,7 +247,7 @@ export default function UserProfile() {
       <div className="container mx-auto px-4 pb-12">
         {/* Action Row */}
         <div className="flex gap-3 my-6">
-          <button className="flex-1 bg-primary hover:bg-primary/90 text-white font-bold py-3.5 px-6 rounded-2xl transition-all active:scale-95 shadow-lg shadow-primary/20">
+          <button className="flex-1 bg-primary hover:bg-primary/90 text-on-flame font-bold py-3.5 px-6 rounded-full transition-all active:scale-95 shadow-lg ">
             Follow
           </button>
           <button className="flex-1 bg-gray-800 hover:bg-gray-700 text-white font-bold py-3.5 px-6 rounded-2xl transition-all active:scale-95 border border-gray-700">
@@ -379,7 +379,7 @@ export default function UserProfile() {
               <svg className="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
               </svg>
-              Recently Played
+              Recently played
             </h2>
 
             <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
@@ -391,12 +391,12 @@ export default function UserProfile() {
                 >
                   <div className="aspect-square relative overflow-hidden">
                     <img
-                      src={track.coverURL || '/placeholder-cover.jpg'}
+                      src={track.coverURL || '/brand/cover-placeholder.svg'}
                       alt={track.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement
-                        target.src = '/placeholder-cover.jpg'
+                        target.src = '/brand/cover-placeholder.svg'
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-60"></div>
@@ -434,16 +434,16 @@ export default function UserProfile() {
                 >
                   <div className="aspect-video relative overflow-hidden">
                     <img
-                      src={track.coverURL || '/placeholder-cover.jpg'}
+                      src={track.coverURL || '/brand/cover-placeholder.svg'}
                       alt={track.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement
-                        target.src = '/placeholder-cover.jpg'
+                        target.src = '/brand/cover-placeholder.svg'
                       }}
                     />
                     <div className="absolute bottom-3 left-3 flex gap-1">
-                      <span className="px-2 py-0.5 bg-primary text-[9px] font-black text-white uppercase rounded">Track</span>
+                      <span className="px-2 py-0.5 bg-primary text-[9px] font-black text-on-flame uppercase rounded">Track</span>
                     </div>
                   </div>
                   <div className="p-4 flex-1">

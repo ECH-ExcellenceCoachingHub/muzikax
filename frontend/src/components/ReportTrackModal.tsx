@@ -55,7 +55,7 @@ export default function ReportTrackModal({ trackId, isOpen, onClose }: ReportTra
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div className="bg-gray-900 rounded-2xl border border-gray-700 w-full max-w-md p-6">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold text-text-primary">Report Track</h2>
+          <h2 className="text-xl font-bold text-text-primary">Report track</h2>
           <button 
             onClick={onClose}
             className="text-gray-400 hover:text-white"
@@ -69,7 +69,7 @@ export default function ReportTrackModal({ trackId, isOpen, onClose }: ReportTra
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-300 mb-2">
-              Reason for Report
+              Reason for report
             </label>
             <select
               value={reason}

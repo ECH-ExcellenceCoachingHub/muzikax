@@ -1,0 +1,54 @@
+/* MuzikaX design tokens. Dark is the default theme. */
+:root {
+  --bg: #0E0D0C;
+  --surface: #171513;
+  --surface-2: #221F1C;
+  --line: #36312C;
+  --text: #F4EEE6;
+  --text-muted: #A79E93;
+  --flame: #FF6A1A;
+  --on-flame: #0E0D0C;
+  --flame-text: #FF6A1A;
+  --sun: #F5B83D;
+  --bone: #F4EEE6;
+  --imigongo-black: #0E0D0C;
+  --focus: #F5B83D;
+  --success: #3DD68C;
+  --warning: #F5B83D;
+  --danger: #FF5A4E;
+  --info: #5DB8EE;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+[data-theme="light"] {
+  --bg: #F6F1EA;
+  --surface: #FFFFFF;
+  --surface-2: #EDE6DB;
+  --line: #D9D0C3;
+  --text: #161412;
+  --text-muted: #625A51;
+  --flame: #FF6A1A;
+  --on-flame: #0E0D0C;
+  --flame-text: #A93600;
+  --sun: #F5B83D;
+  --bone: #F4EEE6;
+  --imigongo-black: #0E0D0C;
+  --focus: #A93600;
+  --success: #17693F;
+  --warning: #8A5A00;
+  --danger: #B3221A;
+  --info: #155E8C;
+}

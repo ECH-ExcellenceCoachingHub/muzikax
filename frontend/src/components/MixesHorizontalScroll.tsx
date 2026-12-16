@@ -315,7 +315,7 @@ const MixesHorizontalScroll = ({ title, viewAllLink = '/mixes' }: MixesHorizonta
 
         {/* Scroll Buttons with Modern Styling */}
         <button 
-          className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-gray-800/80 backdrop-blur-lg flex items-center justify-center text-white shadow-xl hover:bg-primary/80 transition-all duration-300 hover:scale-110 opacity-0 group-hover/scroll:opacity-100"
+          className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-gray-800/80 backdrop-blur-lg flex items-center justify-center text-white shadow-xl hover:bg-primary/80 transition-all duration-300 hover:scale-110 opacity-0 group-hover/scroll:opacity-100 hover:text-on-flame"
           onClick={() => scroll('left')}
           aria-label="Scroll left"
         >
@@ -325,7 +325,7 @@ const MixesHorizontalScroll = ({ title, viewAllLink = '/mixes' }: MixesHorizonta
         </button>
         
         <button 
-          className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-gray-800/80 backdrop-blur-lg flex items-center justify-center text-white shadow-xl hover:bg-primary/80 transition-all duration-300 hover:scale-110 opacity-0 group-hover/scroll:opacity-100"
+          className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-gray-800/80 backdrop-blur-lg flex items-center justify-center text-white shadow-xl hover:bg-primary/80 transition-all duration-300 hover:scale-110 opacity-0 group-hover/scroll:opacity-100 hover:text-on-flame"
           onClick={() => scroll('right')}
           aria-label="Scroll right"
         >

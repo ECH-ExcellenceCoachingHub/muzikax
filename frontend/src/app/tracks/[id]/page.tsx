@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   if (!trackId || trackId === "undefined") {
     console.error("Invalid track ID for metadata generation:", trackId);
     return {
-      title: "Track Not Found | MuzikaX",
+      title: "Track not found",
       description: "The requested track could not be found."
     };
   }
@@ -63,9 +63,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     };
     
     return {
-      metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'),
-      title: `${track.title} by ${track.artist} | MuzikaX - Rwanda's Digital Music Ecosystem`,
-      description: track.description || `Listen to ${track.title} by ${track.artist} on MuzikaX - Rwanda's premier music platform.`,
+      metadataBase: new URL('https://www.muzikax.com'),
+      title: `${track.title} — ${track.artist}`,
+      description: track.description || `Listen to ${track.title} by ${track.artist} on MuzikaX.`,
       keywords: [
         track.title,
         track.artist,
@@ -82,7 +82,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         url: `/tracks/${track._id}`,
         images: [
           {
-            url: track.coverURL || track.coverImage || '/default-cover.jpg',
+            url: track.coverURL || track.coverImage || '/og-image.png',
             width: 1200,
             height: 630,
             alt: `${track.title} cover art`,
@@ -96,7 +96,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
         card: 'summary_large_image',
         title: `${track.title} by ${track.artist}`,
         description: track.description || `Listen to ${track.title} by ${track.artist}`,
-        images: [track.coverURL || track.coverImage || '/default-cover.jpg'],
+        images: [track.coverURL || track.coverImage || '/og-image.png'],
       },
       alternates: {
         canonical: `/tracks/${track._id}`,
@@ -116,7 +116,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   } catch (error) {
     console.error('Error fetching track for metadata:', error);
     return {
-      title: 'Track Not Found | MuzikaX',
+      title: 'Track not found',
       description: 'The requested track could not be found.',
     };
   }
@@ -215,7 +215,7 @@ export default async function TrackDetailPage({ params }: { params: Promise<{ id
 
           {/* Additional track info */}
           <div className="card-bg rounded-2xl p-6 border border-gray-800/50">
-            <h2 className="text-2xl font-bold mb-6 text-text-primary">Track Details</h2>
+            <h2 className="text-2xl font-bold mb-6 text-text-primary">Track details</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-gray-400">
               <div className="space-y-4">
                 <div className="flex justify-between py-2 border-b border-gray-800/50">
@@ -241,7 +241,7 @@ export default async function TrackDetailPage({ params }: { params: Promise<{ id
                   <span className="text-white font-medium">{track.duration || 'N/A'}</span>
                 </div>
                 <div className="flex justify-between py-2 border-b border-gray-800/50">
-                  <span className="text-gray-500">Release Date</span>
+                  <span className="text-gray-500">Release date</span>
                   <span className="text-white font-medium">{formattedDate}</span>
                 </div>
               </div>
@@ -259,7 +259,7 @@ export default async function TrackDetailPage({ params }: { params: Promise<{ id
             '@type': 'MusicRecording',
             name: track.title,
             description: track.description || `Listen to ${track.title} by ${track.artist}`,
-            image: track.coverURL || track.coverImage || '/default-cover.jpg',
+            image: track.coverURL || track.coverImage || '/og-image.png',
             url: `https://www.muzikax.com/tracks/${track._id}`,
             datePublished: track.releaseDate,
             duration: track.duration ? `PT${track.duration}` : undefined,

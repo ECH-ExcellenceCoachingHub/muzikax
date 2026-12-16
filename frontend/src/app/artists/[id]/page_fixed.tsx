@@ -449,7 +449,7 @@ export default function ArtistProfilePage() {
                       <div className="absolute inset-0 bg-black/50 rounded-lg flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                         <button 
                           onClick={() => handlePlayTrack(track)}
-                          className="w-8 h-8 rounded-full gradient-primary flex items-center justify-center text-white"
+                          className="w-8 h-8 rounded-full gradient-primary flex items-center justify-center text-on-flame"
                         >
                           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd"></path>
@@ -519,7 +519,7 @@ export default function ArtistProfilePage() {
                         className="w-full aspect-square rounded-lg object-cover"
                       />
                       <div className="absolute inset-0 bg-black/50 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                        <button className="w-10 h-10 rounded-full gradient-primary flex items-center justify-center text-white">
+                        <button className="w-10 h-10 rounded-full gradient-primary flex items-center justify-center text-on-flame">
                           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd"></path>
                           </svg>

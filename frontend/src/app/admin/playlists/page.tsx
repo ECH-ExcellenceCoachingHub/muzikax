@@ -240,7 +240,7 @@ export default function AdminPlaylistMaker() {
               {/* Search Form */}
               <div className="card-bg rounded-2xl p-4 sm:p-6">
                 <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-lg sm:text-xl font-bold text-white">Find Tracks</h2>
+                  <h2 className="text-lg sm:text-xl font-bold text-white font-sans sm:font-display">Find tracks</h2>
                   {(searchQuery || searchGenre !== 'all' || searchType !== 'all') && (
                     <button
                       onClick={() => {
@@ -250,7 +250,7 @@ export default function AdminPlaylistMaker() {
                       }}
                       className="text-xs px-2 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 rounded transition-colors"
                     >
-                      Clear Filters
+                      Clear filters
                     </button>
                   )}
                 </div>
@@ -258,7 +258,7 @@ export default function AdminPlaylistMaker() {
                 <div className="space-y-4">
                   <div>
                     <label htmlFor="search-query" className="block text-sm font-medium text-gray-400 mb-1">
-                      Search by Title or Description
+                      Search by title or description
                     </label>
                     <div className="relative">
                       <input
@@ -285,7 +285,7 @@ export default function AdminPlaylistMaker() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="genre-filter" className="block text-sm font-medium text-gray-400 mb-1">
-                        Filter by Genre
+                        Filter by genre
                       </label>
                       <select
                         id="genre-filter"
@@ -293,7 +293,7 @@ export default function AdminPlaylistMaker() {
                         value={searchGenre}
                         onChange={(e) => setSearchGenre(e.target.value)}
                       >
-                        <option value="all">All Genres</option>
+                        <option value="all">All genres</option>
                         {genres.filter(g => g !== 'all').map(genre => (
                           <option key={genre} value={genre}>
                             {genre.charAt(0).toUpperCase() + genre.slice(1)}
@@ -304,7 +304,7 @@ export default function AdminPlaylistMaker() {
                     
                     <div>
                       <label htmlFor="type-filter" className="block text-sm font-medium text-gray-400 mb-1">
-                        Filter by Type
+                        Filter by type
                       </label>
                       <select
                         id="type-filter"
@@ -312,7 +312,7 @@ export default function AdminPlaylistMaker() {
                         value={searchType}
                         onChange={(e) => setSearchType(e.target.value)}
                       >
-                        <option value="all">All Types</option>
+                        <option value="all">All types</option>
                         {types.filter(t => t !== 'all').map(type => (
                           <option key={type} value={type}>
                             {type.charAt(0).toUpperCase() + type.slice(1)}
@@ -347,9 +347,9 @@ export default function AdminPlaylistMaker() {
                           }
                         })
                       }}
-                      className="text-xs px-3 py-1 bg-primary hover:bg-primary/90 text-white rounded-lg transition-colors"
+                      className="text-xs px-3 py-1 bg-primary hover:bg-primary/90 text-on-flame rounded-full transition-colors"
                     >
-                      Add All Visible
+                      Add all visible
                     </button>
                   )}
                 </div>
@@ -381,7 +381,7 @@ export default function AdminPlaylistMaker() {
                             className="w-14 h-14 rounded-lg object-cover flex-shrink-0"
                           />
                         ) : (
-                          <div className="w-14 h-14 rounded-lg bg-gradient-to-br from-primary to-primary-light flex items-center justify-center flex-shrink-0">
+                          <div className="w-14 h-14 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
                             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
                             </svg>
@@ -412,7 +412,7 @@ export default function AdminPlaylistMaker() {
                           className={`px-3 py-1.5 text-sm rounded-lg transition-all flex-shrink-0 flex items-center gap-1 ${
                             selectedTracks.some(t => t._id === track._id)
                               ? 'bg-green-900/30 text-green-400 cursor-not-allowed'
-                              : 'bg-primary hover:bg-primary/90 text-white hover:scale-105'
+                              : 'bg-primary hover:bg-primary/90 text-on-flame hover:scale-105 hover:text-on-flame'
                           }`}
                         >
                           {selectedTracks.some(t => t._id === track._id) ? (
@@ -442,7 +442,7 @@ export default function AdminPlaylistMaker() {
             <div className="space-y-6">
               {/* Playlist Details */}
               <div className="card-bg rounded-2xl p-4 sm:p-6">
-                <h2 className="text-lg sm:text-xl font-bold text-white mb-4">Create Playlist</h2>
+                <h2 className="text-lg sm:text-xl font-bold text-white mb-4 font-sans sm:font-display">Create playlist</h2>
                 
                 <div className="space-y-4">
                   <div>
@@ -500,7 +500,7 @@ export default function AdminPlaylistMaker() {
                       onClick={() => setSelectedTracks([])}
                       className="text-sm text-red-500 hover:text-red-400 transition-colors"
                     >
-                      Clear All
+                      Clear all
                     </button>
                   )}
                 </div>
@@ -564,7 +564,7 @@ export default function AdminPlaylistMaker() {
               <button
                 onClick={createPlaylist}
                 disabled={creating || !playlistName.trim() || selectedTracks.length === 0}
-                className="w-full py-3 bg-gradient-to-r from-primary to-primary-light hover:opacity-90 text-white font-medium rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-3 bg-primary hover:opacity-90 text-on-flame font-medium rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {creating ? 'Creating Playlist...' : `Create Playlist (${selectedTracks.length} tracks)`}
               </button>

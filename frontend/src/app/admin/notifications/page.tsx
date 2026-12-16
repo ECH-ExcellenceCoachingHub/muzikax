@@ -214,12 +214,12 @@ export default function AdminNotificationsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             {/* Send Notification Form */}
             <div className="card-bg rounded-2xl p-6">
-              <h2 className="text-xl font-bold text-white mb-6">Send Notification</h2>
+              <h2 className="text-xl font-bold text-white mb-6">Send notification</h2>
               
               <form onSubmit={handleSendNotification} className="space-y-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-400 mb-2">
-                    Notification Type
+                    Notification type
                   </label>
                   <select
                     value={notificationType}
@@ -331,7 +331,7 @@ export default function AdminNotificationsPage() {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="w-full px-4 py-3 bg-primary hover:bg-primary/80 disabled:opacity-50 text-white rounded-lg transition-colors font-medium"
+                  className="w-full px-4 py-3 bg-primary hover:bg-primary/80 disabled:opacity-50 text-on-flame rounded-full transition-colors font-medium"
                 >
                   {sending ? 'Sending...' : 'Send Notification'}
                 </button>
@@ -340,7 +340,7 @@ export default function AdminNotificationsPage() {
 
             {/* Sent Notifications */}
             <div className="card-bg rounded-2xl p-6">
-              <h2 className="text-xl font-bold text-white mb-6">Sent Notifications</h2>
+              <h2 className="text-xl font-bold text-white mb-6">Sent notifications</h2>
               
               {loading ? (
                 <div className="flex justify-center py-8">

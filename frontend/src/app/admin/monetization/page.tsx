@@ -251,14 +251,14 @@ export default function AdminMonetization() {
               }`}
               onClick={() => setActiveTab('all')}
             >
-              All Records
+              All records
             </button>
           </div>
 
           {/* Pending Applications */}
           {activeTab === 'pending' && (
             <div>
-              <h2 className="text-xl font-bold text-white mb-4">Pending Applications</h2>
+              <h2 className="text-xl font-bold text-white mb-4">Pending applications</h2>
               
               {pendingApps.length === 0 ? (
                 <div className="card-bg rounded-2xl p-8 text-center">
@@ -301,7 +301,7 @@ export default function AdminMonetization() {
                             </div>
                             <div>
                               <span className="text-gray-400">Status: </span>
-                              <span className="text-yellow-400">Pending Review</span>
+                              <span className="text-yellow-400">Pending review</span>
                             </div>
                           </div>
                         </div>
@@ -309,7 +309,7 @@ export default function AdminMonetization() {
                         <div className="flex gap-2">
                           <button
                             onClick={() => handleApprove(record)}
-                            className="px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg transition-colors"
+                            className="px-4 py-2 bg-primary hover:bg-primary/90 text-on-flame rounded-full transition-colors"
                           >
                             Approve
                           </button>
@@ -331,7 +331,7 @@ export default function AdminMonetization() {
           {/* All Records */}
           {activeTab === 'all' && (
             <div>
-              <h2 className="text-xl font-bold text-white mb-4">All Monetization Records</h2>
+              <h2 className="text-xl font-bold text-white mb-4">All monetization records</h2>
               
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -397,7 +397,7 @@ export default function AdminMonetization() {
       {showApproveModal && selectedRecord && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="card-bg rounded-2xl p-6 max-w-md w-full border border-gray-700/50">
-            <h3 className="text-xl font-bold text-white mb-4">Approve Application</h3>
+            <h3 className="text-xl font-bold text-white mb-4 font-display">Approve application</h3>
             <p className="text-gray-400 mb-4">
               Approve monetization for {selectedRecord.userId.name}
             </p>
@@ -466,7 +466,7 @@ export default function AdminMonetization() {
       {showRejectModal && selectedRecord && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="card-bg rounded-2xl p-6 max-w-md w-full border border-gray-700/50">
-            <h3 className="text-xl font-bold text-white mb-4">Reject Application</h3>
+            <h3 className="text-xl font-bold text-white mb-4 font-display">Reject application</h3>
             <p className="text-gray-400 mb-4">
               Reject monetization application for {selectedRecord.userId.name}
             </p>
@@ -520,7 +520,7 @@ export default function AdminMonetization() {
       {showEarningsModal && selectedRecord && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="card-bg rounded-2xl p-6 max-w-md w-full border border-gray-700/50">
-            <h3 className="text-xl font-bold text-white mb-4">Update Earnings Configuration</h3>
+            <h3 className="text-xl font-bold text-white mb-4 font-display">Update earnings configuration</h3>
             <p className="text-gray-400 mb-4">
               Update earnings settings for {selectedRecord.userId.name}
             </p>
@@ -575,7 +575,7 @@ export default function AdminMonetization() {
                 <button
                   type="submit"
                   disabled={actionLoading}
-                  className="flex-1 px-4 py-2 bg-gradient-to-r from-primary to-primary-light text-white rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50"
+                  className="flex-1 px-4 py-2 bg-primary text-on-flame rounded-full hover:opacity-90 transition-opacity disabled:opacity-50"
                 >
                   {actionLoading ? 'Updating...' : 'Update'}
                 </button>
