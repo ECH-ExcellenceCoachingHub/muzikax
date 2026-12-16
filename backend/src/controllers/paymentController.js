@@ -5,7 +5,21 @@ const { isValidObjectId } = require('mongoose');
 const itecPay = require('../services/itecPayService');
 
 const FRONTEND_URL = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/$/, '');
-const AMOUNT_TOLERANCE = 1; // RWF
+const AMOUNT_TOLERANCE = 1; // RWF rounding
+// ITEC Pay deducts its commission, so the amount it reports can be the net amount.
+// Fees per ITEC Ltd's published rates: MTN, Airtel and Spenn 3%; Visa card 5%.
+const ITECPAY_FEE_PERCENT = {
+  mtn: Number(process.env.ITECPAY_FEE_PERCENT_MTN || 3),
+  airtel: Number(process.env.ITECPAY_FEE_PERCENT_AIRTEL || 3),
+  spenn: Number(process.env.ITECPAY_FEE_PERCENT_SPENN || 3),
+  card: Number(process.env.ITECPAY_FEE_PERCENT_CARD || 5)
+};
+
+const feePercentFor = (provider) => ITECPAY_FEE_PERCENT[provider] ?? ITECPAY_FEE_PERCENT.card;
+
+// Lowest amount the gateway may report for a genuine payment: price minus that channel's fee
+const minimumAcceptedAmount = (price, provider) =>
+  Math.floor(price * (1 - feePercentFor(provider) / 100)) - AMOUNT_TOLERANCE;
 
 const getDownloadLink = async (payment) => {
   if (payment.status !== 'completed') return null;
@@ -38,12 +52,16 @@ const settlePayment = async (payment) => {
   });
 
   if (result.status === 'completed') {
-    if (result.amount !== null && result.amount + AMOUNT_TOLERANCE < payment.amount) {
+    if (result.amount !== null && result.amount < minimumAcceptedAmount(payment.amount, payment.provider)) {
+      // Too far below the price to be explained by commission
       payment.status = 'failed';
-      payment.failureReason = `Amount paid (${result.amount}) is less than price (${payment.amount})`;
+      payment.failureReason = `Amount reported (${result.amount}) is too low for price (${payment.amount})`;
+      console.warn('ITEC Pay amount mismatch:', payment.momoReferenceId, result.amount, payment.amount);
     } else {
       payment.status = 'completed';
       payment.completedDate = new Date();
+      // Keep what the gateway actually reported (may be net of commission)
+      if (result.amount !== null) payment.netAmount = result.amount;
     }
     await payment.save();
   } else if (result.status === 'failed') {

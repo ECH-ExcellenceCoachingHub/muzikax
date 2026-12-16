@@ -20,6 +20,10 @@ const paymentSchema = new mongoose.Schema({
     type: Number,
     required: true
   },
+  // Amount reported by the gateway after its commission (may be below `amount`)
+  netAmount: {
+    type: Number
+  },
   currency: {
     type: String,
     default: 'RWF'
