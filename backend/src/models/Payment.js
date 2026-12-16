@@ -39,8 +39,12 @@ const paymentSchema = new mongoose.Schema({
   },
   paymentMethod: {
     type: String,
-    enum: ['momo', 'whatsapp', 'pesapal'],
+    enum: ['momo', 'whatsapp', 'pesapal', 'itecpay'],
     default: 'momo'
+  },
+  // ITEC Pay channel used: mtn | airtel | spenn | card
+  provider: {
+    type: String
   },
   buyerPhoneNumber: {
     type: String
@@ -66,5 +70,6 @@ const paymentSchema = new mongoose.Schema({
 paymentSchema.index({ trackId: 1, buyerId: 1 });
 paymentSchema.index({ momoTransactionId: 1 }, { sparse: true });
 paymentSchema.index({ status: 1 });
+paymentSchema.index({ momoReferenceId: 1 }, { sparse: true });
 
 module.exports = mongoose.model('Payment', paymentSchema);

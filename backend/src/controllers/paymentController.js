@@ -1,403 +1,218 @@
-const axios = require('axios');
-const crypto = require('crypto');
 const Payment = require('../models/Payment');
 const Track = require('../models/Track');
 const User = require('../models/User');
 const { isValidObjectId } = require('mongoose');
+const itecPay = require('../services/itecPayService');
 
-// PesaPal API Configuration
-const PESAPAL_CONFIG = {
-  BASE_URL: process.env.PESAPAL_BASE_URL || 'https://cybqa.pesapal.com/pesapalv3',
-  CONSUMER_KEY: process.env.PESAPAL_CONSUMER_KEY || '',
-  CONSUMER_SECRET: process.env.PESAPAL_CONSUMER_SECRET || '',
-  ENVIRONMENT: process.env.PESAPAL_ENVIRONMENT || 'sandbox'
+const FRONTEND_URL = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/$/, '');
+const AMOUNT_TOLERANCE = 1; // RWF
+
+const getDownloadLink = async (payment) => {
+  if (payment.status !== 'completed') return null;
+  const track = await Track.findById(payment.trackId).select('audioURL');
+  return track ? track.audioURL : null;
 };
 
-// Generate OAuth signature for PesaPal API
-const generateOAuthSignature = (method, url, nonce, timestamp) => {
-  const signatureBase = `${method}&${encodeURIComponent(url)}&${nonce}&${timestamp}`;
-  const signature = crypto
-    .createHmac('sha1', PESAPAL_CONFIG.CONSUMER_SECRET)
-    .update(signatureBase)
-    .digest('base64');
-  return signature;
-};
+const serializePayment = async (payment) => ({
+  status: payment.status,
+  orderId: payment.momoReferenceId,
+  provider: payment.provider,
+  amount: payment.amount,
+  currency: payment.currency,
+  downloadLink: await getDownloadLink(payment),
+  completedDate: payment.completedDate,
+  failureReason: payment.status === 'failed' ? payment.failureReason : undefined
+});
 
-// Get PesaPal access token
-const getPesaPalAccessToken = async () => {
-  try {
-    if (!PESAPAL_CONFIG.CONSUMER_KEY || !PESAPAL_CONFIG.CONSUMER_SECRET) {
-      throw new Error('PesaPal credentials are not configured. Please set PESAPAL_CONSUMER_KEY and PESAPAL_CONSUMER_SECRET in environment variables.');
-    }
+/**
+ * Confirm a pending payment with the gateway (never trusts client or webhook body)
+ * and check the amount paid covers the price.
+ */
+const settlePayment = async (payment) => {
+  if (payment.status !== 'pending') return payment;
 
-    console.log('PesaPal Config:', {
-      baseUrl: PESAPAL_CONFIG.BASE_URL,
-      keyLength: PESAPAL_CONFIG.CONSUMER_KEY?.length,
-      secretLength: PESAPAL_CONFIG.CONSUMER_SECRET?.length,
-      keyPreview: PESAPAL_CONFIG.CONSUMER_KEY?.substring(0, 10) + '...',
-      secretPreview: PESAPAL_CONFIG.CONSUMER_SECRET?.substring(0, 10) + '...'
-    });
-    
-    const response = await axios.post(
-      `${PESAPAL_CONFIG.BASE_URL}/api/Auth/RequestToken`,
-      {
-        consumer_key: PESAPAL_CONFIG.CONSUMER_KEY,
-        consumer_secret: PESAPAL_CONFIG.CONSUMER_SECRET
-      },
-      {
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        }
-      }
-    );
-    
-    console.log('PesaPal token response:', response.data);
-    
-    if (!response.data.token) {
-      throw new Error(`PesaPal API did not return a token. Response: ${JSON.stringify(response.data)}`);
+  const result = await itecPay.checkPaymentStatus({
+    reference: payment.momoReferenceId,
+    transactionId: payment.momoTransactionId,
+    provider: payment.provider || 'mtn'
+  });
+
+  if (result.status === 'completed') {
+    if (result.amount !== null && result.amount + AMOUNT_TOLERANCE < payment.amount) {
+      payment.status = 'failed';
+      payment.failureReason = `Amount paid (${result.amount}) is less than price (${payment.amount})`;
+    } else {
+      payment.status = 'completed';
+      payment.completedDate = new Date();
     }
-    
-    return response.data.token;
-  } catch (error) {
-    console.error('Error getting PesaPal access token:', error);
-    console.error('Full error response:', error.response?.data);
-    console.error('Error status:', error.response?.status);
-    console.error('Error headers:', error.response?.headers);
-    console.error('Request config:', error.config);
-    
-    // Log the actual response body if it's text
-    if (error.response?.data && typeof error.response.data === 'string') {
-      console.error('Raw response body:', error.response.data);
-    }
-    
-    console.error('Credentials used:', {
-      key: PESAPAL_CONFIG.CONSUMER_KEY,
-      secret: PESAPAL_CONFIG.CONSUMER_SECRET
-    });
-    throw error;
+    await payment.save();
+  } else if (result.status === 'failed') {
+    payment.status = 'failed';
+    payment.failureReason = 'Payment was declined or cancelled';
+    await payment.save();
   }
+  return payment;
 };
 
-// Register IPN (Instant Payment Notification) URL
-const registerIPN = async (token) => {
-  try {
-    if (!token) {
-      console.warn('Authentication token is missing. Skipping IPN registration.');
-      return { notification_id: null };
-    }
-
-    const ipnData = {
-      url: `${process.env.FRONTEND_URL || 'http://localhost:3000'}/api/payments/ipn`,
-      ipn_notification_type: 'GET'
-    };
-    
-    const response = await axios.post(
-      `${PESAPAL_CONFIG.BASE_URL}/api/URLSetup/RegisterIPN`,
-      ipnData,
-      {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
-      }
-    );
-    
-    console.log('IPN Registration response:', response.data);
-    return response.data;
-  } catch (error) {
-    console.warn('IPN registration failed (continuing without notification_id):', error.message);
-    return { notification_id: null };
-  }
-};
-
-// Submit order to PesaPal
-const submitOrder = async (token, orderData) => {
-  try {
-    const url = `${PESAPAL_CONFIG.BASE_URL}/api/Transactions/SubmitOrderRequest`;
-    console.log('Submitting order to PesaPal:', {
-      url,
-      orderData
-    });
-    
-    const response = await axios.post(url, orderData, {
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      }
-    });
-    
-    console.log('PesaPal submitOrder response:', response.data);
-    return response.data;
-  } catch (error) {
-    console.error('Error submitting order to PesaPal:');
-    console.error('Status:', error.response?.status);
-    console.error('Data:', error.response?.data);
-    console.error('Headers:', error.response?.headers);
-    console.error('Message:', error.message);
-    if (error.config) {
-      console.error('Request URL:', error.config.url);
-      console.error('Request method:', error.config.method);
-    }
-    throw error;
-  }
-};
-// Request to pay endpoint (PesaPal version)
+// POST /api/payments/request  { trackId, method: mtn|airtel|spenn|card, phoneNumber?, email? }
 const requestToPay = async (req, res) => {
   try {
-    const { trackId, phoneNumber, amount, email } = req.body;
+    const { trackId, phoneNumber, email } = req.body;
+    const method = req.body.method || req.body.paymentMethod || 'mtn';
     const buyerId = req.user._id;
 
-    // Validate inputs
-    if (!trackId || !amount) {
-      return res.status(400).json({ 
-        message: 'Track ID and amount are required' 
-      });
-    }
-
-    if (!isValidObjectId(trackId)) {
+    if (!trackId || !isValidObjectId(trackId)) {
       return res.status(400).json({ message: 'Invalid track ID' });
     }
 
-    if (!isValidObjectId(buyerId)) {
-      return res.status(400).json({ message: 'Invalid user ID' });
+    const provider = itecPay.resolveProvider(method);
+    if (!provider) {
+      return res.status(400).json({ message: 'Unsupported payment method' });
+    }
+    if (provider !== 'card' && !phoneNumber) {
+      return res.status(400).json({ message: 'Phone number is required for mobile money' });
     }
 
-    // Get track details
     const track = await Track.findById(trackId);
-    if (!track) {
-      return res.status(404).json({ message: 'Track not found' });
-    }
-
-    if (track.paymentType !== 'paid') {
+    if (!track) return res.status(404).json({ message: 'Track not found' });
+    if (track.paymentType !== 'paid' || !(track.price > 0)) {
       return res.status(400).json({ message: 'This track is not for sale' });
     }
 
-    if (track.price !== amount) {
-      return res.status(400).json({ message: 'Amount does not match track price' });
+    // Already bought: hand back the download instead of charging twice
+    const existing = await Payment.findOne({ trackId, buyerId, status: 'completed' });
+    if (existing) {
+      return res.status(200).json({ alreadyPurchased: true, ...(await serializePayment(existing)) });
     }
 
-    // Get seller details
     const seller = await User.findById(track.creatorId);
-    if (!seller) {
-      return res.status(404).json({ message: 'Seller not found' });
-    }
+    if (!seller) return res.status(404).json({ message: 'Seller not found' });
 
-    // Get PesaPal access token
-    const token = await getPesaPalAccessToken();
-    
-    // Register IPN and get notification_id (optional)
-    const ipnResponse = await registerIPN(token);
-    const notificationId = ipnResponse?.ipn_id;
+    // Amount is always taken from the server, never from the client
+    const amount = track.price;
+    const reference = itecPay.generateReference();
 
-    // Create payment record
-    const orderId = `ORDER_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-    const payment = new Payment({
+    const payment = await Payment.create({
       trackId,
       buyerId,
       sellerId: track.creatorId,
       amount,
       buyerPhoneNumber: phoneNumber,
       sellerPhoneNumber: seller.whatsappContact,
-      momoReferenceId: orderId,
+      momoReferenceId: reference,
       status: 'pending',
-      paymentMethod: 'pesapal'
+      paymentMethod: 'itecpay',
+      provider
     });
 
-    await payment.save();
-
-    // Prepare order data for PesaPal
-    const orderData = {
-      id: orderId,
-      currency: 'RWF', // Rwandan Francs
-      amount: amount,
-      description: `Payment for beat: ${track.title}`,
-      callback_url: `${process.env.FRONTEND_URL || 'http://localhost:3000'}/payment-success`,
-      billing_address: {
-        email_address: email || `${buyerId}@muzikax.com`,
-        phone_number: phoneNumber || '',
-        country_code: 'RW',
-        first_name: 'MuzikaX',
-        middle_name: '',
-        last_name: 'User',
-        line_1: '',
-        line_2: '',
-        city: '',
-        state: '',
-        postal_code: '',
-        zip_code: ''
-      }
-    };
-
-    if (notificationId) {
-      orderData.notification_id = notificationId;
-    }
-
-    // Add preferred payment option for mobile money
-    orderData.preferred_payment_option = 'MOBILE_MONEY';
-
-    // Submit order to PesaPal
-    const pesapalResponse = await submitOrder(token, orderData);
-
-    if (pesapalResponse.redirect_url) {
-      res.status(200).json({
-        message: 'Payment request initiated successfully',
-        paymentId: payment._id,
-        orderId: orderId,
-        redirectUrl: pesapalResponse.redirect_url,
-        status: 'pending'
+    let result;
+    try {
+      result = await itecPay.initializeTransaction({
+        provider,
+        amount,
+        phone: phoneNumber,
+        email: email || req.user.email,
+        description: `MuzikaX: ${track.title}`,
+        callbackUrl: `${FRONTEND_URL}/payment-success?ref=${reference}`,
+        reference
       });
-    } else {
+    } catch (gatewayError) {
       payment.status = 'failed';
-      payment.failureReason = 'PesaPal API request failed';
+      payment.failureReason = gatewayError.message;
       await payment.save();
-      
-      res.status(500).json({ 
-        message: 'Failed to initiate payment request',
-        error: pesapalResponse
+      console.error('ITEC Pay initialize error:', gatewayError.message, gatewayError.details || gatewayError.response?.data);
+      const clientError = ['INVALID_PHONE', 'ITECPAY_REJECTED'].includes(gatewayError.code);
+      return res.status(clientError ? 400 : 502).json({
+        message: clientError ? gatewayError.message : 'Payment service is unavailable. Please try again shortly.'
       });
     }
 
-  } catch (error) {
-    console.error('PesaPal request to pay error:', error);
-    
-    if (error.response) {
-      res.status(error.response.status).json({
-        message: 'PesaPal API error',
-        error: error.response.data
-      });
-    } else {
-      res.status(500).json({ 
-        message: 'Internal server error',
-        error: error.message 
-      });
-    }
-  }
-};
-
-// Handle PesaPal IPN (Instant Payment Notification)
-const handleIPN = async (req, res) => {
-  try {
-    const { OrderTrackingId, OrderMerchantReference, StatusCode } = req.query;
-    
-    console.log('IPN Notification received:', {
-      OrderTrackingId,
-      OrderMerchantReference,
-      StatusCode
-    });
-
-    if (!OrderMerchantReference) {
-      console.warn('IPN received without OrderMerchantReference');
-      return res.status(400).json({ message: 'OrderMerchantReference is required' });
-    }
-
-    // Find payment record
-    const payment = await Payment.findOne({ 
-      momoReferenceId: OrderMerchantReference 
-    });
-
-    if (!payment) {
-      console.warn(`Payment record not found for reference: ${OrderMerchantReference}`);
-      return res.status(404).json({ message: 'Payment record not found' });
-    }
-
-    console.log(`Processing payment status update for order: ${OrderMerchantReference}`);
-
-    // Update payment status based on PesaPal response
-    if (StatusCode === 'COMPLETED') {
-      payment.status = 'completed';
-      payment.completedDate = new Date();
-      payment.momoTransactionId = OrderTrackingId;
-      console.log(`Payment marked as completed: ${OrderMerchantReference}`);
-    } else if (StatusCode === 'FAILED' || StatusCode === 'INVALID') {
-      payment.status = 'failed';
-      payment.failureReason = `PesaPal payment ${StatusCode.toLowerCase()}`;
-      console.log(`Payment marked as failed: ${OrderMerchantReference} - Reason: ${StatusCode}`);
-    } else {
-      console.log(`Payment status update for unhandled status: ${StatusCode}`);
-      payment.status = StatusCode.toLowerCase();
-    }
-
-    await payment.save();
-
-    console.log(`Payment saved successfully:`, {
-      orderId: payment._id,
-      status: payment.status,
-      amount: payment.amount
-    });
-
-    res.status(200).json({ 
-      message: 'IPN received and processed successfully',
-      paymentId: payment._id,
-      status: payment.status
-    });
-
-  } catch (error) {
-    console.error('PesaPal IPN error:', error);
-    res.status(500).json({ 
-      message: 'Internal server error processing IPN',
-      error: error.message 
-    });
-  }
-};
-// Check payment status (updated for PesaPal)
-const checkPaymentStatus = async (req, res) => {
-  try {
-    const { orderId } = req.params;
-    const userId = req.user._id;
-
-    if (!orderId) {
-      return res.status(400).json({ message: 'Order ID is required' });
-    }
-
-    // Find payment record
-    const payment = await Payment.findOne({ 
-      momoReferenceId: orderId,
-      buyerId: userId 
-    });
-
-    if (!payment) {
-      return res.status(404).json({ message: 'Payment record not found' });
-    }
-
-    // For PesaPal, we rely on IPN notifications
-    // But we can also check the current status in our database
-    let downloadLink = null;
-    if (payment.status === 'completed') {
-      const track = await Track.findById(payment.trackId);
-      if (track) {
-        downloadLink = track.audioURL;
-      }
+    if (result.transaction_id) {
+      payment.momoTransactionId = result.transaction_id;
+      await payment.save();
     }
 
     res.status(200).json({
-      status: payment.status,
-      orderId: payment.momoReferenceId,
-      amount: payment.amount,
-      currency: payment.currency,
-      downloadLink: downloadLink,
-      completedDate: payment.completedDate
+      message: provider === 'card'
+        ? 'Redirecting to secure card payment'
+        : 'Check your phone and approve the payment prompt',
+      orderId: reference,
+      provider,
+      redirectUrl: result.authorization_url,
+      status: 'pending'
     });
-
   } catch (error) {
-    console.error('Check payment status error:', error);
-    res.status(500).json({ 
-      message: 'Internal server error',
-      error: error.message 
-    });
+    console.error('Request to pay error:', error);
+    res.status(500).json({ message: 'Internal server error' });
   }
 };
 
-// Get user's payment history
+// GET /api/payments/status/:orderId  (polling: returns pending, not an error, while waiting)
+const checkPaymentStatus = async (req, res) => {
+  try {
+    const { orderId } = req.params;
+    const payment = await Payment.findOne({ momoReferenceId: orderId, buyerId: req.user._id });
+    if (!payment) return res.status(404).json({ message: 'Payment record not found' });
+
+    await settlePayment(payment);
+    res.status(200).json(await serializePayment(payment));
+  } catch (error) {
+    console.error('Check payment status error:', error);
+    res.status(500).json({ message: 'Internal server error' });
+  }
+};
+
+// POST /api/payments/itecpay/callback?secret=...  (webhook, public)
+const handleCallback = async (req, res) => {
+  try {
+    if (!itecPay.isValidCallbackSecret(req.query.secret)) {
+      return res.status(401).json({ message: 'Invalid callback secret' });
+    }
+
+    const body = { ...(req.query || {}), ...(req.body || {}) };
+    delete body.secret;
+    const candidates = [
+      body.req_ref, body.reference, body.order_id, body.orderId,
+      body.transaction_id, body.PCODE, body.pcode, body.transID, body.trans_id
+    ].filter(Boolean).map(String);
+
+    if (!candidates.length) {
+      return res.status(400).json({ message: 'No payment reference in callback' });
+    }
+
+    const payment = await Payment.findOne({
+      $or: [
+        { momoReferenceId: { $in: candidates } },
+        { momoTransactionId: { $in: candidates } }
+      ]
+    });
+    if (!payment) {
+      console.warn('ITEC Pay callback for unknown reference:', candidates);
+      return res.status(404).json({ message: 'Payment not found' });
+    }
+
+    // Record the gateway transaction id, then confirm with the gateway itself
+    if (!payment.momoTransactionId && (body.transaction_id || body.transID || body.PCODE)) {
+      payment.momoTransactionId = String(body.transaction_id || body.transID || body.PCODE);
+    }
+    await settlePayment(payment);
+
+    res.status(200).json({ received: true, status: payment.status });
+  } catch (error) {
+    console.error('ITEC Pay callback error:', error);
+    res.status(500).json({ message: 'Internal server error' });
+  }
+};
+
+// GET /api/payments/history
 const getUserPayments = async (req, res) => {
   try {
     const userId = req.user._id;
-    const { status, limit = 10, page = 1 } = req.query;
+    const { status, trackId, limit = 10, page = 1 } = req.query;
 
     const query = { buyerId: userId };
-    if (status) {
-      query.status = status;
-    }
+    if (status) query.status = status;
+    if (trackId && isValidObjectId(trackId)) query.trackId = trackId;
 
     const payments = await Payment.find(query)
       .populate('trackId', 'title coverURL')
@@ -417,48 +232,36 @@ const getUserPayments = async (req, res) => {
         itemsPerPage: Number(limit)
       }
     });
-
   } catch (error) {
     console.error('Get user payments error:', error);
-    res.status(500).json({ 
-      message: 'Internal server error',
-      error: error.message 
-    });
+    res.status(500).json({ message: 'Internal server error' });
   }
 };
 
-// Get seller's earnings
+// GET /api/payments/earnings
 const getSellerEarnings = async (req, res) => {
   try {
     const sellerId = req.user._id;
+    const completedPayments = await Payment.find({ sellerId, status: 'completed' })
+      .sort({ completedDate: -1 });
 
-    const completedPayments = await Payment.find({ 
-      sellerId, 
-      status: 'completed' 
-    });
-
-    const totalEarnings = completedPayments.reduce((sum, payment) => sum + payment.amount, 0);
-    const totalSales = completedPayments.length;
+    const totalEarnings = completedPayments.reduce((sum, p) => sum + p.amount, 0);
 
     res.status(200).json({
       totalEarnings,
-      totalSales,
+      totalSales: completedPayments.length,
       recentPayments: completedPayments.slice(0, 10)
     });
-
   } catch (error) {
     console.error('Get seller earnings error:', error);
-    res.status(500).json({ 
-      message: 'Internal server error',
-      error: error.message 
-    });
+    res.status(500).json({ message: 'Internal server error' });
   }
 };
 
 module.exports = {
   requestToPay,
   checkPaymentStatus,
+  handleCallback,
   getUserPayments,
-  getSellerEarnings,
-  handleIPN
+  getSellerEarnings
 };

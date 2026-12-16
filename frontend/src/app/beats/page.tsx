@@ -8,7 +8,7 @@ import { useTracksByType } from '../../hooks/useTracks'
 import { useAudioPlayer } from '../../contexts/AudioPlayerContext'
 import { usePayment } from '../../contexts/PaymentContext'
 import { ITrack } from '@/types'
-import PesaPalPayment from '@/components/PesaPalPayment'
+import ItecPayPayment from '@/components/ItecPayPayment'
 
 interface Track {
   id: string
@@ -858,7 +858,7 @@ export default function BeatsPage() {
       
       {/* MTN MoMo Payment Modal */}
       {showPaymentModal && (
-        <PesaPalPayment
+        <ItecPayPayment
           trackId={paymentData.trackId}
           trackTitle={paymentData.trackTitle}
           price={paymentData.price}

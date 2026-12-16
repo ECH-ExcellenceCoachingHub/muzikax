@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, ReactNode } from 'react'
-import PesaPalPayment from '../components/PesaPalPayment'
+import ItecPayPayment from '../components/ItecPayPayment'
 
 interface PaymentData {
   trackId: string
@@ -50,7 +50,7 @@ export function PaymentProvider({ children }: { children: ReactNode }) {
     }}>
       {children}
       {isPaymentVisible && paymentData && (
-        <PesaPalPayment
+        <ItecPayPayment
           trackId={paymentData.trackId}
           trackTitle={paymentData.trackTitle}
           price={paymentData.price}

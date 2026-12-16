@@ -491,7 +491,7 @@ const ModernAudioPlayer = () => {
         </div>
       )}
       
-      {/* PesaPal Payment Modal */}
+      {/* ITEC Pay payment modal */}
       {/* Global payment modal is handled by PaymentProvider in layout */}
 
       {/* Solo Player Overlay */}

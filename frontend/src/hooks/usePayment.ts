@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { API_BASE } from '@/lib/paymentsApi'
 
 interface PaymentStatus {
   isPurchased: boolean;
@@ -32,7 +33,7 @@ export const usePayment = (): UsePaymentReturn => {
     }));
 
     try {
-      const response = await fetch(`/api/payments/history?trackId=${trackId}&status=completed`, {
+      const response = await fetch(`${API_BASE}/api/payments/history?trackId=${trackId}&status=completed`, {
         credentials: 'include'
       });
 
@@ -63,10 +64,10 @@ export const usePayment = (): UsePaymentReturn => {
     }
   };
 
-  // Purchase a track via MTN MoMo
+  // Purchase a track via ITEC Pay (MTN MoMo prompt)
   const purchaseTrack = async (trackId: string, phoneNumber: string, amount: number): Promise<boolean> => {
     try {
-      const response = await fetch('/api/payments/request', {
+      const response = await fetch(`${API_BASE}/api/payments/request`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -74,7 +75,7 @@ export const usePayment = (): UsePaymentReturn => {
         body: JSON.stringify({
           trackId,
           phoneNumber,
-          amount
+          method: 'mtn'
         }),
         credentials: 'include'
       });
@@ -83,7 +84,7 @@ export const usePayment = (): UsePaymentReturn => {
 
       if (response.ok) {
         // Poll for payment status
-        return await pollPaymentStatus(data.referenceId);
+        return await pollPaymentStatus(data.orderId);
       } else {
         throw new Error(data.message || 'Failed to initiate payment');
       }
@@ -103,7 +104,7 @@ export const usePayment = (): UsePaymentReturn => {
         attempts++;
         
         try {
-          const response = await fetch(`/api/payments/status/${referenceId}`, {
+          const response = await fetch(`${API_BASE}/api/payments/status/${referenceId}`, {
             credentials: 'include'
           });
           
