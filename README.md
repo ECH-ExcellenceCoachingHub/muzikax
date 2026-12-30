@@ -81,25 +81,46 @@ npm install
 ### Environment Variables
 
 #### Backend (.env)
-Create a `.env` file in the `backend` directory:
+Create a `.env` file in the `backend` directory. Never commit it, and never put keys in scripts:
 ```env
 NODE_ENV=development
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
+# Long random strings (32+ characters). The server refuses to start without them.
 JWT_ACCESS_SECRET=your_access_token_secret
 JWT_REFRESH_SECRET=your_refresh_token_secret
 JWT_ACCESS_EXPIRE=15m
 JWT_REFRESH_EXPIRE=7d
-Access_Key_ID=your_aws_access_key
-Secret_Access_Key=your_aws_secret_key
+AWS_ACCESS_KEY_ID=your_aws_access_key
+AWS_SECRET_ACCESS_KEY=your_aws_secret_key
 S3_BUCKET_NAME=your_s3_bucket_name
 AWS_REGION=your_aws_region
+
+# Push notifications: generate with `node backend/scripts/generate-vapid-keys.js`
+VAPID_PUBLIC_KEY=
+VAPID_PRIVATE_KEY=
+
+# ITEC Pay (track sales)
+FRONTEND_URL=http://localhost:3000
+ITECPAY_API_KEY_MOBILE_MONEY=
+ITECPAY_API_KEY_AIRTEL_MONEY=
+ITECPAY_API_KEY_CARD=
+ITECPAY_CALLBACK_SECRET=long_random_string
+# Optional
+PLATFORM_FEE_PERCENT=0            # MuzikaX's cut of each sale after ITEC's fee (0 = artists keep everything)
+PAYMENT_PENDING_REUSE_MINUTES=5   # a repeat "buy" within this time reuses the waiting payment
+PREVIEW_SECONDS=40                # length of the free preview of paid tracks
+# Refresh token cookie (httpOnly). Defaults suit muzikax.com + onrender.com.
+# Serve the API from api.muzikax.com and set REFRESH_COOKIE_DOMAIN=.muzikax.com to make it first-party.
+REFRESH_COOKIE_DOMAIN=
+REFRESH_COOKIE_SAMESITE=          # default: none in production, lax in development
 ```
 
 #### Frontend (.env.local)
 Create a `.env.local` file in the `frontend` directory:
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=same_as_backend_VAPID_PUBLIC_KEY
 ```
 
 ### AWS S3 Setup
@@ -122,9 +143,27 @@ cd frontend
 npm run dev
 ```
 
+3. Run the backend tests (payments, earnings, paid-audio protection):
+```bash
+cd backend
+npm test
+```
+
 The application will be available at:
 - Frontend: http://localhost:3000
 - Backend API: http://localhost:5000
+
+## Project notes
+
+Paid tracks keep their full audio only in the private S3 bucket (never CloudFront, Uploadcare
+or Drive, which are public). New paid tracks are moved there automatically; for existing ones run
+`node backend/scripts/migrate-paid-audio-to-s3.js` (dry run), then with `--apply` (`--undo` reverts).
+
+Frontend: login tokens are only read and written through `frontend/src/lib/authTokens.ts`.
+
+Past fix and feature write-ups live in [docs/notes](docs/notes). Frontend calls to the
+backend should go through `frontend/src/lib/apiClient.ts` (adds and refreshes the login token).
+The backend is plain JavaScript: there is no TypeScript build step.
 
 ## Deployment
 

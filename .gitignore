@@ -23,3 +23,22 @@ yarn-error.log*
 .idea/
 *.swp
 *.swo
+# Python
+__pycache__/
+*.pyc
+
+# Build artefacts
+out/
+*.tsbuildinfo
+logs/
+
+# AI tool folders
+.qoder/
+.zencoder/
+.zenflow/
+
+# Editor backups: use git history instead
+*.bak
+*.old
+*.backup
+*.backup2
