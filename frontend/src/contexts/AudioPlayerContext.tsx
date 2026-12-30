@@ -537,19 +537,8 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     };
     audio.onended = handleAudioEnded;
     
-    // Add seeked event listener to ensure playback continues after seeking
-    audio.onseeked = () => {
-      console.log('Audio seeked to:', audio.currentTime);
-      // Ensure audio continues playing after seek if it was playing before
-      if (isPlaying && audio.paused) {
-        audio.play().catch(error => {
-          // Ignore AbortError which occurs when play() is interrupted by pause()
-          if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') {
-            console.error('Error resuming playback after seek:', error);
-          }
-        });
-      }
-    };
+    // No onseeked auto-play: the element keeps its play/pause state across seeks,
+    // and forcing play() here used a stale isPlaying and resumed paused tracks
     
     audio.ontimeupdate = () => {
       if (audio.duration) {
@@ -1108,19 +1097,8 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     };
     audio.onended = handleAudioEnded;
     
-    // Add seeked event listener to ensure playback continues after seeking
-    audio.onseeked = () => {
-      console.log('Audio seeked to:', audio.currentTime);
-      // Ensure audio continues playing after seek if it was playing before
-      if (isPlaying && audio.paused) {
-        audio.play().catch(error => {
-          // Ignore AbortError which occurs when play() is interrupted by pause()
-          if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') {
-            console.error('Error resuming playback after seek:', error);
-          }
-        });
-      }
-    };
+    // No onseeked auto-play: the element keeps its play/pause state across seeks,
+    // and forcing play() here used a stale isPlaying and resumed paused tracks
     
     audio.ontimeupdate = () => {
       if (audio.duration) {

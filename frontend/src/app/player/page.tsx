@@ -11,6 +11,7 @@ import PlaylistSelectionModal from '../../components/PlaylistSelectionModal';
 import ReportTrackModal from '../../components/ReportTrackModal';
 import RecommendedPlaylists from '../../components/RecommendedPlaylists';
 import SoloPlayer from '../../components/SoloPlayer';
+import SeekBar from '../../components/SeekBar';
 import { fetchCreatorProfile, fetchTracksByCreatorPublic, fetchMonthlyPopularTracks } from '../../services/trackService';
 import { offlineCacheService } from '../../services/offlineCacheService';
 
@@ -71,7 +72,6 @@ const FullPagePlayer = () => {
   const { isAuthenticated, user } = useAuth();
   const { showPayment } = usePayment();
 
-  const progressRef = useRef<HTMLDivElement>(null);
   const [isFavorite, setIsFavorite] = useState(false);
   const [toast, setToast] = useState<{message: string, type: 'success' | 'error'} | null>(null);
   const [comment, setComment] = useState('');
@@ -369,23 +369,6 @@ const FullPagePlayer = () => {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-  };
-
-  // Handle progress bar click
-  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!progressRef.current || !currentTrack || !duration) return;
-    
-    const rect = progressRef.current.getBoundingClientRect();
-    const percent = (e.clientX - rect.left) / rect.width;
-    const newProgress = percent * duration;
-    
-    // Update progress in context
-    setProgress(newProgress);
-    
-    // Seek in audio element by accessing it through the context
-    if (audioRef && audioRef.current) {
-      audioRef.current.currentTime = newProgress;
-    }
   };
 
   // Toggle favorite status
@@ -782,31 +765,14 @@ const FullPagePlayer = () => {
                 </div>                
                 {/* Progress Bar - Smooth & Modern */}
                 <div className="w-full max-w-2xl mb-6 px-4">
-                  <div 
-                    ref={progressRef}
-                    onClick={handleProgressClick}
-                    className="w-full h-1.5 bg-white/10 rounded-full cursor-pointer group touch-pan-x relative overflow-hidden"
-                  >
-                    {/* Progress fill with gradient */}
-                    <div 
-                      className="h-full bg-primary rounded-full relative transition-all duration-150 ease-linear"
-                      style={{ width: `${duration > 0 ? (progress / duration) * 100 : 0}%` }}
-                    >
-                      {/* Glow on progress bar */}
-                      <div className="absolute inset-0 bg-primary blur-sm opacity-50"></div>
-                    </div>
-                    
-                    {/* Hover thumb */}
-                    <div 
-                      className="absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
-                      style={{ left: `${duration > 0 ? (progress / duration) * 100 : 0}%`, transform: `translateX(-50%) translateY(-50%)` }}
-                    ></div>
-                  </div>
-                  
-                  <div className="flex justify-between text-xs text-gray-400 mt-2 font-medium">
-                    <span className="tabular-nums">{formatTime(progress)}</span>
-                    <span className="tabular-nums">{formatTime(duration)}</span>
-                  </div>
+                  <SeekBar
+                    audioRef={audioRef}
+                    progress={progress}
+                    duration={duration}
+                    onSeek={setProgress}
+                    showTimes
+                    timesClassName="text-xs text-gray-400 mt-1 font-medium"
+                  />
                 </div>
                 
                 {/* Primary Controls - Centered */}

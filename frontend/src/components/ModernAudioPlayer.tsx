@@ -8,6 +8,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { usePayment } from '../contexts/PaymentContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import SoloPlayer from './SoloPlayer';
+import SeekBar from './SeekBar';
 
 const ModernAudioPlayer = () => {
   const { t } = useLanguage();
@@ -35,7 +36,6 @@ const ModernAudioPlayer = () => {
   const pathname = usePathname();
   const { isAuthenticated } = useAuth();
 
-  const progressRef = useRef<HTMLDivElement>(null);
   const [isFavorite, setIsFavorite] = useState(false);
   const [toast, setToast] = useState<{message: string, type: 'success' | 'error'} | null>(null);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
@@ -123,29 +123,6 @@ const ModernAudioPlayer = () => {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-  };
-
-  // Handle progress bar click
-  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!progressRef.current || !currentTrack || !duration) return;
-    
-    const rect = progressRef.current.getBoundingClientRect();
-    const percent = (e.clientX - rect.left) / rect.width;
-    const newProgress = percent * duration;
-    
-    // Update progress in context
-    setProgress(newProgress);
-    
-    // Seek in audio element by accessing it through the context
-    if (audioRef && audioRef.current) {
-      audioRef.current.currentTime = newProgress;
-      // Ensure playback continues after seeking
-      if (isPlaying && audioRef.current.paused) {
-        audioRef.current.play().catch(error => {
-          console.error('Error resuming playback after seek:', error);
-        });
-      }
-    }
   };
 
   // Toggle favorite status
@@ -365,16 +342,14 @@ const ModernAudioPlayer = () => {
               )}
               
               {/* Mini Progress Bar */}
-              <div
-                ref={progressRef}
-                onClick={handleProgressClick}
-                className="mt-1 h-1.5 sm:h-1 w-full bg-white/10 rounded-full cursor-pointer touch-manipulation"
-              >
-                <div
-                  className="h-full bg-primary rounded-full transition-all"
-                  style={{ width: `${(progress / duration) * 100 || 0}%` }}
-                />
-              </div>
+              <SeekBar
+                audioRef={audioRef}
+                progress={progress}
+                duration={duration}
+                onSeek={setProgress}
+                size="sm"
+                className="-my-1"
+              />
             </div>
             
             <div className="flex items-center gap-0.5 sm:gap-1">

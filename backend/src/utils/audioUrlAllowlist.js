@@ -20,6 +20,9 @@ const configuredHosts = () => [
 // Google Drive share links are accepted for track audio (see GOOGLE_SHARE_LINK_SUPPORT.md)
 const GOOGLE_DRIVE_HOSTS = ['drive.google.com', 'docs.google.com', '.googleusercontent.com'];
 
+// Uploadcare CDN: most track uploads are stored there (per-project subdomains of ucarecd.net)
+const UPLOADCARE_HOSTS = ['.ucarecd.net', 'ucarecdn.com', '.ucarecdn.com'];
+
 const hostMatches = (host, list) =>
   list.some((h) => (h.startsWith('.') ? host.endsWith(h) : host === h));
 
@@ -50,11 +53,11 @@ const isOwnStorageUrl = (raw) => {
   return false;
 };
 
-/** Stored track audio: our storage, or a Google Drive link */
+/** Stored track audio: our storage, Uploadcare, or a Google Drive link */
 const isAllowedTrackAudioUrl = (raw) => {
   if (isOwnStorageUrl(raw)) return true;
   const parsed = parseHttps(raw);
-  return !!parsed && hostMatches(parsed.hostname.toLowerCase(), GOOGLE_DRIVE_HOSTS);
+  return !!parsed && hostMatches(parsed.hostname.toLowerCase(), [...UPLOADCARE_HOSTS, ...GOOGLE_DRIVE_HOSTS]);
 };
 
 module.exports = { isOwnStorageUrl, isAllowedTrackAudioUrl };

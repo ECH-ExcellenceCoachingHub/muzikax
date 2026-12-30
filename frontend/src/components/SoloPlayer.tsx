@@ -4,6 +4,7 @@ import { useAudioPlayer } from '../contexts/AudioPlayerContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useRef, useEffect, useState } from 'react';
 import MuzikaXSoundEngine from './MuzikaXSoundEngine';
+import SeekBar from './SeekBar';
 
 interface SoloPlayerProps {
   onClose: () => void;
@@ -23,7 +24,6 @@ const SoloPlayer = ({ onClose }: SoloPlayerProps) => {
     audioRef
   } = useAudioPlayer();
 
-  const progressRef = useRef<HTMLDivElement>(null);
   const [isMounted, setIsMounted] = useState(false);
   const [showSoundEngine, setShowSoundEngine] = useState(false);
 
@@ -50,27 +50,6 @@ const SoloPlayer = ({ onClose }: SoloPlayerProps) => {
     return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
   };
 
-  // Handle progress bar click
-  const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!progressRef.current || !duration) return;
-    
-    const rect = progressRef.current.getBoundingClientRect();
-    const percent = (e.clientX - rect.left) / rect.width;
-    const newProgress = percent * duration;
-    
-    setProgress(newProgress);
-    
-    // Seek in audio element and ensure playback continues
-    if (audioRef && audioRef.current) {
-      audioRef.current.currentTime = newProgress;
-      // Ensure playback continues after seeking
-      if (isPlaying && audioRef.current.paused) {
-        audioRef.current.play().catch(error => {
-          console.error('Error resuming playback after seek:', error);
-        });
-      }
-    }
-  };
 
   return (
     <div className="fixed inset-0 z-[100] bg-black/95 flex flex-col items-center justify-center overflow-y-auto overflow-x-hidden animate-fadeIn backdrop-blur-3xl">
@@ -147,24 +126,14 @@ const SoloPlayer = ({ onClose }: SoloPlayerProps) => {
 
           {/* Progress Bar Section */}
           <div className="w-full mb-10">
-            <div 
-              ref={progressRef}
-              onClick={handleProgressClick}
-              className="group relative h-2 w-full bg-white/5 rounded-full cursor-pointer overflow-hidden mb-4"
-            >
-              <div 
-                className="absolute h-full bg-primary transition-all duration-100 ease-linear rounded-full"
-                style={{ width: `${(progress / duration) * 100}%` }}
-              />
-              {/* Hover indicator point */}
-              <div className="absolute top-1/2 -translate-y-1/2 h-4 w-4 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-[0_0_15px_rgba(255,255,255,0.5)]" 
-                   style={{ left: `${(progress / duration) * 100}%`, transform: 'translate(-50%, -50%)' }}
-              />
-            </div>
-            <div className="flex justify-between text-xs sm:text-sm font-bold tracking-wider text-white/30 uppercase">
-              <span>{formatTime(progress)}</span>
-              <span>{formatTime(duration)}</span>
-            </div>
+            <SeekBar
+              audioRef={audioRef}
+              progress={progress}
+              duration={duration}
+              onSeek={setProgress}
+              showTimes
+              timesClassName="mt-2 text-xs sm:text-sm font-bold tracking-wider text-white/30 uppercase"
+            />
           </div>
 
           {/* Main Controls */}
