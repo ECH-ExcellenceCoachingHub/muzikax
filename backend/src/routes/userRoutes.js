@@ -36,26 +36,9 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express = __importStar(require("express"));
 const userController_1 = require("../controllers/userController");
 const jwt_1 = require("../utils/jwt");
-console.log('USER ROUTES FILE LOADED');
 const router = express.Router();
-console.log('SETTING UP USER ROUTES');
-// Add logging to see which routes are being hit
-router.use((_req, _res, next) => {
-    console.log(`User routes middleware triggered: ${_req.method} ${_req.originalUrl}`);
-    next();
-});
-// Test route
-router.get('/test', (req, res) => {
-    res.json({ message: 'User routes are working' });
-});
-// Simple test route without authentication
-router.get('/simple-test', (_req, res) => {
-    console.log('SIMPLE TEST ROUTE HIT');
-    res.json({ message: 'Simple test route working' });
-});
 // Public routes for creators - explicitly without authentication
 router.get('/public-creators', (req, res, next) => {
-    console.log('Public creators route hit, no auth required');
     (0, userController_1.getPublicCreators)(req, res).catch(next);
 });
 // Creator routes

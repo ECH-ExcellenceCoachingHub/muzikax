@@ -64,6 +64,13 @@ const TrackSchema = new mongoose_1.Schema({
         high: { type: String, default: '' },   // 320kbps ogg
         m4a: { type: String, default: '' }     // aac
     },
+    // Where a paid track's audio was before it moved to private storage
+    // (utils/paidAudioStorage.js). Kept so the move can be undone; never sent to clients.
+    originalAudioURL: { type: String, select: false },
+    originalAudioVariants: {
+        type: { low: String, medium: String, high: String, m4a: String },
+        select: false
+    },
     // Short clip of a paid track that anyone may hear (see utils/trackPreview.js).
     // The full audioURL is only given to the owner, admins and buyers.
     previewURL: {
@@ -197,5 +204,60 @@ TrackSchema.post('save', function (doc) {
         console.warn('Could not queue track preview:', err.message);
     }
 });
+// Price or audio may have changed: the paid-audio guard reloads its list of paid tracks
+const invalidatePaidAudioCache = () => {
+    try {
+        require('../middleware/paidAudioGuard').invalidatePaidTracks();
+    }
+    catch (err) { /* guard not loaded (scripts) */ }
+};
+// ---- Audio URLs must point at storage we trust ----
+// The server fetches these URLs (streaming, previews, stems). A free-form value would let
+// a creator make it fetch internal services, or, before this check, read server files.
+const { AUDIO_URL_MESSAGE, isBadAudioUrl, assertAudioUpdateAllowed } = require('../utils/audioUrlAllowlist');
+TrackSchema.path('audioURL').validate((value) => !isBadAudioUrl(value), AUDIO_URL_MESSAGE);
+for (const key of ['low', 'medium', 'high', 'm4a']) {
+    TrackSchema.path(`audioVariants.${key}`).validate((value) => !isBadAudioUrl(value), AUDIO_URL_MESSAGE);
+}
+// Updates skip schema validators unless runValidators is set: check them here too
+TrackSchema.pre(['findOneAndUpdate', 'updateOne', 'updateMany'], function () {
+    assertAudioUpdateAllowed(this.getUpdate());
+});
+
+const PAID_AUDIO_FIELDS = ['paymentType', 'price', 'audioURL', 'audioVariants'];
+TrackSchema.pre('save', function () {
+    // Remember before saving whether price/audio changed (isModified is reset afterwards)
+    this.$locals.paidAudioChanged = this.isNew || PAID_AUDIO_FIELDS.some((f) => this.isModified(f));
+});
+TrackSchema.post('save', function (doc) {
+    if (doc.$locals && doc.$locals.paidAudioChanged) {
+        invalidatePaidAudioCache();
+        queuePrivateAudio([doc._id]);
+    }
+});
+// Paid tracks keep their full audio in private storage only (utils/paidAudioStorage.js)
+function queuePrivateAudio(ids) {
+    try {
+        const { queueMoveToPrivate } = require('../utils/paidAudioStorage');
+        ids.forEach(queueMoveToPrivate);
+    }
+    catch (err) {
+        console.warn('Could not queue private audio move:', err.message);
+    }
+}
+TrackSchema.post(['findOneAndUpdate', 'updateOne', 'updateMany'], function () {
+    // Only updates that touch price or audio (not play counts, likes...)
+    const update = this.getUpdate() || {};
+    const touched = [update, update.$set || {}, update.$unset || {}]
+        .some((u) => Object.keys(u).some((k) => PAID_AUDIO_FIELDS.some((f) => k === f || k.startsWith(`${f}.`))));
+    if (touched) {
+        invalidatePaidAudioCache();
+        // Find the paid tracks this update touched and make sure their audio is private
+        this.model.find({ ...this.getFilter(), paymentType: 'paid' }).select('_id').lean()
+            .then((docs) => queuePrivateAudio(docs.map((d) => d._id)))
+            .catch(() => { });
+    }
+});
+TrackSchema.index({ paymentType: 1 });
 const TrackModel = mongoose_1.default.model('Track', TrackSchema);
 module.exports = TrackModel;

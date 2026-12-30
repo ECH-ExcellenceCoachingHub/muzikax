@@ -8,11 +8,6 @@ const router = express.Router();
 
 console.log('SETTING UP PLAYLIST ROUTES');
 
-// Add logging to see which routes are being hit
-router.use((req, _res, next) => {
-  console.log(`Playlist routes middleware triggered: ${req.method} ${req.originalUrl}`);
-  next();
-});
 
 // User routes for playlists - accessible to authenticated users
 router.route('/')

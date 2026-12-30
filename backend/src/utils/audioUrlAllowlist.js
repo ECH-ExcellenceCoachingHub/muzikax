@@ -60,4 +60,26 @@ const isAllowedTrackAudioUrl = (raw) => {
   return !!parsed && hostMatches(parsed.hostname.toLowerCase(), [...UPLOADCARE_HOSTS, ...GOOGLE_DRIVE_HOSTS]);
 };
 
-module.exports = { isOwnStorageUrl, isAllowedTrackAudioUrl };
+const AUDIO_URL_MESSAGE = 'Audio must be an https link to MuzikaX storage, Uploadcare or Google Drive';
+
+/** A non-empty audio URL that is not allowed (empty values are left to `required`) */
+const isBadAudioUrl = (value) => typeof value === 'string' && value !== '' && !isAllowedTrackAudioUrl(value);
+
+/** Throws (400) if a Mongo update sets audioURL or an audio variant to a URL that is not allowed */
+const assertAudioUpdateAllowed = (update) => {
+  if (!update || typeof update !== 'object') return;
+  for (const part of [update, update.$set || {}]) {
+    for (const [key, value] of Object.entries(part)) {
+      let values = [];
+      if (key === 'audioURL' || key.startsWith('audioVariants.')) values = [value];
+      else if (key === 'audioVariants' && value && typeof value === 'object') values = Object.values(value);
+      if (values.some(isBadAudioUrl)) {
+        const err = new Error(AUDIO_URL_MESSAGE);
+        err.statusCode = 400;
+        throw err;
+      }
+    }
+  }
+};
+
+module.exports = { isOwnStorageUrl, isAllowedTrackAudioUrl, isBadAudioUrl, assertAudioUpdateAllowed, AUDIO_URL_MESSAGE };

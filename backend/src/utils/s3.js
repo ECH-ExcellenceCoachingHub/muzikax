@@ -56,6 +56,21 @@ const getFileUrl = (key) => {
 };
 exports.getFileUrl = getFileUrl;
 
+/**
+ * Direct S3 URL of an object, never the CloudFront one. CloudFront serves the
+ * bucket to anyone; direct S3 access needs a signed URL (see getDownloadSignedUrl).
+ * Used for files that must stay private, such as the full audio of paid tracks.
+ */
+const getPrivateFileUrl = (key) => {
+    if (isS3Express) {
+        const match = s3BucketName.match(/--([a-z0-9-]+)--x-s3/);
+        const azId = match ? match[1] : 'eun1-az1';
+        return `https://${s3BucketName}.s3express-${azId}.${awsRegion}.amazonaws.com/${key}`;
+    }
+    return `https://${s3BucketName}.s3.${awsRegion}.amazonaws.com/${key}`;
+};
+exports.getPrivateFileUrl = getPrivateFileUrl;
+
 const getUploadSignedUrl = async (fileName, fileType) => {
     try {
         if (!awsAccessKeyId || !awsSecretAccessKey) {

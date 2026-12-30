@@ -52,7 +52,6 @@ router.get('/', async (req, res) => {
     // Keep the upstream status: a Range request must answer 206, or the
     // browser takes the partial body for the whole file and seeking breaks
     res.status(response.status);
-    console.log('✅ Audio proxy successful, status:', response.status);
 
     // Stream the audio data
     response.data.pipe(res);

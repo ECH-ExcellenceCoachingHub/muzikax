@@ -3,7 +3,22 @@ const Payment = require('../models/Payment');
 const User = require('../models/User');
 const { isValidObjectId } = require('mongoose');
 const { normalizePhone } = require('../services/itecPayService');
-const { getArtistBalance, netValueOf } = require('../utils/earnings');
+const { getArtistBalance, artistShareOf, netValueExpr, platformFeePercent } = require('../utils/earnings');
+
+/** Sum of withdrawal amounts per status, computed in the database: { pending: 1200, paid: 500, ... } */
+const withdrawalTotalsByStatus = async (match = {}) => {
+  const rows = await Withdrawal.aggregate([
+    { $match: match },
+    { $group: { _id: '$status', total: { $sum: '$amount' }, count: { $sum: 1 } } }
+  ]);
+  const totals = {};
+  const counts = {};
+  for (const r of rows) {
+    totals[r._id] = r.total;
+    counts[r._id] = r.count;
+  }
+  return { totals, counts };
+};
 
 // Artist: Request a withdrawal
 const requestWithdrawal = async (req, res) => {
@@ -85,7 +100,7 @@ const getArtistEarnings = async (req, res) => {
     res.status(200).json({
       earnings: balance,
       // Each sale shows what the artist actually receives after the gateway fee
-      recentTransactions: completedPayments.map((p) => ({ ...p.toObject(), netValue: netValueOf(p) })),
+      recentTransactions: completedPayments.map((p) => ({ ...p.toObject(), netValue: artistShareOf(p) })),
       withdrawalHistory: withdrawals,
       pendingWithdrawals: withdrawals.filter(w => w.status === 'pending')
     });
@@ -102,7 +117,7 @@ const getAllWithdrawals = async (req, res) => {
     const { status, page = 1, limit = 20 } = req.query;
 
     const query = {};
-    if (status) {
+    if (typeof status === 'string' && status) {
       query.status = status;
     }
 
@@ -113,15 +128,15 @@ const getAllWithdrawals = async (req, res) => {
       .limit(Number(limit))
       .skip((Number(page) - 1) * Number(limit));
 
-    const total = await Withdrawal.countDocuments(query);
-
-    // Calculate summary
-    const allWithdrawals = await Withdrawal.find(query);
+    const [total, { totals }] = await Promise.all([
+      Withdrawal.countDocuments(query),
+      withdrawalTotalsByStatus(query)
+    ]);
     const summary = {
-      totalRequested: allWithdrawals.filter(w => w.status === 'pending').reduce((sum, w) => sum + w.amount, 0),
-      totalApproved: allWithdrawals.filter(w => w.status === 'approved').reduce((sum, w) => sum + w.amount, 0),
-      totalPaid: allWithdrawals.filter(w => w.status === 'paid').reduce((sum, w) => sum + w.amount, 0),
-      totalRejected: allWithdrawals.filter(w => w.status === 'rejected').reduce((sum, w) => sum + w.amount, 0)
+      totalRequested: totals.pending || 0,
+      totalApproved: totals.approved || 0,
+      totalPaid: totals.paid || 0,
+      totalRejected: totals.rejected || 0
     };
 
     res.status(200).json({
@@ -239,31 +254,32 @@ const rejectWithdrawal = async (req, res) => {
 const markWithdrawalAsPaid = async (req, res) => {
   try {
     const { withdrawalId } = req.params;
-    const { transactionReference } = req.body;
+    const transactionReference = typeof req.body.transactionReference === 'string'
+      ? req.body.transactionReference.trim()
+      : '';
 
     if (!isValidObjectId(withdrawalId)) {
       return res.status(400).json({ message: 'Invalid withdrawal ID' });
     }
-
-    const withdrawal = await Withdrawal.findById(withdrawalId);
-    if (!withdrawal) {
-      return res.status(404).json({ message: 'Withdrawal not found' });
+    // Every payout must be traceable to the mobile-money transaction that sent it
+    if (transactionReference.length < 4) {
+      return res.status(400).json({ message: 'Transaction reference of the payout is required' });
     }
 
-    if (withdrawal.status !== 'approved') {
+    // Atomic: two admins clicking at once cannot both mark it paid
+    const withdrawal = await Withdrawal.findOneAndUpdate(
+      { _id: withdrawalId, status: 'approved' },
+      { $set: { status: 'paid', paymentDate: new Date(), transactionReference, paidBy: req.user._id } },
+      { new: true }
+    );
+    if (!withdrawal) {
+      const existing = await Withdrawal.findById(withdrawalId).select('status');
+      if (!existing) return res.status(404).json({ message: 'Withdrawal not found' });
       return res.status(400).json({
-        message: `Can only mark approved withdrawals as paid. Current status: ${withdrawal.status}`
+        message: `Can only mark approved withdrawals as paid. Current status: ${existing.status}`
       });
     }
-
-    // Update withdrawal
-    withdrawal.status = 'paid';
-    withdrawal.paymentDate = new Date();
-    if (transactionReference) {
-      withdrawal.transactionReference = transactionReference;
-    }
-
-    await withdrawal.save();
+    console.log(`Withdrawal ${withdrawal._id} marked paid by admin ${req.user._id} (ref ${transactionReference})`);
 
     res.status(200).json({
       message: 'Withdrawal marked as paid successfully',
@@ -281,74 +297,81 @@ const markWithdrawalAsPaid = async (req, res) => {
 // Admin: Get earnings dashboard (total from all artists)
 const getEarningsDashboard = async (req, res) => {
   try {
-    // Get all completed payments
-    const allPayments = await Payment.find({ status: 'completed' }).select('sellerId amount netAmount provider').lean();
-    // Net of the gateway commission: this is the money actually received
-    const totalPlatformEarnings = allPayments.reduce((sum, p) => sum + netValueOf(p), 0);
-    const grossSales = allPayments.reduce((sum, p) => sum + (p.amount || 0), 0);
+    // Totals are computed in the database: no loading every payment into memory
+    const platformCut = 1 - platformFeePercent() / 100;
+    const [bySeller, withdrawalStats] = await Promise.all([
+      Payment.aggregate([
+        { $match: { status: 'completed' } },
+        { $project: { sellerId: 1, amount: 1, net: netValueExpr() } },
+        { $project: { sellerId: 1, amount: 1, net: 1, share: { $floor: { $multiply: ['$net', platformCut] } } } },
+        {
+          $group: {
+            _id: '$sellerId',
+            grossSales: { $sum: { $ifNull: ['$amount', 0] } },
+            netReceived: { $sum: '$net' },
+            totalEarnings: { $sum: '$share' },
+            totalSales: { $sum: 1 }
+          }
+        },
+        { $sort: { totalEarnings: -1 } },
+        { $lookup: { from: 'users', localField: '_id', foreignField: '_id', as: 'artist' } },
+        {
+          $project: {
+            totalEarnings: 1, totalSales: 1, grossSales: 1, netReceived: 1,
+            artist: {
+              $let: {
+                vars: { a: { $arrayElemAt: ['$artist', 0] } },
+                in: { _id: '$$a._id', name: '$$a.name', email: '$$a.email', whatsappContact: '$$a.whatsappContact' }
+              }
+            }
+          }
+        }
+      ]),
+      withdrawalTotalsByStatus()
+    ]);
 
-    // Get total by artist
-    const bySeller = new Map();
-    for (const p of allPayments) {
-      const key = String(p.sellerId);
-      const entry = bySeller.get(key) || { _id: p.sellerId, totalEarnings: 0, totalSales: 0 };
-      entry.totalEarnings += netValueOf(p);
-      entry.totalSales += 1;
-      bySeller.set(key, entry);
-    }
-    const artistEarnings = [...bySeller.values()].sort((a, b) => b.totalEarnings - a.totalEarnings);
-
-    // Populate artist names
-    const artistEarningsWithNames = await Promise.all(
-      artistEarnings.map(async (earning) => {
-        const artist = await User.findById(earning._id).select('name email whatsappContact');
-        return {
-          artist,
-          totalEarnings: earning.totalEarnings,
-          totalSales: earning.totalSales
-        };
-      })
-    );
-
-    // Get withdrawal statistics
-    const allWithdrawals = await Withdrawal.find();
-    const totalWithdrawnByPlatform = allWithdrawals
-      .filter(w => w.status === 'paid')
-      .reduce((sum, w) => sum + w.amount, 0);
-
-    const totalApprovedWithdrawals = allWithdrawals
-      .filter(w => w.status === 'approved')
-      .reduce((sum, w) => sum + w.amount, 0);
-
-    const totalPendingWithdrawals = allWithdrawals
-      .filter(w => w.status === 'pending')
-      .reduce((sum, w) => sum + w.amount, 0);
+    const sum = (key) => bySeller.reduce((s, row) => s + row[key], 0);
+    // What artists are owed in total (after the gateway fee and MuzikaX's cut)
+    const totalPlatformEarnings = sum('totalEarnings');
+    const grossSales = sum('grossSales');
+    const netReceived = sum('netReceived');
+    const { totals, counts } = withdrawalStats;
+    const totalWithdrawnByPlatform = totals.paid || 0;
+    const totalApprovedWithdrawals = totals.approved || 0;
+    const totalPendingWithdrawals = totals.pending || 0;
 
     // Still owed to artists and not yet requested (pending requests are reserved too)
     const remainingBalance = totalPlatformEarnings - totalWithdrawnByPlatform - totalApprovedWithdrawals - totalPendingWithdrawals;
 
-    // Get top artists
-    const topArtists = artistEarningsWithNames.slice(0, 10);
+    const allArtistEarnings = bySeller.map((row) => ({
+      artist: row.artist && row.artist._id ? row.artist : null,
+      totalEarnings: row.totalEarnings,
+      totalSales: row.totalSales
+    }));
 
     res.status(200).json({
       summary: {
         totalPlatformEarnings,
         grossSales,
+        // Received from ITEC Pay after its commission, and MuzikaX's own share of it
+        netReceived,
+        platformRevenue: netReceived - totalPlatformEarnings,
+        platformFeePercent: platformFeePercent(),
         totalWithdrawn: totalWithdrawnByPlatform,
         totalApprovedPending: totalApprovedWithdrawals,
         totalPendingRequests: totalPendingWithdrawals,
         remainingBalance,
-        totalArtists: artistEarnings.length,
-        totalTransactions: allPayments.length
+        totalArtists: bySeller.length,
+        totalTransactions: sum('totalSales')
       },
-      topArtists,
-      allArtistEarnings: artistEarningsWithNames,
+      topArtists: allArtistEarnings.slice(0, 10),
+      allArtistEarnings,
       withdrawalStats: {
-        totalRequests: allWithdrawals.length,
-        pending: allWithdrawals.filter(w => w.status === 'pending').length,
-        approved: allWithdrawals.filter(w => w.status === 'approved').length,
-        paid: allWithdrawals.filter(w => w.status === 'paid').length,
-        rejected: allWithdrawals.filter(w => w.status === 'rejected').length
+        totalRequests: Object.values(counts).reduce((a, b) => a + b, 0),
+        pending: counts.pending || 0,
+        approved: counts.approved || 0,
+        paid: counts.paid || 0,
+        rejected: counts.rejected || 0
       }
     });
 

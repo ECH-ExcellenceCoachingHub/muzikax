@@ -9,6 +9,10 @@ const fs = require('fs');
 const axios = require('axios');
 const { spawn } = require('child_process');
 const { createStemProcessingNotification, createStemCompletionNotification } = require('./notificationController');
+const { isAllowedTrackAudioUrl } = require('../utils/audioUrlAllowlist');
+const { toFetchableUrl } = require('../utils/trackPreview');
+
+const STEM_NAMES = ['vocals', 'drums', 'bass', 'other'];
 
 /**
  * Get stem URLs for a track
@@ -80,6 +84,10 @@ const getTrackStems = async (req, res) => {
 const streamStem = async (req, res) => {
   try {
     const { id, stemName } = req.params;
+    // stemName becomes part of a file path: only the four known stems
+    if (!STEM_NAMES.includes(stemName)) {
+      return res.status(404).json({ error: 'Unknown stem' });
+    }
     
     const track = await Track.findById(id);
     if (!track) {
@@ -146,81 +154,42 @@ const streamStem = async (req, res) => {
 const streamTrackAudio = async (req, res) => {
   try {
     const { id } = req.params;
-    
-    const track = await Track.findById(id);
+
+    const track = await Track.findById(id).select('audioURL');
     if (!track || !track.audioURL) {
       return res.status(404).json({ error: 'Track or audio URL not found' });
     }
-    
-    // Check if it's a local file path or HTTP URL
-    if (track.audioURL.startsWith('http')) {
-      // It's a CloudFront/S3 URL - proxy through backend
-      console.log(`📡 Proxying audio for track ${track.title} from CloudFront`);
-      
-      const response = await axios.get(track.audioURL, {
-        responseType: 'stream',
-        headers: {
-          'Range': req.headers.range || ''
-        }
-      });
-      
-      // Set proper headers
-      res.setHeader('Content-Type', 'audio/mpeg');
-      res.setHeader('Accept-Ranges', 'bytes');
-      
-      // Handle range requests for seeking
-      if (response.headers['content-range']) {
-        res.setHeader('Content-Range', response.headers['content-range']);
-      }
-      if (response.headers['content-length']) {
-        res.setHeader('Content-Length', response.headers['content-length']);
-      }
-      
-      // Pipe the stream to response
-      response.data.pipe(res);
-      
-    } else {
-      // It's a local file path
-      const filePath = track.audioURL;
-      
-      if (!fs.existsSync(filePath)) {
-        return res.status(404).json({ error: 'Audio file not found on server' });
-      }
-      
-      const stat = fs.statSync(filePath);
-      const fileSize = stat.size;
-      const range = req.headers.range;
-      
-      if (range) {
-        const parts = range.replace(/bytes=/, '').split('-');
-        const start = parseInt(parts[0], 10);
-        const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
-        const chunksize = (end - start) + 1;
-        const file = fs.createReadStream(filePath, { start, end });
-        
-        const headers = {
-          'Content-Range': `bytes ${start}-${end}/${fileSize}`,
-          'Accept-Ranges': 'bytes',
-          'Content-Length': chunksize,
-          'Content-Type': 'audio/mpeg',
-        };
-        
-        res.writeHead(206, headers);
-        file.pipe(res);
-      } else {
-        const headers = {
-          'Content-Length': fileSize,
-          'Content-Type': 'audio/mpeg',
-        };
-        
-        res.writeHead(200, headers);
-        fs.createReadStream(filePath).pipe(res);
-      }
+
+    // Only fetch audio from our own storage, Uploadcare or Google Drive. A stored
+    // value is never read as a server file path, and never fetched from elsewhere
+    // (internal services, cloud metadata).
+    if (!isAllowedTrackAudioUrl(track.audioURL)) {
+      return res.status(404).json({ error: 'Track audio is unavailable' });
     }
-    
+
+    const response = await axios.get(await toFetchableUrl(track.audioURL), {
+      responseType: 'stream',
+      headers: { Range: req.headers.range || 'bytes=0-' },
+      timeout: 30000,
+      // A redirect could point anywhere, bypassing the host check above
+      maxRedirects: 0
+    });
+
+    res.setHeader('Content-Type', response.headers['content-type'] || 'audio/mpeg');
+    res.setHeader('Accept-Ranges', 'bytes');
+    if (response.headers['content-range']) {
+      res.setHeader('Content-Range', response.headers['content-range']);
+    }
+    if (response.headers['content-length']) {
+      res.setHeader('Content-Length', response.headers['content-length']);
+    }
+    // Keep the upstream status (206 for range requests) so seeking works
+    res.status(response.status);
+    response.data.on('error', () => res.destroy());
+    response.data.pipe(res);
   } catch (error) {
-    console.error('Error streaming track audio:', error);
-    res.status(500).json({ error: 'Failed to stream audio' });
+    console.error('Error streaming track audio:', error.message);
+    if (!res.headersSent) res.status(502).json({ error: 'Failed to stream audio' });
   }
 };
 

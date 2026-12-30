@@ -97,13 +97,10 @@ var verifyAccessToken = function (token) {
     try {
         var secret = getSecret('JWT_ACCESS_SECRET');
         var decoded = jwt.verify(token, secret);
-        console.log('Token verified successfully, user ID:', decoded.id);
         return decoded;
     }
     catch (error) {
-        console.error('Token verification failed:', error.name, '-', error.message);
-        console.error('This usually means the token was generated with a different secret or has expired.');
-        console.error('Solution: Clear browser localStorage and login again to generate new tokens.');
+        if (error.name !== 'TokenExpiredError') console.warn('Access token rejected:', error.name);
         return null;
     }
 };
@@ -113,11 +110,10 @@ var verifyRefreshToken = function (token) {
     try {
         var secret = getSecret('JWT_REFRESH_SECRET');
         var decoded = jwt.verify(token, secret);
-        console.log('Refresh token verified successfully');
         return decoded;
     }
     catch (error) {
-        console.error('Refresh token verification failed:', error);
+        if (error.name !== 'TokenExpiredError') console.warn('Refresh token rejected:', error.name);
         return null;
     }
 };
@@ -133,14 +129,11 @@ var protect = function (req, res, next) { return __awaiter(void 0, void 0, void 
             case 1:
                 _a.trys.push([1, 3, , 4]);
                 token = req.headers.authorization.split(' ')[1];
-                // Log token info for debugging
                 if (!token) {
                     res.status(401).json({ message: 'Not authorized, token missing' });
                     return [2 /*return*/];
                 }
                 decoded = (0, exports.verifyAccessToken)(token);
-                // Log decoded token info (without sensitive data)
-                console.log('Token verification result:', decoded ? 'Valid' : 'Invalid');
                 if (!decoded) {
                     res.status(401).json({ message: 'Not authorized, invalid or expired token' });
                     return [2 /*return*/];
@@ -148,7 +141,6 @@ var protect = function (req, res, next) { return __awaiter(void 0, void 0, void 
                 return [4 /*yield*/, User_1.findById(decoded.id).select('-password')];
             case 2:
                 user = _a.sent();
-                console.log('User found from token:', user ? user._id : 'Not found');
                 if (!user) {
                     res.status(401).json({ message: 'Not authorized, user not found' });
                     return [2 /*return*/];
@@ -180,14 +172,10 @@ exports.protect = protect;
 // Middleware for admin authorization
 var admin = function (req, res, next) {
     var _a;
-    console.log('ADMIN MIDDLEWARE CALLED');
-    console.log('Request URL:', req.originalUrl);
     if (req.user && req.user.role === 'admin') {
-        console.log('Admin check passed');
         next();
     }
     else {
-        console.log('Admin check failed - user role:', (_a = req.user) === null || _a === void 0 ? void 0 : _a.role);
         res.status(401).json({ message: 'Not authorized as admin' });
         return;
     }

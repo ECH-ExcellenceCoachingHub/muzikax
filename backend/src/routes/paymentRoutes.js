@@ -4,9 +4,10 @@ const {
   checkPaymentStatus,
   handleCallback,
   getUserPayments,
-  getSellerEarnings
+  getSellerEarnings,
+  refundPayment
 } = require('../controllers/paymentController');
-const { protect, creator } = require('../utils/jwt');
+const { protect, creator, admin } = require('../utils/jwt');
 
 const router = express.Router();
 
@@ -26,6 +27,9 @@ router.get('/status/:orderId', checkPaymentStatus);
 
 // GET /api/payments/history - Get user's payment history
 router.get('/history', getUserPayments);
+
+// POST /api/payments/:paymentId/refund - Record a refund (admin, after returning the money via ITEC Pay)
+router.post('/:paymentId/refund', admin, refundPayment);
 
 // Protected routes for sellers (creators)
 router.use('/earnings', creator);

@@ -4,16 +4,41 @@ const User = require('../models/User');
 const { isValidObjectId } = require('mongoose');
 const itecPay = require('../services/itecPayService');
 const { toFetchableUrl } = require('../utils/trackPreview');
-const { feePercentFor, getArtistBalance, netValueOf } = require('../utils/earnings');
+const { getArtistBalance, artistShareOf, minimumAcceptedAmount } = require('../utils/earnings');
 
 const FRONTEND_URL = (process.env.FRONTEND_URL || 'http://localhost:3000').replace(/\/$/, '');
-const AMOUNT_TOLERANCE = 1; // RWF rounding
 // ITEC Pay deducts its commission, so the amount it reports can be the net amount.
 // Fee rates live in utils/earnings.js (shared with withdrawals).
 
-// Lowest amount the gateway may report for a genuine payment: price minus that channel's fee
-const minimumAcceptedAmount = (price, provider) =>
-  Math.floor(price * (1 - feePercentFor(provider) / 100)) - AMOUNT_TOLERANCE;
+// A pending payment this recent (MoMo prompts expire within a few minutes), for the same buyer, track and method, is reused instead
+// of starting a second charge (double taps, retries while the MoMo prompt is still open).
+const PENDING_REUSE_MINUTES = Number(process.env.PAYMENT_PENDING_REUSE_MINUTES || 5);
+
+const findReusablePending = (buyerId, trackId, provider, excludeId = null) => {
+  const query = {
+    buyerId,
+    trackId,
+    provider,
+    status: 'pending',
+    createdAt: { $gte: new Date(Date.now() - PENDING_REUSE_MINUTES * 60 * 1000) }
+  };
+  if (excludeId) query._id = { $lt: excludeId };
+  return Payment.findOne(query).sort({ _id: 1 });
+};
+
+/** Response for a payment that is already under way */
+const pendingResponse = (payment, reused) => ({
+  message: payment.provider === 'card'
+    ? 'Redirecting to secure card payment'
+    : reused
+      ? 'A payment prompt was already sent to your phone. Approve it to finish.'
+      : 'Check your phone and approve the payment prompt',
+  orderId: payment.momoReferenceId,
+  provider: payment.provider,
+  redirectUrl: payment.redirectUrl || null,
+  status: 'pending',
+  reused: !!reused
+});
 
 const getDownloadLink = async (payment) => {
   if (payment.status !== 'completed') return null;
@@ -98,6 +123,25 @@ const requestToPay = async (req, res) => {
       return res.status(200).json({ alreadyPurchased: true, ...(await serializePayment(existing)) });
     }
 
+    // A payment for this track is already waiting: confirm it, then reuse it
+    const earlier = await findReusablePending(buyerId, trackId, provider);
+    if (earlier) {
+      await settlePayment(earlier);
+      if (earlier.status === 'completed') {
+        return res.status(200).json({ alreadyPurchased: true, ...(await serializePayment(earlier)) });
+      }
+      if (earlier.status === 'pending' && (provider !== 'card' || earlier.redirectUrl)) {
+        return res.status(200).json(pendingResponse(earlier, true));
+      }
+      if (earlier.status === 'pending') {
+        // A card payment that never got its link cannot be finished: retire it
+        earlier.status = 'failed';
+        earlier.failureReason = 'Superseded: card payment link was never created';
+        await earlier.save();
+      }
+      // It failed: start a new one below
+    }
+
     const seller = await User.findById(track.creatorId);
     if (!seller) return res.status(404).json({ message: 'Seller not found' });
 
@@ -117,6 +161,16 @@ const requestToPay = async (req, res) => {
       paymentMethod: 'itecpay',
       provider
     });
+
+    // Two requests at the same moment both got past the check above: the later one
+    // stands down and returns the earlier, so the buyer is only charged once.
+    const racing = await findReusablePending(buyerId, trackId, provider, payment._id);
+    if (racing) {
+      payment.status = 'failed';
+      payment.failureReason = 'Duplicate request: another payment for this track was already started';
+      await payment.save();
+      return res.status(200).json(pendingResponse(racing, true));
+    }
 
     let result;
     try {
@@ -140,20 +194,13 @@ const requestToPay = async (req, res) => {
       });
     }
 
-    if (result.transaction_id) {
-      payment.momoTransactionId = result.transaction_id;
+    if (result.transaction_id || result.authorization_url) {
+      if (result.transaction_id) payment.momoTransactionId = result.transaction_id;
+      if (result.authorization_url) payment.redirectUrl = result.authorization_url;
       await payment.save();
     }
 
-    res.status(200).json({
-      message: provider === 'card'
-        ? 'Redirecting to secure card payment'
-        : 'Check your phone and approve the payment prompt',
-      orderId: reference,
-      provider,
-      redirectUrl: result.authorization_url,
-      status: 'pending'
-    });
+    res.status(200).json(pendingResponse(payment, false));
   } catch (error) {
     console.error('Request to pay error:', error);
     res.status(500).json({ message: 'Internal server error' });
@@ -266,10 +313,44 @@ const getSellerEarnings = async (req, res) => {
       grossSales: balance.grossSales,
       availableBalance: balance.availableBalance,
       totalSales: balance.completedTransactions,
-      recentPayments: recent.map((p) => ({ ...p.toObject(), netValue: netValueOf(p) }))
+      recentPayments: recent.map((p) => ({ ...p.toObject(), netValue: artistShareOf(p) }))
     });
   } catch (error) {
     console.error('Get seller earnings error:', error);
+    res.status(500).json({ message: 'Internal server error' });
+  }
+};
+
+// POST /api/payments/:paymentId/refund  (admin)  { reason }
+// Records a refund after the admin has returned the money through ITEC Pay.
+// The buyer loses access to the full track and the sale leaves the artist's balance.
+const refundPayment = async (req, res) => {
+  try {
+    const { paymentId } = req.params;
+    const reason = typeof req.body.reason === 'string' ? req.body.reason.trim() : '';
+    if (!isValidObjectId(paymentId)) return res.status(400).json({ message: 'Invalid payment ID' });
+    if (!reason) return res.status(400).json({ message: 'Refund reason is required' });
+
+    // Atomic: two admins clicking at once cannot both refund it
+    const payment = await Payment.findOneAndUpdate(
+      { _id: paymentId, status: 'completed' },
+      { $set: { status: 'refunded', refundedAt: new Date(), refundedBy: req.user._id, refundReason: reason } },
+      { new: true }
+    );
+    if (!payment) {
+      return res.status(400).json({ message: 'Only completed payments can be refunded' });
+    }
+
+    const balance = await getArtistBalance(payment.sellerId);
+    res.status(200).json({
+      message: balance.availableBalance < 0
+        ? 'Payment refunded. The artist had already withdrawn this money: their balance is now negative and blocks withdrawals until new sales cover it.'
+        : 'Payment refunded',
+      payment,
+      artistBalance: balance
+    });
+  } catch (error) {
+    console.error('Refund payment error:', error);
     res.status(500).json({ message: 'Internal server error' });
   }
 };
@@ -279,5 +360,6 @@ module.exports = {
   checkPaymentStatus,
   handleCallback,
   getUserPayments,
-  getSellerEarnings
+  getSellerEarnings,
+  refundPayment
 };

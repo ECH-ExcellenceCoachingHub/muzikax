@@ -21,9 +21,8 @@ router.post('/google', googleLogin);
 
 // Logout route - simple implementation
 router.post('/logout', (req, res) => {
-  // For JWT, logout is typically handled on the client side
-  // by removing the tokens. This endpoint can be used to 
-  // invalidate tokens if we implement token blacklisting.
+  // Tokens in localStorage are removed by the client; the refresh cookie only we can clear
+  require('../middleware/refreshCookie').clearRefreshCookie(res);
   res.json({ message: 'Logged out successfully' });
 });
 

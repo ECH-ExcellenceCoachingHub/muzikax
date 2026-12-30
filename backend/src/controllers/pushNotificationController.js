@@ -2,18 +2,17 @@ const webpush = require('web-push');
 const PushSubscription = require('../models/PushSubscription');
 const Notification = require('../models/Notification');
 
-// Configure web-push with VAPID keys
-// In production, these should be stored in environment variables
-const vapidKeys = {
-  publicKey: process.env.VAPID_PUBLIC_KEY || 'YOUR_VAPID_PUBLIC_KEY_HERE',
-  privateKey: process.env.VAPID_PRIVATE_KEY || 'YOUR_VAPID_PRIVATE_KEY_HERE'
-};
-
-webpush.setVapidDetails(
-  'mailto:admin@muzikax.com',
-  vapidKeys.publicKey,
-  vapidKeys.privateKey
-);
+// VAPID keys come only from the environment (never commit them).
+// Without them push is disabled instead of crashing the server at startup.
+if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
+  webpush.setVapidDetails(
+    'mailto:admin@muzikax.com',
+    process.env.VAPID_PUBLIC_KEY,
+    process.env.VAPID_PRIVATE_KEY
+  );
+} else {
+  console.warn('VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY not set: push notifications are disabled');
+}
 
 // Subscribe user to push notifications
 const subscribeToPush = async (req, res) => {
@@ -152,7 +151,8 @@ const sendPushNotification = async (userId, notificationData) => {
         ).catch(error => {
           console.error(`Failed to send push to ${subscription.endpoint}:`, error);
           // If subscription is invalid, mark it as inactive
-          if (error.statusCode === 410 || error.statusCode === 404) {
+          // 404/410: gone. 401/403: made with another VAPID key (e.g. before a key rotation)
+          if ([401, 403, 404, 410].includes(error.statusCode)) {
             subscription.active = false;
             subscription.save().catch(err => console.error('Error deactivating subscription:', err));
           }

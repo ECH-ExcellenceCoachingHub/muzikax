@@ -43,6 +43,11 @@ const withdrawalSchema = new mongoose.Schema({
   transactionReference: {
     type: String
   },
+  // Admin who sent the money and marked the withdrawal paid
+  paidBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User'
+  },
   notes: {
     type: String
   }

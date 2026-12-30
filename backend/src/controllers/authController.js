@@ -219,10 +219,13 @@ const login = async (req, res) => {
     }
 };
 exports.login = login;
+const { readRefreshCookie, clearRefreshCookie } = require('../middleware/refreshCookie');
 // Refresh token
 const refreshToken = async (req, res) => {
     try {
-        const { refreshToken } = req.body;
+        // From the body (older clients, browsers that block the cookie) or the httpOnly cookie
+        const refreshToken = (req.body && typeof req.body.refreshToken === 'string' && req.body.refreshToken)
+            || readRefreshCookie(req);
         if (!refreshToken) {
             res.status(401).json({ message: 'No refresh token provided' });
             return;
@@ -230,11 +233,13 @@ const refreshToken = async (req, res) => {
         // Verify refresh token using our utility function
         const decoded = (0, jwt_1.verifyRefreshToken)(refreshToken);
         if (!decoded) {
+            clearRefreshCookie(res);
             res.status(401).json({ message: 'Invalid refresh token' });
             return;
         }
         const user = await User_1.findById(decoded.id);
         if (!user || !(0, jwt_1.isTokenCurrent)(decoded, user)) {
+            clearRefreshCookie(res);
             res.status(401).json({ message: 'Invalid refresh token' });
             return;
         }

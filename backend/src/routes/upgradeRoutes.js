@@ -8,22 +8,15 @@ const router = express.Router();
 
 console.log('SETTING UP UPGRADE ROUTES');
 
-// Add logging to see which routes are being hit
-router.use((_req, _res, next) => {
-  console.log(`Upgrade routes middleware triggered: ${_req.method} ${_req.originalUrl}`);
-  next();
-});
 
 // Simple test route without authentication
 router.get('/test', (_req, res) => {
-  console.log('UPGRADE TEST ROUTE HIT');
   res.json({ message: 'Upgrade routes are working' });
 });
 
 // User route for upgrading to creator (no admin required)
 router.route('/to-creator')
   .put((req, res, next) => {
-    console.log('Upgrade to creator route hit in upgradeRoutes');
     console.log('Request headers:', req.headers);
     
     // Check if authorization header exists

@@ -65,13 +65,29 @@ const paymentSchema = new mongoose.Schema({
   },
   failureReason: {
     type: String
+  },
+  // Card payments: the hosted payment page, so a repeated request can reuse it
+  redirectUrl: {
+    type: String
+  },
+  // Refunds are recorded by an admin after returning the money through ITEC Pay
+  refundedAt: {
+    type: Date
+  },
+  refundedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User'
+  },
+  refundReason: {
+    type: String
   }
 }, {
   timestamps: true
 });
 
 // Index for faster queries
-paymentSchema.index({ trackId: 1, buyerId: 1 });
+paymentSchema.index({ trackId: 1, buyerId: 1, status: 1 });
+paymentSchema.index({ sellerId: 1, status: 1 });
 paymentSchema.index({ momoTransactionId: 1 }, { sparse: true });
 paymentSchema.index({ status: 1 });
 paymentSchema.index({ momoReferenceId: 1 }, { sparse: true });
