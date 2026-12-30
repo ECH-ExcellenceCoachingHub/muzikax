@@ -1,3 +1,4 @@
+// Next.js loads this file for the web build; the Capacitor build uses next.config.capacitor.js.
 import withPWA from "next-pwa";
 
 const pwaConfig = withPWA({
@@ -19,8 +20,10 @@ const nextConfig = {
     images: {
         unoptimized: true
     },
-    // Proxy API requests to backend server (for development only)
+    // Proxy API requests to the local backend, in development only.
+    // In production the app calls NEXT_PUBLIC_API_URL directly.
     async rewrites() {
+        if (process.env.NODE_ENV !== 'development') return [];
         return [
             {
                 source: '/api/:path*',

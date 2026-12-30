@@ -1,3 +1,4 @@
+import { getAccessToken } from '../lib/authTokens';
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
 export interface ArtistEarnings {
@@ -118,7 +119,7 @@ export interface EarningsDashboard {
 
 // Artist: Request a withdrawal
 export const requestWithdrawal = async (amount: number, mobileNumber: string): Promise<WithdrawalResponse> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/withdrawals/request`, {
     method: 'POST',
@@ -142,7 +143,7 @@ export const requestWithdrawal = async (amount: number, mobileNumber: string): P
 
 // Artist: Get earnings and withdrawal history
 export const getArtistEarnings = async (): Promise<ArtistEarnings> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/withdrawals/earnings`, {
     method: 'GET',
@@ -162,7 +163,7 @@ export const getArtistEarnings = async (): Promise<ArtistEarnings> => {
 
 // Admin: Get all withdrawals
 export const getAllWithdrawals = async (status?: string, page: number = 1, limit: number = 20): Promise<AllWithdrawalsResponse> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   let url = `${API_URL}/api/withdrawals?page=${page}&limit=${limit}`;
   if (status) {
@@ -187,7 +188,7 @@ export const getAllWithdrawals = async (status?: string, page: number = 1, limit
 
 // Admin: Approve withdrawal
 export const approveWithdrawal = async (withdrawalId: string, notes?: string): Promise<WithdrawalResponse> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/withdrawals/${withdrawalId}/approve`, {
     method: 'POST',
@@ -208,7 +209,7 @@ export const approveWithdrawal = async (withdrawalId: string, notes?: string): P
 
 // Admin: Reject withdrawal
 export const rejectWithdrawal = async (withdrawalId: string, rejectReason: string): Promise<WithdrawalResponse> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/withdrawals/${withdrawalId}/reject`, {
     method: 'POST',
@@ -229,7 +230,7 @@ export const rejectWithdrawal = async (withdrawalId: string, rejectReason: strin
 
 // Admin: Mark withdrawal as paid
 export const markWithdrawalAsPaid = async (withdrawalId: string, transactionReference?: string): Promise<WithdrawalResponse> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/withdrawals/${withdrawalId}/mark-paid`, {
     method: 'POST',
@@ -250,7 +251,7 @@ export const markWithdrawalAsPaid = async (withdrawalId: string, transactionRefe
 
 // Admin: Get earnings dashboard
 export const getEarningsDashboard = async (): Promise<EarningsDashboard> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/withdrawals/dashboard/earnings`, {
     method: 'GET',

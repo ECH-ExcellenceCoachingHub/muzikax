@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -61,7 +62,7 @@ export default function NotificationsPage() {
     const fetchNotifications = async () => {
       try {
         setLoading(true)
-        const token = localStorage.getItem('accessToken') || localStorage.getItem('token')
+        const token = getAccessToken()
         if (token) {
           notificationService.setToken(token)
           const response = await notificationService.getNotifications(currentPage, 20)
@@ -136,7 +137,7 @@ export default function NotificationsPage() {
 
   const handleMarkAsRead = async (notificationId: string) => {
     try {
-      const token = localStorage.getItem('accessToken') || localStorage.getItem('token')
+      const token = getAccessToken()
       if (token) {
         notificationService.setToken(token)
         await notificationService.markAsRead(notificationId)
@@ -155,7 +156,7 @@ export default function NotificationsPage() {
 
   const handleMarkAllAsRead = async () => {
     try {
-      const token = localStorage.getItem('accessToken') || localStorage.getItem('token')
+      const token = getAccessToken()
       if (token) {
         notificationService.setToken(token)
         await notificationService.markAllAsRead()
@@ -174,7 +175,7 @@ export default function NotificationsPage() {
     if (!confirm('Are you sure you want to delete this notification?')) return
     
     try {
-      const token = localStorage.getItem('accessToken') || localStorage.getItem('token')
+      const token = getAccessToken()
       if (token) {
         notificationService.setToken(token)
         await notificationService.deleteNotification(notificationId)
@@ -194,7 +195,7 @@ export default function NotificationsPage() {
     
     try {
       setReplyLoading(true)
-      const token = localStorage.getItem('accessToken') || localStorage.getItem('token')
+      const token = getAccessToken()
       if (token) {
         notificationService.setToken(token)
         await notificationService.replyToNotification(notificationId, replyMessage)

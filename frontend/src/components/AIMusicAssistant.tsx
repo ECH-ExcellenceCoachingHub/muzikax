@@ -1,4 +1,5 @@
 'use client';
+import { getAccessToken } from '../lib/authTokens';
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useAudioPlayer } from '../contexts/AudioPlayerContext';
@@ -88,7 +89,7 @@ const AIMusicAssistant: React.FC = () => {
 
     try {
       // Send the token when signed in so the assistant can remember the user
-      const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
+      const token = typeof window !== 'undefined' ? getAccessToken() : null;
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/ai/chat`, {
         method: 'POST',
         headers: {

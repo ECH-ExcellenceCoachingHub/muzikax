@@ -1,4 +1,5 @@
 "use client";
+import { getAccessToken } from '../../lib/authTokens';
 
 import React, { useState, useEffect, useRef } from "react";
 import SectionHeader from "./SectionHeader";
@@ -91,7 +92,7 @@ export default function RecentlyPlayed() {
     
     const fetchRecentlyPlayed = async () => {
       try {
-        const token = localStorage.getItem('accessToken');
+        const token = getAccessToken();
         console.log('RecentlyPlayed: Token exists:', !!token);
         
         if (!token) {

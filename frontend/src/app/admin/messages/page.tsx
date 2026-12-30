@@ -1,4 +1,5 @@
 'use client';
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
@@ -49,7 +50,7 @@ export default function AdminMessages() {
 
       const response = await fetch(url, {
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         }
       });
 
@@ -72,7 +73,7 @@ export default function AdminMessages() {
         `${process.env.NEXT_PUBLIC_API_URL}/api/contact-messages/stats`,
         {
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           }
         }
       );
@@ -98,7 +99,7 @@ export default function AdminMessages() {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           },
           body: JSON.stringify({ adminReply: replyText })
         }
@@ -128,7 +129,7 @@ export default function AdminMessages() {
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           },
           body: JSON.stringify({ status: newStatus })
         }
@@ -151,7 +152,7 @@ export default function AdminMessages() {
         {
           method: 'DELETE',
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           }
         }
       );

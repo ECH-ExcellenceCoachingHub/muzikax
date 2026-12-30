@@ -1,4 +1,5 @@
 'use client'
+import { canRefresh, getAccessToken, refreshAccessToken } from '@/lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -74,7 +75,7 @@ export default function FollowingPage() {
       }
 
       // Fetch users that current user is following
-      const token = localStorage.getItem('accessToken') || localStorage.getItem('token')
+      const token = getAccessToken()
       
       if (!token) {
         console.error('No token found')
@@ -96,19 +97,13 @@ export default function FollowingPage() {
       if (response.status === 401) {
         console.error('Unauthorized - Token expired or invalid')
         // Try to refresh token
-        const refreshToken = localStorage.getItem('refreshToken')
+        const refreshToken = canRefresh()
         if (refreshToken) {
           try {
-            const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh-token`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ refreshToken })
-            })
+            const newAccessToken = await refreshAccessToken();
             
-            if (refreshResponse.ok) {
-              const refreshData = await refreshResponse.json()
-              localStorage.setItem('accessToken', refreshData.accessToken)
-              localStorage.setItem('refreshToken', refreshData.refreshToken)
+            if (newAccessToken) {
+              const refreshData = { accessToken: newAccessToken };
               
               // Retry with new token
               const retryResponse = await fetch(`${API_BASE_URL}/api/users/my-following`, {
@@ -128,16 +123,7 @@ export default function FollowingPage() {
                 await fetchFollowingWithUserId(currentUserData._id || currentUserData.id)
               }
             } else {
-              const errorData = await refreshResponse.json()
-              
-              // If 403 with requiresRelogin (artist 2FA), use public endpoint
-              if (refreshResponse.status === 403 && errorData.requiresRelogin) {
-                // This is expected for artist accounts with 2FA - using public endpoint instead
-                await fetchFollowingWithUserId(currentUserData._id || currentUserData.id)
-                return
-              }
-              
-              // For other errors, try direct fetch
+              // Refresh failed (2FA accounts must log in again): use the public endpoint
               await fetchFollowingWithUserId(currentUserData._id || currentUserData.id)
             }
           } catch (refreshError) {

@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken, refreshAccessToken } from '@/lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -6,36 +7,12 @@ import { useAuth } from '../../../contexts/AuthContext'
 import { fetchTrackById } from '../../../services/trackService'
 
 // Helper function to refresh token
-const refreshToken = async (): Promise<string | null> => {
-  try {
-    const refreshToken = localStorage.getItem('refreshToken');
-    if (!refreshToken) {
-      return null;
-    }
-
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ refreshToken })
-    });
-
-    if (response.ok) {
-      const data = await response.json();
-      localStorage.setItem('accessToken', data.accessToken);
-      localStorage.setItem('refreshToken', data.refreshToken);
-      return data.accessToken;
-    }
-  } catch (error) {
-    console.error('Error refreshing token:', error);
-  }
-  return null;
-};
+// Shared refresh (lib/authTokens): one implementation for the whole app
+const refreshToken = (): Promise<string | null> => refreshAccessToken();
 
 // Helper function to make authenticated request with token refresh
 const makeAuthenticatedRequest = async (url: string, options: RequestInit = {}): Promise<Response> => {
-  let accessToken = localStorage.getItem('accessToken');
+  let accessToken = getAccessToken();
   
   if (!accessToken) {
     throw new Error('No access token found');

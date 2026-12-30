@@ -1,46 +1,18 @@
+import { getAccessToken, refreshAccessToken, removeAccessToken, saveLoginTokens } from '@/lib/authTokens';
 // Helper function to refresh token
+// Shared refresh (lib/authTokens); on failure the saved session is cleared
 const refreshToken = async (): Promise<string | null> => {
-  try {
-    const refreshToken = localStorage.getItem('refreshToken');
-    if (!refreshToken) {
-      // Clear user data if no refresh token is available
-      localStorage.removeItem('user');
-      localStorage.removeItem('accessToken');
-      return null;
-    }
-
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ refreshToken })
-    });
-
-    if (response.ok) {
-      const data = await response.json();
-      localStorage.setItem('accessToken', data.accessToken);
-      localStorage.setItem('refreshToken', data.refreshToken);
-      return data.accessToken;
-    } else {
-      // If refresh token is invalid, clear user data and redirect to login
-      localStorage.removeItem('user');
-      localStorage.removeItem('accessToken');
-      localStorage.removeItem('refreshToken');
-    }
-  } catch (error) {
-    console.error('Error refreshing token:', error);
-    // Clear user data on refresh error
+  const token = await refreshAccessToken();
+  if (!token) {
     localStorage.removeItem('user');
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
+    removeAccessToken();
   }
-  return null;
+  return token;
 };
 
 // Helper function to make authenticated request with token refresh
 const makeAuthenticatedRequest = async (url: string, options: RequestInit = {}): Promise<Response> => {
-  let accessToken = localStorage.getItem('accessToken');
+  let accessToken = getAccessToken();
   
   if (!accessToken) {
     // Instead of throwing an error, return a response object with status 401
@@ -273,6 +245,8 @@ export const updateUserProfile = async (profileData: any): Promise<any> => {
     }
 
     const data = await response.json();
+    // A password change invalidates the old tokens and returns new ones: keep them
+    saveLoginTokens(data);
     return data;
   } catch (error) {
     console.error('Error updating profile:', error);
@@ -510,7 +484,7 @@ export const getCreatorTracks = async (): Promise<any[]> => {
  */
 export const getPublicPlaylist = async (playlistId: string): Promise<any | null> => {
   try {
-    const accessToken = localStorage.getItem('accessToken');
+    const accessToken = getAccessToken();
     const headers: HeadersInit = {
       'Content-Type': 'application/json',
     };

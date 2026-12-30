@@ -1,3 +1,4 @@
+import { getAccessToken } from '../lib/authTokens';
 class PushNotificationService {
   constructor() {
     this.isSupported = 'serviceWorker' in navigator && 'PushManager' in window;
@@ -51,6 +52,21 @@ class PushNotificationService {
       // Convert VAPID key from base64 URL to Uint8Array
       const applicationServerKey = this.urlBase64ToUint8Array(vapidPublicKey);
 
+      // A subscription made with an older VAPID key can no longer receive pushes,
+      // and subscribe() with a new key throws while it exists: replace it.
+      const existing = await this.registration.pushManager.getSubscription();
+      if (existing) {
+        const oldKey = existing.options && existing.options.applicationServerKey;
+        const sameKey = oldKey &&
+          new Uint8Array(oldKey).length === applicationServerKey.length &&
+          new Uint8Array(oldKey).every((b, i) => b === applicationServerKey[i]);
+        if (sameKey) {
+          this.subscription = existing;
+          return existing;
+        }
+        await existing.unsubscribe();
+      }
+
       this.subscription = await this.registration.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: applicationServerKey
@@ -71,7 +87,7 @@ class PushNotificationService {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         },
         body: JSON.stringify({
           subscription: subscription.toJSON()
@@ -108,7 +124,7 @@ class PushNotificationService {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           },
           body: JSON.stringify({
             endpoint: this.subscription.endpoint
@@ -209,7 +225,7 @@ class PushNotificationService {
     try {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}/api/push-notifications/subscriptions`, {
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         }
       });
 

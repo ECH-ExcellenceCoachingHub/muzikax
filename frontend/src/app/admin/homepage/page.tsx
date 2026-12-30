@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../../contexts/AuthContext'
@@ -84,7 +85,7 @@ export default function HomepageManagement() {
       setLoading(true)
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/homepage`, {
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         }
       })
       
@@ -108,7 +109,7 @@ export default function HomepageManagement() {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         },
         body: JSON.stringify(content)
       })
@@ -149,7 +150,7 @@ export default function HomepageManagement() {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         },
         body: JSON.stringify({
           slideIds: reorderedSlides.map(slide => slide.id)
@@ -173,7 +174,7 @@ export default function HomepageManagement() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         },
         body: JSON.stringify(newSlide)
       })
@@ -207,7 +208,7 @@ export default function HomepageManagement() {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         },
         body: JSON.stringify(updates)
       })
@@ -233,7 +234,7 @@ export default function HomepageManagement() {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/homepage/slides/${slideId}`, {
         method: 'DELETE',
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         }
       })
       

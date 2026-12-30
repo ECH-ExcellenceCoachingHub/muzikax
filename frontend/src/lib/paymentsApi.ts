@@ -1,8 +1,7 @@
-// Client for the MuzikaX payments API (ITEC Pay).
-// Calls must go to the backend (NEXT_PUBLIC_API_URL): a relative /api/... URL hits the
-// Next.js site in production and returns an HTML 404 page.
+// Client for the MuzikaX payments API (ITEC Pay). Requests go through the shared apiClient.
+import { apiJson, ApiError, type ApiFetchOptions } from './apiClient'
 
-export const API_BASE = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, '')
+export { API_BASE } from './apiClient'
 
 export type PaymentMethod = 'mtn' | 'airtel' | 'card'
 export type PaymentState = 'pending' | 'completed' | 'failed' | 'refunded'
@@ -25,63 +24,23 @@ export interface InitiatePaymentResponse {
   status: 'pending'
   message: string
   alreadyPurchased?: boolean
+  // true when an earlier payment for this track was still waiting and is reused
+  reused?: boolean
   downloadLink?: string | null
 }
 
 export const PENDING_PAYMENT_KEY = 'muzikax_pending_payment'
 
-async function readJson<T>(response: Response): Promise<T> {
-  const type = response.headers.get('content-type') || ''
-  if (!type.includes('application/json')) {
-    throw new Error(
-      response.status === 404
-        ? 'Payment service could not be reached. Please try again later.'
-        : `Payment service error (${response.status}). Please try again.`
-    )
-  }
-  const data = await response.json()
-  if (!response.ok) throw new Error(data?.message || 'Something went wrong. Please try again.')
-  return data as T
-}
-
-async function refreshAccessToken(): Promise<string | null> {
-  const refreshToken = localStorage.getItem('refreshToken')
-  if (!refreshToken) return null
-  const res = await fetch(`${API_BASE}/api/auth/refresh-token`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ refreshToken })
-  })
-  if (!res.ok) return null
-  const data = await res.json()
-  localStorage.setItem('accessToken', data.accessToken)
-  if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken)
-  return data.accessToken
-}
-
-async function authFetch(path: string, init: RequestInit = {}): Promise<Response> {
-  const send = (token: string | null) =>
-    fetch(`${API_BASE}${path}`, {
-      ...init,
-      credentials: 'include',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        ...(init.headers || {})
-      }
-    })
-
-  let response = await send(localStorage.getItem('accessToken'))
-  if (response.status === 401) {
-    const token = await refreshAccessToken()
-    if (!token) {
-      const err = new Error('Please sign in to buy this beat.')
-      ;(err as Error & { needsLogin?: boolean }).needsLogin = true
-      throw err
+// Errors from apiClient carry needsLogin; give the buyer a payment-specific message
+async function call<T>(path: string, init: ApiFetchOptions = {}): Promise<T> {
+  try {
+    return await apiJson<T>(path, init)
+  } catch (error) {
+    if (error instanceof ApiError && error.needsLogin) {
+      throw new ApiError('Please sign in to buy this beat.', 401, true)
     }
-    response = await send(token)
+    throw error
   }
-  return response
 }
 
 export async function initiatePayment(body: {
@@ -90,17 +49,16 @@ export async function initiatePayment(body: {
   phoneNumber?: string
   email?: string
 }): Promise<InitiatePaymentResponse> {
-  const res = await authFetch('/api/payments/request', { method: 'POST', body: JSON.stringify(body) })
-  return readJson<InitiatePaymentResponse>(res)
+  return call<InitiatePaymentResponse>('/api/payments/request', { method: 'POST', body: JSON.stringify(body) })
 }
 
 export async function getPaymentStatus(orderId: string): Promise<PaymentStatusResponse> {
-  const res = await authFetch(`/api/payments/status/${encodeURIComponent(orderId)}`)
-  return readJson<PaymentStatusResponse>(res)
+  return call<PaymentStatusResponse>(`/api/payments/status/${encodeURIComponent(orderId)}`)
 }
 
 export async function hasPurchased(trackId: string): Promise<boolean> {
-  const res = await authFetch(`/api/payments/history?trackId=${encodeURIComponent(trackId)}&status=completed`)
-  const data = await readJson<{ payments?: unknown[] }>(res)
+  const data = await call<{ payments?: unknown[] }>(
+    `/api/payments/history?trackId=${encodeURIComponent(trackId)}&status=completed`
+  )
   return Array.isArray(data.payments) && data.payments.length > 0
 }

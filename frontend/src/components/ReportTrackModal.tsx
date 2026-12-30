@@ -1,4 +1,5 @@
 'use client';
+import { getAccessToken } from '../lib/authTokens';
 
 import { useState } from 'react';
 
@@ -26,7 +27,7 @@ export default function ReportTrackModal({ trackId, isOpen, onClose }: ReportTra
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`,
+          'Authorization': `Bearer ${getAccessToken()}`,
         },
         body: JSON.stringify({
           trackId,

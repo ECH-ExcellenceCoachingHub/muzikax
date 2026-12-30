@@ -1,3 +1,4 @@
+import { getAccessToken } from '../lib/authTokens';
 export const getSignedUrl = async (fileName: string, fileType: string, accessToken: string) => {
   const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/upload/signed-url`, {
     method: 'POST',
@@ -90,7 +91,7 @@ export const uploadToCloudFront = async (file: File, onProgress?: (progress: num
   const formData = new FormData();
   formData.append('file', file);
   // The endpoint requires login
-  const accessToken = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
+  const accessToken = typeof window !== 'undefined' ? getAccessToken() : null;
 
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();

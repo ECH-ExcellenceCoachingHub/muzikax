@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../lib/authTokens';
 
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
@@ -138,7 +139,7 @@ export default function Navbar() {
     if (isAuthenticated) {
       const fetchUnreadCount = async () => {
         try {
-           const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
+           const token = getAccessToken();
           if (token) {
             notificationService.setToken(token);
             const response = await notificationService.getUnreadCount();

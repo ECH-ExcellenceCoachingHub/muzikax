@@ -1,54 +1,17 @@
-// Using environment variable for API base URL
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+import { apiFetch } from '../lib/apiClient';
 
 // Community Post Services
 export const communityPostService = {
   // Create a new community post
   createPost: async (postData) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/posts`, {
+    const response = await apiFetch(`/api/community/posts`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       },
       body: JSON.stringify(postData)
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/posts`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              },
-              body: JSON.stringify(postData)
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to create post');
@@ -60,44 +23,9 @@ export const communityPostService = {
   // Get all community posts
   getPosts: async (filters = {}) => {
     const params = new URLSearchParams(filters);
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
     
-    let response = await fetch(`${API_BASE_URL}/api/community/posts?${params}`, {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/posts?${params}`, {
-              headers: {
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+    const response = await apiFetch(`/api/community/posts?${params}`);
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to fetch posts');
@@ -109,7 +37,7 @@ export const communityPostService = {
   // Get trending posts
   getTrendingPosts: async (period = 'week', limit = 10) => {
     // This is a public endpoint, no token needed
-    const response = await fetch(`${API_BASE_URL}/api/community/posts/trending?period=${period}&limit=${limit}`);
+    const response = await apiFetch(`/api/community/posts/trending?period=${period}&limit=${limit}`);
 
     if (!response.ok) {
       const error = await response.json();
@@ -121,44 +49,8 @@ export const communityPostService = {
 
   // Get post by ID
   getPostById: async (postId) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}`, {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}`, {
-              headers: {
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+    const response = await apiFetch(`/api/community/posts/${postId}`);
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to fetch post');
@@ -169,48 +61,13 @@ export const communityPostService = {
 
   // Like/unlike a post
   likePost: async (postId) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}/like`, {
+    const response = await apiFetch(`/api/community/posts/${postId}/like`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       }
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}/like`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to like post');
@@ -221,48 +78,13 @@ export const communityPostService = {
 
   // Share a post
   sharePost: async (postId) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}/share`, {
+    const response = await apiFetch(`/api/community/posts/${postId}/share`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       }
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}/share`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to share post');
@@ -273,48 +95,13 @@ export const communityPostService = {
 
   // View a post
   viewPost: async (postId) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}/view`, {
+    const response = await apiFetch(`/api/community/posts/${postId}/view`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       }
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}/view`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to view post');
@@ -325,50 +112,14 @@ export const communityPostService = {
 
   // Create a poll for a post
   createPoll: async (postId, pollOptions, pollEndsAt) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}/poll`, {
+    const response = await apiFetch(`/api/community/posts/${postId}/poll`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       },
       body: JSON.stringify({ pollOptions, pollEndsAt })
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}/poll`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              },
-              body: JSON.stringify({ pollOptions, pollEndsAt })
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to create poll');
@@ -379,50 +130,14 @@ export const communityPostService = {
 
   // Vote in a poll
   voteInPoll: async (postId, optionIndex) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}/vote`, {
+    const response = await apiFetch(`/api/community/posts/${postId}/vote`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       },
       body: JSON.stringify({ optionIndex })
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/posts/${postId}/vote`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              },
-              body: JSON.stringify({ optionIndex })
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to vote in poll');
@@ -436,50 +151,14 @@ export const communityPostService = {
 export const communityCommentService = {
   // Add a comment to a community post
   addComment: async (postId, text, parentId = null) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/comments`, {
+    const response = await apiFetch(`/api/community/comments`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       },
       body: JSON.stringify({ postId, text, parentId })
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/comments`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              },
-              body: JSON.stringify({ postId, text, parentId })
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to add comment');
@@ -498,45 +177,9 @@ export const communityCommentService = {
       sortOrder,
       includeReplies
     });
-    
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/comments/post/${postId}?${params}`, {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/comments/post/${postId}?${params}`, {
-              headers: {
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
+    const response = await apiFetch(`/api/community/comments/post/${postId}?${params}`);
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to fetch comments');
@@ -547,48 +190,13 @@ export const communityCommentService = {
 
   // Like/unlike a comment
   likeComment: async (commentId) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/comments/${commentId}/like`, {
+    const response = await apiFetch(`/api/community/comments/${commentId}/like`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       }
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/comments/${commentId}/like`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to like comment');
@@ -599,50 +207,14 @@ export const communityCommentService = {
 
   // Report a comment
   reportComment: async (commentId, reason) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/comments/${commentId}/report`, {
+    const response = await apiFetch(`/api/community/comments/${commentId}/report`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       },
       body: JSON.stringify({ reason })
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/comments/${commentId}/report`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              },
-              body: JSON.stringify({ reason })
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to report comment');
@@ -653,46 +225,10 @@ export const communityCommentService = {
 
   // Delete a comment
   deleteComment: async (commentId) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/comments/${commentId}`, {
+    const response = await apiFetch(`/api/community/comments/${commentId}`, {
       method: 'DELETE',
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/comments/${commentId}`, {
-              method: 'DELETE',
-              headers: {
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to delete comment');
@@ -706,50 +242,14 @@ export const communityCommentService = {
 export const circleService = {
   // Create a new circle
   createCircle: async (circleData) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/circles`, {
+    const response = await apiFetch(`/api/community/circles`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       },
       body: JSON.stringify(circleData)
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/circles`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              },
-              body: JSON.stringify(circleData)
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to create circle');
@@ -762,7 +262,7 @@ export const circleService = {
   getCircles: async (filters = {}) => {
     const params = new URLSearchParams(filters);
     // This is a public endpoint, no token needed
-    const response = await fetch(`${API_BASE_URL}/api/community/circles?${params}`);
+    const response = await apiFetch(`/api/community/circles?${params}`);
 
     if (!response.ok) {
       const error = await response.json();
@@ -774,44 +274,8 @@ export const circleService = {
 
   // Get circle by ID
   getCircleById: async (circleId) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/circles/${circleId}`, {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/circles/${circleId}`, {
-              headers: {
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+    const response = await apiFetch(`/api/community/circles/${circleId}`);
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to fetch circle');
@@ -829,45 +293,9 @@ export const circleService = {
       sortBy,
       sortOrder
     });
-    
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/circles/${circleId}/posts?${params}`, {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/circles/${circleId}/posts?${params}`, {
-              headers: {
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
+    const response = await apiFetch(`/api/community/circles/${circleId}/posts?${params}`);
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to fetch circle posts');
@@ -878,48 +306,13 @@ export const circleService = {
 
   // Join a circle
   joinCircle: async (circleId) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/circles/${circleId}/join`, {
+    const response = await apiFetch(`/api/community/circles/${circleId}/join`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       }
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/circles/${circleId}/join`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to join circle');
@@ -930,48 +323,13 @@ export const circleService = {
 
   // Leave a circle
   leaveCircle: async (circleId) => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token');
-    
-    let response = await fetch(`${API_BASE_URL}/api/community/circles/${circleId}/leave`, {
+    const response = await apiFetch(`/api/community/circles/${circleId}/leave`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
       }
     });
-    
-    // If the response is 401 (Unauthorized), try to refresh the token
-    if (response.status === 401) {
-      try {
-        const refreshToken = localStorage.getItem('refreshToken');
-        if (refreshToken) {
-          const refreshResponse = await fetch(`${API_BASE_URL}/api/auth/refresh`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken }),
-          });
-          
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            
-            // Retry the original request with the new token
-            response = await fetch(`${API_BASE_URL}/api/community/circles/${circleId}/leave`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${refreshData.accessToken}`
-              }
-            });
-          }
-        }
-      } catch (refreshError) {
-        console.error('Token refresh failed:', refreshError);
-      }
-    }
-    
+
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.message || 'Failed to leave circle');
@@ -985,11 +343,10 @@ export const circleService = {
 export const challengeService = {
   // Create a new challenge
   createChallenge: async (challengeData) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/challenges`, {
+    const response = await apiFetch(`/api/community/challenges`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('token')}`
       },
       body: JSON.stringify(challengeData)
     });
@@ -1005,7 +362,7 @@ export const challengeService = {
   // Get all challenges
   getChallenges: async (filters = {}) => {
     const params = new URLSearchParams(filters);
-    const response = await fetch(`${API_BASE_URL}/api/community/challenges?${params}`);
+    const response = await apiFetch(`/api/community/challenges?${params}`);
 
     if (!response.ok) {
       const error = await response.json();
@@ -1017,7 +374,7 @@ export const challengeService = {
 
   // Get trending challenges
   getTrendingChallenges: async (period = 'month', limit = 10) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/challenges/trending?period=${period}&limit=${limit}`);
+    const response = await apiFetch(`/api/community/challenges/trending?period=${period}&limit=${limit}`);
 
     if (!response.ok) {
       const error = await response.json();
@@ -1029,7 +386,7 @@ export const challengeService = {
 
   // Get challenge by ID
   getChallengeById: async (challengeId) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/challenges/${challengeId}`);
+    const response = await apiFetch(`/api/community/challenges/${challengeId}`);
 
     if (!response.ok) {
       const error = await response.json();
@@ -1047,7 +404,7 @@ export const challengeService = {
       sortOrder
     });
     
-    const response = await fetch(`${API_BASE_URL}/api/community/challenges/${challengeId}/participants?${params}`);
+    const response = await apiFetch(`/api/community/challenges/${challengeId}/participants?${params}`);
 
     if (!response.ok) {
       const error = await response.json();
@@ -1059,11 +416,10 @@ export const challengeService = {
 
   // Participate in a challenge
   participateInChallenge: async (challengeId, submission) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/challenges/${challengeId}/participate`, {
+    const response = await apiFetch(`/api/community/challenges/${challengeId}/participate`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('token')}`
       },
       body: JSON.stringify({ submission })
     });
@@ -1078,11 +434,10 @@ export const challengeService = {
 
   // Vote in a challenge
   voteInChallenge: async (challengeId, participantId) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/challenges/${challengeId}/vote`, {
+    const response = await apiFetch(`/api/community/challenges/${challengeId}/vote`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('token')}`
       },
       body: JSON.stringify({ participantId })
     });
@@ -1100,11 +455,10 @@ export const challengeService = {
 export const liveRoomService = {
   // Create a new live room
   createLiveRoom: async (roomData) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/liverooms`, {
+    const response = await apiFetch(`/api/community/liverooms`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('token')}`
       },
       body: JSON.stringify(roomData)
     });
@@ -1120,7 +474,7 @@ export const liveRoomService = {
   // Get all live rooms
   getLiveRooms: async (filters = {}) => {
     const params = new URLSearchParams(filters);
-    const response = await fetch(`${API_BASE_URL}/api/community/liverooms?${params}`);
+    const response = await apiFetch(`/api/community/liverooms?${params}`);
 
     if (!response.ok) {
       const error = await response.json();
@@ -1132,11 +486,7 @@ export const liveRoomService = {
 
   // Get live room by ID
   getLiveRoomById: async (roomId) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/liverooms/${roomId}`, {
-      headers: {
-        'Authorization': `Bearer ${localStorage.getItem('token')}`
-      }
-    });
+    const response = await apiFetch(`/api/community/liverooms/${roomId}`);
 
     if (!response.ok) {
       const error = await response.json();
@@ -1156,7 +506,7 @@ export const liveRoomService = {
       sortOrder
     });
     
-    const response = await fetch(`${API_BASE_URL}/api/community/liverooms/host/${userId}?${params}`);
+    const response = await apiFetch(`/api/community/liverooms/host/${userId}?${params}`);
 
     if (!response.ok) {
       const error = await response.json();
@@ -1168,11 +518,10 @@ export const liveRoomService = {
 
   // Join a live room
   joinLiveRoom: async (roomId) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/liverooms/${roomId}/join`, {
+    const response = await apiFetch(`/api/community/liverooms/${roomId}/join`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('token')}`
       }
     });
 
@@ -1186,11 +535,10 @@ export const liveRoomService = {
 
   // Leave a live room
   leaveLiveRoom: async (roomId) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/liverooms/${roomId}/leave`, {
+    const response = await apiFetch(`/api/community/liverooms/${roomId}/leave`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('token')}`
       }
     });
 
@@ -1204,11 +552,10 @@ export const liveRoomService = {
 
   // Start a live room
   startLiveRoom: async (roomId) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/liverooms/${roomId}/start`, {
+    const response = await apiFetch(`/api/community/liverooms/${roomId}/start`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('token')}`
       }
     });
 
@@ -1222,11 +569,10 @@ export const liveRoomService = {
 
   // End a live room
   endLiveRoom: async (roomId) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/liverooms/${roomId}/end`, {
+    const response = await apiFetch(`/api/community/liverooms/${roomId}/end`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('token')}`
       }
     });
 
@@ -1240,11 +586,10 @@ export const liveRoomService = {
 
   // Send chat message in live room
   sendChatMessage: async (roomId, text) => {
-    const response = await fetch(`${API_BASE_URL}/api/community/liverooms/${roomId}/chat`, {
+    const response = await apiFetch(`/api/community/liverooms/${roomId}/chat`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${localStorage.getItem('token')}`
       },
       body: JSON.stringify({ text })
     });

@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../../contexts/AuthContext'
@@ -111,32 +112,32 @@ export default function AnalyticsPage() {
       const [platformStatsResponse, userStatsResponse, contentStatsResponse, analyticsResponse, geographicResponse, playHistoryResponse] = await Promise.all([
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/platform-stats`, {
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           }
         }),
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/user-stats`, {
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           }
         }),
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/content-stats`, {
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           }
         }),
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/analytics?range=${range}`, {
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           }
         }),
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/geographic-distribution`, {
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           }
         }),
         fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/play-history?days=${RANGE_DAYS[range] || 30}`, {
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           }
         })
       ]);

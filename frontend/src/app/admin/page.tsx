@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../lib/authTokens';
 
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -136,7 +137,7 @@ export default function AdminDashboard() {
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/api/admin/analytics?range=${selected}`,
-        { headers: { Authorization: `Bearer ${localStorage.getItem('accessToken')}` } }
+        { headers: { Authorization: `Bearer ${getAccessToken()}` } }
       )
       if (!response.ok) throw new Error(`Request failed (${response.status})`)
       setAnalytics(await response.json())

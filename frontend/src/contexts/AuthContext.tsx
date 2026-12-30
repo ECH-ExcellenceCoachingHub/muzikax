@@ -1,4 +1,5 @@
 'use client'
+import { canRefresh, clearAuthTokens, getAccessToken, refreshAccessToken } from '@/lib/authTokens';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
 import { updateUserProfile, updateUserWhatsAppContact, getUserWhatsAppContact } from '@/services/userService'
@@ -41,7 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Check if we're in the browser before accessing localStorage
     if (typeof window !== 'undefined') {
       const storedUser = localStorage.getItem('user')
-      const accessToken = localStorage.getItem('accessToken')
+      const accessToken = getAccessToken()
       console.log('AuthProvider - storedUser:', storedUser);
       console.log('AuthProvider - accessToken exists:', !!accessToken);
       
@@ -119,7 +120,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     
     try {
-      const accessToken = localStorage.getItem('accessToken');
+      const accessToken = getAccessToken();
       
       if (!accessToken) {
         console.error('No access token found');
@@ -145,8 +146,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           
           // Clear invalid tokens from localStorage
           if (typeof window !== 'undefined') {
-            localStorage.removeItem('accessToken');
-            localStorage.removeItem('refreshToken');
+            clearAuthTokens();
             localStorage.removeItem('user');
           }
           
@@ -162,20 +162,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
         
         // For other errors, try token refresh
-        const refreshToken = localStorage.getItem('refreshToken');
+        const refreshToken = canRefresh();
         if (refreshToken) {
-          const refreshResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken })
-          });
+          const newAccessToken = await refreshAccessToken();
           
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            localStorage.setItem('refreshToken', refreshData.refreshToken);
+          if (newAccessToken) {
+            const refreshData = { accessToken: newAccessToken };
             
             // Retry the profile request with new token
             const retryResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/me`, {
@@ -259,8 +251,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Check if we're in the browser before accessing localStorage
     if (typeof window !== 'undefined') {
       localStorage.removeItem('user');
-      localStorage.removeItem('accessToken');
-      localStorage.removeItem('refreshToken');
+      clearAuthTokens();
       // Redirect to login page
       window.location.href = '/login';
     }
@@ -281,7 +272,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       console.log('Attempting to upgrade to creator:', { creatorType });
       
-      let accessToken = localStorage.getItem('accessToken');
+      let accessToken = getAccessToken();
       
       if (!accessToken) {
         console.error('No access token found');
@@ -304,20 +295,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (response.status === 401) {
         console.log('Token might be expired, attempting to refresh...');
         
-        const refreshToken = localStorage.getItem('refreshToken');
+        const refreshToken = canRefresh();
         if (refreshToken) {
-          const refreshResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ refreshToken })
-          });
+          const newAccessToken = await refreshAccessToken();
           
-          if (refreshResponse.ok) {
-            const refreshData = await refreshResponse.json();
-            localStorage.setItem('accessToken', refreshData.accessToken);
-            localStorage.setItem('refreshToken', refreshData.refreshToken);
+          if (newAccessToken) {
+            const refreshData = { accessToken: newAccessToken };
             
             accessToken = refreshData.accessToken;
             response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/upgrade/to-creator`, {
@@ -383,7 +366,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!updatedUser) {
         console.error('Failed to update profile on backend');
         // Check if it's an authentication issue
-        const accessToken = localStorage.getItem('accessToken');
+        const accessToken = getAccessToken();
         if (!accessToken) {
           logout();
         }

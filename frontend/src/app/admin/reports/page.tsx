@@ -1,4 +1,5 @@
 'use client';
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '../../../contexts/AuthContext';
@@ -53,7 +54,7 @@ export default function AdminReportsPage() {
   const fetchReports = async () => {
     try {
       setLoading(true);
-      const token = localStorage.getItem('accessToken');
+      const token = getAccessToken();
       
       const queryParams = new URLSearchParams({
         page: filters.page.toString(),
@@ -99,7 +100,7 @@ export default function AdminReportsPage() {
 
   const handleStatusUpdate = async (reportId: string, newStatus: string, adminNotes: string) => {
     try {
-      const token = localStorage.getItem('accessToken');
+      const token = getAccessToken();
       
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_URL}/api/reports/${reportId}`,

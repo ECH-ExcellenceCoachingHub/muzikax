@@ -1,3 +1,4 @@
+import { getAccessToken } from '../lib/authTokens';
 /**
  * Service for creating and managing premade playlists
  */
@@ -334,7 +335,7 @@ export const savePremadePlaylistToUser = async (
   tracks: ITrack[]
 ): Promise<boolean> => {
   try {
-    const accessToken = localStorage.getItem('accessToken');
+    const accessToken = getAccessToken();
     if (!accessToken) {
       throw new Error('User not authenticated');
     }
@@ -368,7 +369,7 @@ export const savePremadePlaylistToUser = async (
  */
 export const getUserPremadePlaylists = async (): Promise<PremadePlaylist[]> => {
   try {
-    const accessToken = localStorage.getItem('accessToken');
+    const accessToken = getAccessToken();
     if (!accessToken) {
       throw new Error('User not authenticated');
     }

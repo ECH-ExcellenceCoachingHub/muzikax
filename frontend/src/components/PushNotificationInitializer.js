@@ -1,4 +1,5 @@
 'use client';
+import { getAccessToken } from '../lib/authTokens';
 
 import { useEffect } from 'react';
 import pushNotificationService from '../services/pushNotificationService';
@@ -24,7 +25,7 @@ const PushNotificationInitializer = () => {
     };
 
     // Only initialize if we're in a browser environment and user is logged in
-    if (typeof window !== 'undefined' && localStorage.getItem('accessToken')) {
+    if (typeof window !== 'undefined' && getAccessToken()) {
       initializePushNotifications();
     }
   }, []);

@@ -1,3 +1,4 @@
+import { getAccessToken } from '../lib/authTokens';
 // Monetization Service
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
@@ -54,7 +55,7 @@ interface PayoutRequest {
 
 // Apply for monetization
 export const applyForMonetization = async (): Promise<any> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/monetization/apply`, {
     method: 'POST',
@@ -74,7 +75,7 @@ export const applyForMonetization = async (): Promise<any> => {
 
 // Check monetization status
 export const getMonetizationStatus = async (): Promise<MonetizationStatus> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/monetization/status`, {
     method: 'GET',
@@ -94,7 +95,7 @@ export const getMonetizationStatus = async (): Promise<MonetizationStatus> => {
 
 // Request payout
 export const requestPayout = async (payoutData: PayoutRequest): Promise<any> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/monetization/payout`, {
     method: 'POST',
@@ -115,7 +116,7 @@ export const requestPayout = async (payoutData: PayoutRequest): Promise<any> => 
 
 // Get earnings report
 export const getEarningsReport = async (startDate?: string, endDate?: string): Promise<EarningsReport> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   let url = `${API_URL}/api/monetization/report`;
   if (startDate || endDate) {
@@ -182,7 +183,7 @@ export const getAllMonetizationRecords = async (page: number = 1, limit: number 
   pages: number;
   total: number;
 }> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   let url = `${API_URL}/api/monetization/admin/all?page=${page}&limit=${limit}`;
   if (status) {
@@ -207,7 +208,7 @@ export const getAllMonetizationRecords = async (page: number = 1, limit: number 
 
 // Get pending applications (admin)
 export const getPendingApplications = async (): Promise<{ records: MonetizationRecord[] }> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/monetization/admin/pending`, {
     method: 'GET',
@@ -227,7 +228,7 @@ export const getPendingApplications = async (): Promise<{ records: MonetizationR
 
 // Approve monetization (admin)
 export const approveMonetization = async (id: string, earningsRate: number = 1.00, platformCommission: number = 20, adminNotes?: string): Promise<any> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/monetization/admin/approve/${id}`, {
     method: 'PUT',
@@ -252,7 +253,7 @@ export const approveMonetization = async (id: string, earningsRate: number = 1.0
 
 // Reject monetization (admin)
 export const rejectMonetization = async (id: string, rejectionReason: string, adminNotes?: string): Promise<any> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/monetization/admin/reject/${id}`, {
     method: 'PUT',
@@ -276,7 +277,7 @@ export const rejectMonetization = async (id: string, rejectionReason: string, ad
 
 // Process payout (admin)
 export const processPayout = async (id: string, payoutId: string, status: 'processed' | 'failed', reference?: string): Promise<any> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/monetization/admin/payout/${id}/${payoutId}`, {
     method: 'PUT',
@@ -300,7 +301,7 @@ export const processPayout = async (id: string, payoutId: string, status: 'proce
 
 // Update earnings rate (admin)
 export const updateEarningsRate = async (id: string, earningsRate?: number, platformCommission?: number, adminNotes?: string): Promise<any> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   const response = await fetch(`${API_URL}/api/monetization/admin/earnings/${id}`, {
     method: 'PUT',

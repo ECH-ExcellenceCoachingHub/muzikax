@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../../contexts/AuthContext'
@@ -82,7 +83,7 @@ export default function AdminPlaylistMaker() {
         `${process.env.NEXT_PUBLIC_API_URL}/api/admin/playlists/search-tracks?${queryParams}`,
         {
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+            'Authorization': `Bearer ${getAccessToken()}`
           }
         }
       )
@@ -183,7 +184,7 @@ export default function AdminPlaylistMaker() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         },
         body: JSON.stringify({
           name: playlistName.trim(),

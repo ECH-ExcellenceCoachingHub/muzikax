@@ -1,4 +1,5 @@
 'use client'
+import { clearAuthTokens, getAccessToken } from '../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -11,7 +12,7 @@ export default function SettingsPage() {
   const [showLogoutModal, setShowLogoutModal] = useState(false)
 
   const handleLogout = async () => {
-    const token = localStorage.getItem('accessToken') || localStorage.getItem('token')
+    const token = getAccessToken()
     if (token) {
       await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/logout`, {
         method: 'POST',
@@ -20,8 +21,7 @@ export default function SettingsPage() {
         },
       })
     }
-    localStorage.removeItem('accessToken')
-    localStorage.removeItem('token')
+    clearAuthTokens()
     localStorage.removeItem('user')
     router.push('/')
     window.location.reload()

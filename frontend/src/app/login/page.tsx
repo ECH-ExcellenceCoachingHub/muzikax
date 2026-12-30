@@ -1,4 +1,5 @@
 'use client'
+import { setAccessToken, setRefreshToken } from '../../lib/authTokens';
 
 import { useState, useEffect, Suspense } from 'react'
 import Link from 'next/link'
@@ -129,8 +130,8 @@ function LoginContent() {
         const userData = await res.json();
         
         // Store access token and refresh token in localStorage
-        localStorage.setItem('accessToken', userData.accessToken);
-        localStorage.setItem('refreshToken', userData.refreshToken);
+        setAccessToken(userData.accessToken);
+        setRefreshToken(userData.refreshToken);
         
         // Log in the user with actual data from API
         login({
@@ -228,8 +229,8 @@ function LoginContent() {
     
       // For non-artists, complete login normally
       // Store access token and refresh token in localStorage
-      localStorage.setItem('accessToken', userData.accessToken)
-      localStorage.setItem('refreshToken', userData.refreshToken)
+      setAccessToken(userData.accessToken)
+      setRefreshToken(userData.refreshToken)
       
       // Log in the user with actual data from API
       login({
@@ -303,8 +304,8 @@ function LoginContent() {
       const userData = await response.json()
       
       // Store access token and refresh token in localStorage
-      localStorage.setItem('accessToken', userData.accessToken)
-      localStorage.setItem('refreshToken', userData.refreshToken)
+      setAccessToken(userData.accessToken)
+      setRefreshToken(userData.refreshToken)
     
       // Log in the user with actual data from API
       login({
@@ -365,8 +366,8 @@ function LoginContent() {
       const userData = await response.json()
       
       // Store tokens
-      localStorage.setItem('accessToken', userData.accessToken)
-      localStorage.setItem('refreshToken', userData.refreshToken)
+      setAccessToken(userData.accessToken)
+      setRefreshToken(userData.refreshToken)
       
       // Complete login
       login({

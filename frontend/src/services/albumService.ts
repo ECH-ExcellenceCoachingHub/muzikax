@@ -1,3 +1,4 @@
+import { getAccessToken } from '../lib/authTokens';
 // Define Album interface based on backend structure
 interface Album {
   _id: string;
@@ -49,7 +50,7 @@ export const createAlbum = async (albumData: {
   coverURL: string;
   trackIds: string[];
 }): Promise<Album> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   if (!token) {
     throw new Error('No authentication token found');
@@ -108,7 +109,7 @@ export const getAlbumsByCreator = async (creatorId: string): Promise<Album[]> =>
 
 // Update album
 export const updateAlbum = async (id: string, albumData: Partial<Album>): Promise<Album> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   if (!token) {
     throw new Error('No authentication token found');
@@ -133,7 +134,7 @@ export const updateAlbum = async (id: string, albumData: Partial<Album>): Promis
 
 // Delete album
 export const deleteAlbum = async (id: string): Promise<void> => {
-  const token = localStorage.getItem('accessToken');
+  const token = getAccessToken();
   
   if (!token) {
     throw new Error('No authentication token found');

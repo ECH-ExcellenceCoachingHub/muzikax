@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../lib/authTokens';
 
 import { useState, useEffect, useRef, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -526,7 +527,7 @@ function PlaylistsContent() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         },
         body: JSON.stringify({
           name: newPlaylistName,

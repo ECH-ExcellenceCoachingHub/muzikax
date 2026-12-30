@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -93,7 +94,7 @@ export default function LibraryPage() {
       try {
         setLoading(true)
         
-        const token = localStorage.getItem('accessToken') || localStorage.getItem('token')
+        const token = getAccessToken()
         
         if (!token) {
           router.push('/auth/login?redirect=/library')

@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -150,7 +151,7 @@ export default function ContentManagementPage() {
       const response = await fetch(url.toString(), {
         method: 'DELETE',
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`,
+          'Authorization': `Bearer ${getAccessToken()}`,
           'Content-Type': 'application/json'
         }
       })

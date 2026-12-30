@@ -1,4 +1,5 @@
 'use client';
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -34,7 +35,7 @@ export default function NotificationSettingsPage() {
   const fetchUserPreferences = async () => {
     try {
       setIsLoading(true);
-      const accessToken = localStorage.getItem('accessToken');
+      const accessToken = getAccessToken();
       
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/profile`, {
         headers: {
@@ -65,7 +66,7 @@ export default function NotificationSettingsPage() {
   const handleSave = async () => {
     try {
       setIsSaving(true);
-      const accessToken = localStorage.getItem('accessToken');
+      const accessToken = getAccessToken();
 
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/profile`, {
         method: 'PUT',

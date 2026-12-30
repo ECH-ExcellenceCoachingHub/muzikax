@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -48,7 +49,7 @@ export default function ProfileAnalytics() {
           return
         }
 
-        const token = localStorage.getItem('accessToken') || localStorage.getItem('token')
+        const token = getAccessToken()
         
         // Fetch creator analytics
         const analyticsResponse = await fetch(`${API_BASE_URL}/api/creator/analytics`, {

@@ -1,4 +1,5 @@
 "use client";
+import { getAccessToken } from '../../../../lib/authTokens';
 
 import { useState, useEffect } from "react";
 import { useAuth } from "../../../../contexts/AuthContext";
@@ -62,7 +63,7 @@ export default function ChartsAnalyticsPage() {
       // Live system numbers (non-fatal if unavailable)
       try {
         const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/system-status`, {
-          headers: { Authorization: `Bearer ${localStorage.getItem('accessToken')}` }
+          headers: { Authorization: `Bearer ${getAccessToken()}` }
         });
         if (res.ok) {
           const status = await res.json();

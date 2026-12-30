@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken, refreshAccessToken } from '@/lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -145,7 +146,7 @@ export default function Upload() {
       
       // Fallback to legacy methods if CloudFront fails
       try {
-        let accessToken = localStorage.getItem('accessToken');
+        let accessToken = getAccessToken();
         if (!accessToken) {
           accessToken = await refreshToken();
         }
@@ -232,38 +233,8 @@ export default function Upload() {
   };
 
   // Function to refresh token
-  const refreshToken = async (): Promise<string | null> => {
-    try {
-      const refreshToken = localStorage.getItem('refreshToken');
-      if (!refreshToken) {
-        console.error('No refresh token found');
-        return null;
-      }
-
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ refreshToken })
-      });
-
-      if (!response.ok) {
-        console.error('Failed to refresh token');
-        return null;
-      }
-
-      const data = await response.json();
-      // Save new tokens
-      localStorage.setItem('accessToken', data.accessToken);
-      localStorage.setItem('refreshToken', data.refreshToken);
-      
-      return data.accessToken;
-    } catch (error) {
-      console.error('Error refreshing token:', error);
-      return null;
-    }
-  };
+  // Shared refresh (lib/authTokens): one implementation for the whole app
+  const refreshToken = (): Promise<string | null> => refreshAccessToken();
 
   // Album functions
   const addAlbumTrack = () => {
@@ -356,7 +327,7 @@ export default function Upload() {
     console.log('Uploading:', { title, description, genre, type, paymentType, visibility, audioUrl, coverUrl: finalCoverUrl, releaseDate, collaborators, copyrightAccepted })
     
     // Get access token from localStorage
-    let accessToken = localStorage.getItem('accessToken');
+    let accessToken = getAccessToken();
     
     if (!accessToken) {
       alert('Authentication error. Please log in again.');
@@ -537,7 +508,7 @@ export default function Upload() {
       }
       
       // Get access token from localStorage
-      let accessToken = localStorage.getItem('accessToken');
+      let accessToken = getAccessToken();
       
       if (!accessToken) {
         alert('Authentication error. Please log in again.');
@@ -630,7 +601,7 @@ export default function Upload() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         },
         body: JSON.stringify({
           title: albumTitle,

@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useCallback, useEffect, useState } from 'react'
 
@@ -85,7 +86,7 @@ export default function SettingsPage() {
     setError('')
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/system-status`, {
-        headers: { Authorization: `Bearer ${localStorage.getItem('accessToken')}` }
+        headers: { Authorization: `Bearer ${getAccessToken()}` }
       })
       if (!res.ok) throw new Error(`Request failed (${res.status})`)
       setStatus(await res.json())

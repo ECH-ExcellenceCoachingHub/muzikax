@@ -1,3 +1,5 @@
+import { canRefresh, getAccessToken, refreshAccessToken } from '@/lib/authTokens';
+
 import { ITrack } from '../types';
 import { getUserFriendlyError, isNetworkError, formatErrorForToast } from '../utils/errorMessages';
 import { offlineSafeFetch } from '../utils/offlineApi';
@@ -10,36 +12,12 @@ export interface PaginatedTracks {
 }
 
 // Helper function to refresh token
-const refreshToken = async (): Promise<string | null> => {
-  try {
-    const refreshToken = localStorage.getItem('refreshToken');
-    if (!refreshToken) {
-      return null;
-    }
-
-    const response = await offlineSafeFetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ refreshToken })
-    });
-
-    if (response.ok) {
-      const data = await response.json();
-      localStorage.setItem('accessToken', data.accessToken);
-      localStorage.setItem('refreshToken', data.refreshToken);
-      return data.accessToken;
-    }
-  } catch (error) {
-    console.error('Error refreshing token:', error);
-  }
-  return null;
-};
+// Shared refresh (lib/authTokens): one implementation for the whole app
+const refreshToken = (): Promise<string | null> => refreshAccessToken();
 
 // Helper function to make authenticated request with token refresh
 const makeAuthenticatedRequest = async (url: string, options: RequestInit = {}): Promise<Response> => {
-  let accessToken = localStorage.getItem('accessToken');
+  let accessToken = getAccessToken();
   
   if (!accessToken) {
     throw new Error('No access token found');
@@ -353,7 +331,7 @@ export const fetchRecommendations = async (limit: number = 20, personalized: boo
   try {
     // Try personalized recommendations first if user is authenticated
     if (personalized) {
-      const accessToken = localStorage.getItem('accessToken');
+      const accessToken = getAccessToken();
       if (accessToken) {
         try {
           // Try ML-powered personalized recommendations first
@@ -491,7 +469,7 @@ export const addCommentToTrack = async (trackId: string, text: string): Promise<
 export const followCreator = async (creatorId: string): Promise<boolean> => {
   try {
     // Get access token from localStorage
-    let accessToken = localStorage.getItem('accessToken');
+    let accessToken = getAccessToken();
     
     if (!accessToken) {
       throw new Error('No access token found');
@@ -508,22 +486,13 @@ export const followCreator = async (creatorId: string): Promise<boolean> => {
 
     // If token is expired, try to refresh it
     if (response.status === 401) {
-      const refreshToken = localStorage.getItem('refreshToken');
+      const refreshToken = canRefresh();
       if (refreshToken) {
         // Try to refresh the token
-        const refreshResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ refreshToken })
-        });
+        const newAccessToken = await refreshAccessToken();
         
-        if (refreshResponse.ok) {
-          const refreshData = await refreshResponse.json();
-          // Save new tokens
-          localStorage.setItem('accessToken', refreshData.accessToken);
-          localStorage.setItem('refreshToken', refreshData.refreshToken);
+        if (newAccessToken) {
+          const refreshData = { accessToken: newAccessToken };
           
           // Retry the original request with new token
           accessToken = refreshData.accessToken;
@@ -560,7 +529,7 @@ export const followCreator = async (creatorId: string): Promise<boolean> => {
 export const unfollowCreator = async (creatorId: string): Promise<boolean> => {
   try {
     // Get access token from localStorage
-    let accessToken = localStorage.getItem('accessToken');
+    let accessToken = getAccessToken();
     
     if (!accessToken) {
       throw new Error('No access token found');
@@ -577,22 +546,13 @@ export const unfollowCreator = async (creatorId: string): Promise<boolean> => {
 
     // If token is expired, try to refresh it
     if (response.status === 401) {
-      const refreshToken = localStorage.getItem('refreshToken');
+      const refreshToken = canRefresh();
       if (refreshToken) {
         // Try to refresh the token
-        const refreshResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ refreshToken })
-        });
+        const newAccessToken = await refreshAccessToken();
         
-        if (refreshResponse.ok) {
-          const refreshData = await refreshResponse.json();
-          // Save new tokens
-          localStorage.setItem('accessToken', refreshData.accessToken);
-          localStorage.setItem('refreshToken', refreshData.refreshToken);
+        if (newAccessToken) {
+          const refreshData = { accessToken: newAccessToken };
           
           // Retry the original request with new token
           accessToken = refreshData.accessToken;
@@ -628,7 +588,7 @@ export const unfollowCreator = async (creatorId: string): Promise<boolean> => {
  */
 export const checkFollowStatus = async (creatorId: string): Promise<boolean> => {
   try {
-    let accessToken = localStorage.getItem('accessToken');
+    let accessToken = getAccessToken();
     
     if (!accessToken) {
       // If not authenticated, user is not following
@@ -645,22 +605,13 @@ export const checkFollowStatus = async (creatorId: string): Promise<boolean> => 
 
     // If token is expired, try to refresh it
     if (response.status === 401) {
-      const refreshToken = localStorage.getItem('refreshToken');
+      const refreshToken = canRefresh();
       if (refreshToken) {
         // Try to refresh the token
-        const refreshResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ refreshToken })
-        });
+        const newAccessToken = await refreshAccessToken();
         
-        if (refreshResponse.ok) {
-          const refreshData = await refreshResponse.json();
-          // Save new tokens
-          localStorage.setItem('accessToken', refreshData.accessToken);
-          localStorage.setItem('refreshToken', refreshData.refreshToken);
+        if (newAccessToken) {
+          const refreshData = { accessToken: newAccessToken };
           
           // Retry the original request with new token
           accessToken = refreshData.accessToken;
@@ -719,7 +670,7 @@ export const incrementTrackPlayCount = async (trackId: string): Promise<boolean>
 export const fetchTracksFromFollowedArtists = async (limit: number = 20): Promise<any[]> => {
   try {
     // Check if user is authenticated before making request
-    const accessToken = localStorage.getItem('accessToken');
+    const accessToken = getAccessToken();
     if (!accessToken) {
       console.log('No access token found, returning empty followed tracks');
       return [];
@@ -789,7 +740,7 @@ export const deleteTrack = async (trackId: string): Promise<boolean> => {
  */
 export const getFollowedCreators = async (): Promise<any[]> => {
   try {
-    let accessToken = localStorage.getItem('accessToken');
+    let accessToken = getAccessToken();
     
     if (!accessToken) {
       throw new Error('No access token found');
@@ -805,22 +756,13 @@ export const getFollowedCreators = async (): Promise<any[]> => {
 
     // If token is expired, try to refresh it
     if (response.status === 401) {
-      const refreshToken = localStorage.getItem('refreshToken');
+      const refreshToken = canRefresh();
       if (refreshToken) {
         // Try to refresh the token
-        const refreshResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ refreshToken })
-        });
+        const newAccessToken = await refreshAccessToken();
         
-        if (refreshResponse.ok) {
-          const refreshData = await refreshResponse.json();
-          // Save new tokens
-          localStorage.setItem('accessToken', refreshData.accessToken);
-          localStorage.setItem('refreshToken', refreshData.refreshToken);
+        if (newAccessToken) {
+          const refreshData = { accessToken: newAccessToken };
           
           // Retry the original request with new token
           accessToken = refreshData.accessToken;

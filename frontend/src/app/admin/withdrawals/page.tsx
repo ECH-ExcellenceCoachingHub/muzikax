@@ -237,21 +237,21 @@ export default function AdminWithdrawals() {
               <div className="admin-panel rounded-2xl p-5 border border-gray-700/50">
                 <p className="text-gray-400 text-sm font-medium">Total platform earnings</p>
                 <p className="text-2xl font-bold text-primary mt-2">
-                  ₽{dashboard.summary.totalPlatformEarnings.toLocaleString()}
+                  {dashboard.summary.totalPlatformEarnings.toLocaleString()} RWF
                 </p>
               </div>
               
               <div className="admin-panel rounded-2xl p-5 border border-gray-700/50">
                 <p className="text-gray-400 text-sm font-medium">Total withdrawn</p>
                 <p className="text-2xl font-bold text-green-500 mt-2">
-                  ₽{dashboard.summary.totalWithdrawn.toLocaleString()}
+                  {dashboard.summary.totalWithdrawn.toLocaleString()} RWF
                 </p>
               </div>
               
               <div className="admin-panel rounded-2xl p-5 border border-gray-700/50">
                 <p className="text-gray-400 text-sm font-medium">Remaining balance</p>
                 <p className="text-2xl font-bold text-blue-500 mt-2">
-                  ₽{dashboard.summary.remainingBalance.toLocaleString()}
+                  {dashboard.summary.remainingBalance.toLocaleString()} RWF
                 </p>
               </div>
 
@@ -272,7 +272,7 @@ export default function AdminWithdrawals() {
               <div className="admin-panel rounded-2xl p-5 border border-gray-700/50">
                 <p className="text-gray-400 text-sm font-medium">Pending approved</p>
                 <p className="text-2xl font-bold text-amber-500 mt-2">
-                  ₽{dashboard.summary.totalApprovedPending.toLocaleString()}
+                  {dashboard.summary.totalApprovedPending.toLocaleString()} RWF
                 </p>
               </div>
             </div>
@@ -321,7 +321,7 @@ export default function AdminWithdrawals() {
                           <td className="py-3 px-4 text-white font-medium">{item.artist.name}</td>
                           <td className="py-3 px-4 text-gray-400">{item.artist.email}</td>
                           <td className="py-3 px-4 text-right text-green-500 font-medium">
-                            ₽{item.totalEarnings.toLocaleString()}
+                            {item.totalEarnings.toLocaleString()} RWF
                           </td>
                           <td className="py-3 px-4 text-right text-white">{item.totalSales}</td>
                         </tr>
@@ -358,7 +358,7 @@ export default function AdminWithdrawals() {
                               : withdrawal.artistId}
                           </td>
                           <td className="py-3 px-4 text-right text-white font-medium">
-                            ₽{withdrawal.amount.toLocaleString()}
+                            {withdrawal.amount.toLocaleString()} RWF
                           </td>
                           <td className="py-3 px-4 text-gray-400">{withdrawal.mobileNumber}</td>
                           <td className="py-3 px-4 text-gray-400 text-xs">
@@ -440,7 +440,7 @@ export default function AdminWithdrawals() {
             <div className="admin-panel rounded-2xl p-6 border border-gray-700/50 max-w-md w-full">
               <h3 className="text-xl font-bold text-white mb-4 font-display">Approve withdrawal</h3>
               <p className="text-gray-400 mb-4">
-                Are you sure you want to approve this withdrawal request of ₽{selectedWithdrawal.amount.toLocaleString()}?
+                Are you sure you want to approve this withdrawal request of {selectedWithdrawal.amount.toLocaleString()} RWF?
               </p>
               <div className="flex gap-3">
                 <button
@@ -506,11 +506,11 @@ export default function AdminWithdrawals() {
             <div className="admin-panel rounded-2xl p-6 border border-gray-700/50 max-w-md w-full">
               <h3 className="text-xl font-bold text-white mb-4 font-display">Mark as paid</h3>
               <p className="text-gray-400 mb-4">
-                Mark withdrawal of ₽{selectedWithdrawal.amount.toLocaleString()} as paid
+                Mark withdrawal of {selectedWithdrawal.amount.toLocaleString()} RWF as paid
               </p>
               <div className="mb-4">
                 <label className="block text-sm font-medium text-gray-300 mb-2">
-                  Transaction Reference (Optional)
+                  Payout transaction reference (required)
                 </label>
                 <input
                   type="text"
@@ -529,7 +529,7 @@ export default function AdminWithdrawals() {
                 </button>
                 <button
                   onClick={submitMarkPaid}
-                  disabled={actionLoading}
+                  disabled={actionLoading || transactionRef.trim().length < 4}
                   className="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 rounded-lg text-white font-medium disabled:opacity-50"
                 >
                   {actionLoading ? 'Processing...' : 'Mark Paid'}

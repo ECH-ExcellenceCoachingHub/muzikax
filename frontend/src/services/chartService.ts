@@ -1,10 +1,11 @@
+import { getAccessToken } from '../lib/authTokens';
 import { getUserFriendlyError } from '../utils/errorMessages';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
 // Helper function to get auth header
 const getAuthHeader = (): Record<string, string> => {
-  const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
+  const token = typeof window !== 'undefined' ? getAccessToken() : null;
   return token ? { Authorization: `Bearer ${token}` } : {};
 };
 

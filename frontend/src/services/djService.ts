@@ -1,9 +1,10 @@
+import { getAccessToken } from '../lib/authTokens';
 import { io, type Socket } from 'socket.io-client';
 import { proxyUpload } from './s3Service';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
-const token = () => (typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null);
+const token = () => (typeof window !== 'undefined' ? getAccessToken() : null);
 
 async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const t = token();

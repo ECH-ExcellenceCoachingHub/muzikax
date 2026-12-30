@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
@@ -71,7 +72,7 @@ export default function UserProfile() {
       try {
         setLoading(true)
         
-        const token = localStorage.getItem('accessToken') || localStorage.getItem('token')
+        const token = getAccessToken()
 
         const response = await fetch(`${API_BASE_URL}/api/public/user/${userId}`, {
           headers: {

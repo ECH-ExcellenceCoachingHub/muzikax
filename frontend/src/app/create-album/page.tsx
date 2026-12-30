@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken, refreshAccessToken } from '@/lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -129,7 +130,7 @@ export default function CreateAlbum() {
         
         // Fallback to legacy methods
         try {
-          let accessToken = localStorage.getItem('accessToken');
+          let accessToken = getAccessToken();
           if (!accessToken) {
             accessToken = await refreshToken();
           }
@@ -163,42 +164,12 @@ export default function CreateAlbum() {
   };
 
   // Function to refresh token
-  const refreshToken = async (): Promise<string | null> => {
-    try {
-      const refreshToken = localStorage.getItem('refreshToken');
-      if (!refreshToken) {
-        console.error('No refresh token found');
-        return null;
-      }
-
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ refreshToken })
-      });
-
-      if (!response.ok) {
-        console.error('Failed to refresh token');
-        return null;
-      }
-
-      const data = await response.json();
-      // Save new tokens
-      localStorage.setItem('accessToken', data.accessToken);
-      localStorage.setItem('refreshToken', data.refreshToken);
-      
-      return data.accessToken;
-    } catch (error) {
-      console.error('Error refreshing token:', error);
-      return null;
-    }
-  };
+  // Shared refresh (lib/authTokens): one implementation for the whole app
+  const refreshToken = (): Promise<string | null> => refreshAccessToken();
 
   // Helper function to make authenticated request with token refresh
   const makeAuthenticatedRequest = async (url: string, options: RequestInit = {}): Promise<Response> => {
-    let accessToken = localStorage.getItem('accessToken');
+    let accessToken = getAccessToken();
     
     if (!accessToken) {
       throw new Error('No access token found');

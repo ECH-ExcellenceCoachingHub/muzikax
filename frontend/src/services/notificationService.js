@@ -1,10 +1,11 @@
+import { getAccessToken } from '../lib/authTokens';
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
 import pushNotificationService from './pushNotificationService';
 
 class NotificationService {
   constructor() {
-    this.token = typeof window !== 'undefined' ? (localStorage.getItem('accessToken') || localStorage.getItem('token')) : null;
+    this.token = typeof window !== 'undefined' ? (getAccessToken()) : null;
   }
 
   setToken(token) {

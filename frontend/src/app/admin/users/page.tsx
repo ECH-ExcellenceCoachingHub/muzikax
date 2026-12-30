@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
@@ -51,7 +52,7 @@ export default function UserManagementPage() {
       
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/users/search?${params.toString()}`, {
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`
+          'Authorization': `Bearer ${getAccessToken()}`
         }
       })
       
@@ -78,7 +79,7 @@ export default function UserManagementPage() {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users/${userToDelete.id}`, {
         method: 'DELETE',
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('accessToken')}`,
+          'Authorization': `Bearer ${getAccessToken()}`,
           'Content-Type': 'application/json'
         }
       })

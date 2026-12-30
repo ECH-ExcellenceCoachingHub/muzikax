@@ -1,4 +1,5 @@
 'use client';
+import { canRefresh, clearAuthTokens, getAccessToken, refreshAccessToken } from '@/lib/authTokens';
 
 import React, { useState, useEffect, Suspense } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
@@ -74,7 +75,7 @@ const CommunityContent = () => {
   let refreshPromise: Promise<string | null> | null = null;
 
   const makeApiRequest = async (url: string, options: RequestInit = {}) => {
-    let token = localStorage.getItem('accessToken');
+    let token = getAccessToken();
     
     const headers: Record<string, string> = {
       'Authorization': token ? `Bearer ${token}` : '',
@@ -101,22 +102,14 @@ const CommunityContent = () => {
         }
       }
 
-      const refreshToken = localStorage.getItem('refreshToken');
+      const refreshToken = canRefresh();
       if (refreshToken) {
         refreshPromise = (async () => {
           try {
-            const refreshResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-              },
-              body: JSON.stringify({ refreshToken })
-            });
+            const newAccessToken = await refreshAccessToken();
             
-            if (refreshResponse.ok) {
-              const refreshData = await refreshResponse.json();
-              localStorage.setItem('accessToken', refreshData.accessToken);
-              localStorage.setItem('refreshToken', refreshData.refreshToken);
+            if (newAccessToken) {
+              const refreshData = { accessToken: newAccessToken };
               return refreshData.accessToken;
             }
             return null;
@@ -134,8 +127,7 @@ const CommunityContent = () => {
           (requestConfig.headers as Record<string, string>)['Authorization'] = `Bearer ${token}`;
           return await fetch(url, requestConfig);
         } else {
-          localStorage.removeItem('accessToken');
-          localStorage.removeItem('refreshToken');
+          clearAuthTokens();
           localStorage.removeItem('user');
           if (typeof window !== 'undefined') {
             window.location.href = '/login';
@@ -264,20 +256,14 @@ const CommunityContent = () => {
       setIsUploading(true);
       setUploadProgress(0);
       try {
-        let accessToken = localStorage.getItem('accessToken');
+        let accessToken = getAccessToken();
         if (!accessToken) {
-          const refreshToken = localStorage.getItem('refreshToken');
+          const refreshToken = canRefresh();
           if (refreshToken) {
-            const refreshResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ refreshToken })
-            });
-            if (refreshResponse.ok) {
-              const refreshData = await refreshResponse.json();
+            const newAccessToken = await refreshAccessToken();
+            if (newAccessToken) {
+              const refreshData = { accessToken: newAccessToken };
               accessToken = refreshData.accessToken;
-              localStorage.setItem('accessToken', refreshData.accessToken);
-              localStorage.setItem('refreshToken', refreshData.refreshToken);
             }
           }
         }
@@ -891,20 +877,14 @@ const CommunityContent = () => {
                               const thumbFile = e.target.files[0];
                               try {
                                 // Upload custom thumbnail
-                                let accessToken = localStorage.getItem('accessToken');
+                                let accessToken = getAccessToken();
                                 if (!accessToken) {
-                                  const refreshToken = localStorage.getItem('refreshToken');
+                                  const refreshToken = canRefresh();
                                   if (refreshToken) {
-                                    const refreshResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/refresh-token`, {
-                                      method: 'POST',
-                                      headers: { 'Content-Type': 'application/json' },
-                                      body: JSON.stringify({ refreshToken })
-                                    });
-                                    if (refreshResponse.ok) {
-                                      const refreshData = await refreshResponse.json();
+                                    const newAccessToken = await refreshAccessToken();
+                                    if (newAccessToken) {
+                                      const refreshData = { accessToken: newAccessToken };
                                       accessToken = refreshData.accessToken;
-                                      localStorage.setItem('accessToken', refreshData.accessToken);
-                                      localStorage.setItem('refreshToken', refreshData.refreshToken);
                                     }
                                   }
                                 }

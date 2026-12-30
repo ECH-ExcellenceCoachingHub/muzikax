@@ -1,4 +1,5 @@
 'use client'
+import { getAccessToken } from '../../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
 import { useAuth } from '../../../contexts/AuthContext'
@@ -58,7 +59,7 @@ export default function AdminNotificationsPage() {
     const fetchNotifications = async () => {
       try {
         setLoading(true)
-        const token = localStorage.getItem('accessToken')
+        const token = getAccessToken()
         if (token) {
           notificationService.setToken(token)
           const response = await notificationService.getAdminSentNotifications(currentPage, 20)
@@ -81,7 +82,7 @@ export default function AdminNotificationsPage() {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const token = localStorage.getItem('accessToken')
+        const token = getAccessToken()
         console.log('Fetching users with token:', token ? `${token.substring(0, 10)}...` : 'No token');
         console.log('Search query:', searchQuery);
         
@@ -152,7 +153,7 @@ export default function AdminNotificationsPage() {
       setSending(true)
       setError('')
       
-      const token = localStorage.getItem('accessToken')
+      const token = getAccessToken()
       if (token) {
         notificationService.setToken(token)
         
