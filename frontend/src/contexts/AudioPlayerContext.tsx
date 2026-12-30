@@ -1,113 +1,25 @@
 'use client'
+import { getAccessToken } from '../lib/authTokens';
 
 import { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import { getSoundEngine } from '../utils/soundEngine';
 import { useRouter } from 'next/navigation';
-import { fetchCommentsForTrack, addCommentToTrack, incrementTrackPlayCount } from '../services/trackService';
-import { getUserFavorites, getUserPlaylists, addTrackToFavorites, removeTrackFromFavorites, addTrackToPlaylist as addTrackToPlaylistService, createPlaylist as createPlaylistService } from '../services/userService';
+import { incrementTrackPlayCount } from '../services/trackService';
+import { addTrackToPlaylist as addTrackToPlaylistService } from '../services/userService';
 import { addRecentlyPlayed } from '../services/recentlyPlayedService';
 import { fetchRecommendedTracks } from '../services/recommendationService';
 import { reportInvalidTrack } from '../services/trackCleanupService';
-import { shareContent } from '../utils/webShare'; // Import modern Web Share API
+import type { LoopMode, Track, AudioPlayerContextType } from './audioPlayer/types';
+import { useTrackComments } from './audioPlayer/useTrackComments';
+import { useLibrary } from './audioPlayer/useLibrary';
+import {
+  getProxiedUrl,
+  shareTrack as shareTrackAction,
+  downloadTrack as downloadTrackAction
+} from './audioPlayer/trackActions';
 
-export type LoopMode = 'none' | 'one' | 'all';
+export type { LoopMode, Track, Playlist, Comment, AudioPlayerContextType } from './audioPlayer/types';
 
-interface Track {
-  id: string;
-  title: string;
-  artist: string;
-  coverImage: string;
-  audioUrl: string;
-  audioURL?: string; // Alternative property name for audio URL
-  duration?: number; // in seconds
-  creatorId?: string; // Add creator ID for linking to artist profile
-  albumId?: string; // Add album ID for album playback logic
-  plays?: number; // Add plays property to track play counts
-  likes?: number; // Add likes property to track like counts
-  type?: 'song' | 'beat' | 'mix'; // Add type field to distinguish beats
-  paymentType?: 'free' | 'paid'; // Add payment type for beats
-  price?: number; // Add price for paid beats
-  currency?: string; // Add currency for paid beats
-  creatorWhatsapp?: string; // Add creator's WhatsApp contact for beats
-  description?: string; // Add track description
-  collaborators?: string[]; // Add collaborators array
-}
-interface Playlist {
-  id: string;
-  name: string;
-  tracks: Track[];
-}
-
-interface Comment {
-  id: string;
-  userId: string;
-  username: string;
-  text: string;
-  timestamp: string;
-}
-
-interface AudioPlayerContextType {
-  currentTrack: Track | null;
-  isPlaying: boolean;
-  isMinimized: boolean;
-  playlist: Track[];
-  playlists: Playlist[];
-  favorites: Track[];
-  favoritesLoading: boolean;
-  comments: Comment[];
-  volume: number;
-  playbackRate: number;
-  queue: Track[]; // Queue for upcoming tracks
-  currentPlaylistName: string; // Name of the current playlist being played
-  setCurrentPlaylistName: (name: string) => void; // Function to set current playlist name
-  playTrack: (track: Track, contextPlaylist?: Track[], albumContext?: { albumId: string, tracks: Track[] }) => void;
-  playNextTrack: (isExplicit?: boolean) => Promise<void>;
-  playPreviousTrack: (isExplicit?: boolean) => void;
-  pauseTrack: () => void;
-  stopTrack: () => void;
-  togglePlayPause: () => void;
-  toggleMinimize: () => void;
-  minimizeAndGoBack: () => void;
-  closePlayer: () => void;
-  setProgress: (progress: number) => void;
-  progress: number;
-  duration: number;
-  addToPlaylist: (track: Track) => void;
-  removeFromPlaylist: (trackId: string) => void;
-  createPlaylist: (name: string) => void;
-  addToFavorites: (track: Track) => void;
-  removeFromFavorites: (trackId: string) => void;
-  setCurrentPlaylist: (tracks: Track[]) => void;
-  shufflePlaylist: () => void; // Add shufflePlaylist function
-  shuffleQueue: () => void; // Add shuffleQueue function
-  toggleLoop: () => void;
-  loopMode: LoopMode;
-  currentTrackIndex: number;
-  audioRef: React.RefObject<HTMLAudioElement | null>;
-  // Queue management functions
-  addToQueue: (track: Track) => void;
-  removeFromQueue: (trackId: string) => void;
-  clearQueue: () => void;
-  moveQueueItem: (fromIndex: number, toIndex: number) => void;
-  playFromQueue: (trackId: string) => void;
-  addAlbumToQueue: (albumTracks: Track[]) => void;
-  addRecommendationsToQueue: (limit?: number) => Promise<number>;
-  addComment: (comment: Omit<Comment, 'id' | 'timestamp'>) => void;
-  removeComment: (commentId: string) => void;
-  loadComments: (trackId: string) => void;
-  setVolume: (volume: number) => void;
-  setPlaybackRate: (rate: number) => void;
-  shareTrack: (platform: string) => void;
-  downloadTrack: () => void; // Add downloadTrack function
-  markRedirectCompleted: () => void; // Add function to mark redirect as completed
-  clearAllFavorites: () => void; // Add function to clear all favorites
-  isSoloPlayerOpen: boolean; // Add isSoloPlayerOpen property
-  setIsSoloPlayerOpen: (isOpen: boolean) => void; // Add setIsSoloPlayerOpen function
-  // Music visualization properties
-  audioAnalyser: AnalyserNode | null;
-  audioContext: AudioContext | null;
-  frequencyData: Uint8Array | null;
-}
 const AudioPlayerContext = createContext<AudioPlayerContextType | undefined>(undefined);
 
 export const useAudioPlayer = () => {
@@ -126,10 +38,6 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [playlist, setPlaylist] = useState<Track[]>([]);
-  const [playlists, setPlaylists] = useState<Playlist[]>([]);
-  const [favorites, setFavorites] = useState<Track[]>([]);
-  const [favoritesLoading, setFavoritesLoading] = useState(true);
-  const [comments, setComments] = useState<Comment[]>([]);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [volume, setVolume] = useState(1);
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -137,25 +45,20 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   const [queue, setQueue] = useState<Track[]>([]); // Queue for upcoming tracks
   const [currentPlaylistName, setCurrentPlaylistName] = useState<string>(''); // Name of the current playlist being played
   const [hasReachedTimeLimit, setHasReachedTimeLimit] = useState<boolean>(false); // State to track if time limit has been reached for paid beats
+
+  // Features split out of this provider (see contexts/audioPlayer/)
+  const { comments, addComment, removeComment, loadComments } = useTrackComments(currentTrack);
+  const { playlists, favorites, favoritesLoading, createPlaylist, addToFavorites, removeFromFavorites, clearAllFavorites } = useLibrary();
+  const shareTrack = (platform: string) => shareTrackAction(currentTrack, platform);
+  const downloadTrack = () => downloadTrackAction(currentTrack);
   
-  // Proxy URL for CloudFront and S3 audio (to bypass CORS)
-  const AUDIO_PROXY_URL = process.env.NEXT_PUBLIC_AUDIO_PROXY_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
-  
-  // Helper function to get proxied URL for AWS/CloudFront resources
-  const getProxiedUrl = (url: string): string => {
-    // Use proxy for CloudFront and S3 URLs to bypass CORS
-    if (url.includes('cloudfront.net') || url.includes('amazonaws.com')) {
-      return `${AUDIO_PROXY_URL}/api/audio-proxy?url=${encodeURIComponent(url)}`;
-    }
-    return url;
-  };
 
   // Paid tracks arrive with a 40 s preview URL. If the signed-in user owns or
   // bought the track, the server hands back the full audio and we swap it in.
   const unlockedTracksRef = useRef<Set<string>>(new Set());
   const unlockFullAudio = async (track: Track, audio: HTMLAudioElement) => {
     if (track.paymentType !== 'paid') return;
-    const token = typeof window !== 'undefined' ? localStorage.getItem('accessToken') : null;
+    const token = typeof window !== 'undefined' ? getAccessToken() : null;
     const trackId = track.id || (track as any)._id;
     if (!token || !trackId) return;
     try {
@@ -257,7 +160,7 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   
   // Function to display time limit message for paid beats
   const timeLimitMessage = (track: Track) => {
-    // For paid beats, trigger the payment modal instead of WhatsApp
+    // For paid beats, open the ITEC Pay checkout
     if (track.paymentType === 'paid' && track.price && track.price > 0) {
       const paymentEvent = new CustomEvent('requestTrackPayment', {
         detail: {
@@ -269,15 +172,8 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
       });
       window.dispatchEvent(paymentEvent);
     } else {
-      // Fallback for free beats or beats without price info
-      const message = `You've reached the 40-second preview for "${track.title}". To get the full version, please contact the creator via WhatsApp.`;
-      alert(message);
-      
-      // Open WhatsApp with pre-filled message
-      if (track.creatorWhatsapp) {
-        const whatsappMessage = `Hi, I'm interested in the full version of your beat "${track.title}" that I found on MuzikaX. I've listened to the 40-second preview and would like to purchase the full version.`;
-        window.open(`https://wa.me/${track.creatorWhatsapp}?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
-      }
+      // A paid beat without a price can't be bought yet.
+      alert(`You've reached the preview limit for "${track.title}". This track is not for sale at the moment.`);
     }
     
     // Reset the time limit state to allow replaying or playing another track
@@ -292,73 +188,7 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     };
   }, []);
 
-  // Load favorites and playlists from backend on mount
-  useEffect(() => {
-    const loadUserData = async () => {
-      try {
-        // Check if user is authenticated by checking for access token
-        const accessToken = localStorage.getItem('accessToken');
-        if (!accessToken) {
-          console.log('No access token found, skipping user data load');
-          setFavoritesLoading(false);
-          return;
-        }
-        
-        // Load favorites
-        const userFavorites = await getUserFavorites();
-        setFavorites(userFavorites);
-        setFavoritesLoading(false);
-        
-        // Dispatch a custom event to notify that favorites have been loaded
-        window.dispatchEvent(new CustomEvent('favoritesLoaded'));
-        
-        // Load playlists
-        const userPlaylists = await getUserPlaylists();
-        // Map the playlists to ensure each has a unique id
-        const mappedPlaylists = userPlaylists.map((playlist: any) => ({
-          ...playlist,
-          id: playlist._id || playlist.id, // Use _id if available, otherwise use id
-          tracks: playlist.tracks?.map((track: any) => ({
-            ...track,
-            id: track._id || track.id // Use _id if available, otherwise use id
-          })) || []
-        }));
-        setPlaylists(mappedPlaylists);
-      } catch (error) {
-        console.error('Error loading user data:', error);
-        setFavoritesLoading(false);
-      }
-    };
-    
-    loadUserData();
-  }, []);
 
-  // Load comments when currentTrack changes
-  useEffect(() => {
-    const loadCommentsForTrack = async () => {
-      if (currentTrack?.id) {
-        try {
-          const trackComments = await fetchCommentsForTrack(currentTrack.id);
-          // Convert timestamp format if needed
-          const formattedComments = trackComments.map((comment: any) => ({
-            id: comment._id,
-            userId: comment.userId._id || comment.userId,
-            username: comment.userId.name || 'Unknown User',
-            text: comment.text,
-            timestamp: comment.createdAt
-          }));
-          setComments(formattedComments);
-        } catch (error) {
-          console.error('Error loading comments:', error);
-          setComments([]);
-        }
-      } else {
-        setComments([]);
-      }
-    };
-
-    loadCommentsForTrack();
-  }, [currentTrack?.id]);
 
   // Flag to track if the track was explicitly played by user
   const explicitlyPlayedRef = useRef(false);
@@ -614,7 +444,7 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     explicitlyPlayedRef.current = !isCycling;
     
     // Add to recently played (only for authenticated users)
-    const accessToken = localStorage.getItem('accessToken');
+    const accessToken = getAccessToken();
     if (accessToken) {
       addRecentlyPlayed(track.id)
         .then(() => {
@@ -1133,7 +963,7 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     explicitlyPlayedRef.current = isExplicit;
     
     // Add to recently played (only for authenticated users)
-    const accessToken = localStorage.getItem('accessToken');
+    const accessToken = getAccessToken();
     if (accessToken) {
       addRecentlyPlayed(track.id)
         .then(() => {
@@ -1287,70 +1117,8 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     setPlaylist(prev => prev.filter(track => track.id !== trackId));
   };
 
-  const createPlaylist = async (name: string) => {
-    try {
-      const newPlaylist = await createPlaylistService(name);
-      
-      // Add the new playlist to the playlists array
-      setPlaylists(prev => [...prev, newPlaylist]);
-      
-      // Dispatch a custom event to notify that a playlist has been created
-      window.dispatchEvent(new CustomEvent('playlistCreated', { detail: newPlaylist }));
-    } catch (error: any) {
-      console.error('Error creating playlist:', error);
-    }
-  };
 
-  const addToFavorites = (track: Track) => {
-    // Check if track already exists in favorites
-    const existsInFavorites = favorites.some(t => t.id === track.id);
-    
-    if (!existsInFavorites) {
-      setFavorites(prev => [...prev, track]);
-      
-      // Also add to user's favorites in backend
-      addTrackToFavorites(track.id)
-        .then((result: any) => {
-          if (result) {
-            console.log('Track added to favorites');
-            
-            // Dispatch a custom event to notify that favorites have been updated
-            window.dispatchEvent(new CustomEvent('favoritesUpdated'));
-            
-            // Also dispatch a specific event for analytics updates
-            window.dispatchEvent(new CustomEvent('analyticsUpdated'));
-          } else {
-            console.log('Failed to add track to favorites - user may not be authenticated');
-          }
-        })
-        .catch((error: any) => {
-          console.error('Error adding track to favorites:', error);
-        });
-    }
-  };
 
-  const removeFromFavorites = (trackId: string) => {
-    setFavorites(prev => prev.filter(track => track.id !== trackId));
-    
-    // Also remove from user's favorites in backend
-    removeTrackFromFavorites(trackId)
-      .then((result: any) => {
-        if (result) {
-          console.log('Track removed from favorites');
-          
-          // Dispatch a custom event to notify that favorites have been updated
-          window.dispatchEvent(new CustomEvent('favoritesUpdated'));
-          
-          // Also dispatch a specific event for analytics updates
-          window.dispatchEvent(new CustomEvent('analyticsUpdated'));
-        } else {
-          console.log('Failed to remove track from favorites - user may not be authenticated');
-        }
-      })
-      .catch((error: any) => {
-        console.error('Error removing track from favorites:', error);
-      });
-  };
 
   const setCurrentPlaylist = (tracks: Track[]) => {
     setPlaylist(tracks);
@@ -1568,86 +1336,9 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     });
     console.log('Loop toggled');
   };
-  const addComment = async (comment: Omit<Comment, 'id' | 'timestamp'>) => {
-    if (!currentTrack?.id) {
-      console.error('Cannot add comment: No current track');
-      return;
-    }
 
-    try {
-      // Add comment to backend
-      const newComment = await addCommentToTrack(currentTrack.id, comment.text);
-      
-      // Format the comment to match our frontend structure
-      const formattedComment: Comment = {
-        id: newComment._id,
-        userId: newComment.userId._id || newComment.userId,
-        username: newComment.userId.name || comment.username,
-        text: newComment.text,
-        timestamp: newComment.createdAt
-      };
-      
-      // Update the comments state
-      setComments(prev => [...prev, formattedComment]);
-    } catch (error: any) {
-      console.error('Error adding comment:', error);
-      // Fallback to local-only comment if backend fails
-      const fallbackComment: Comment = {
-        id: Date.now().toString(),
-        ...comment,
-        timestamp: new Date().toISOString()
-      };
-      setComments(prev => [...prev, fallbackComment]);
-    }
-  };
-
-  const removeComment = (commentId: string) => {
-    setComments(prev => prev.filter(comment => comment.id !== commentId));
-  };
   
-  // Function to clear all favorites (useful for removing mock/test data)
-  const clearAllFavorites = async () => {
-    // First clear the local state
-    setFavorites([]);
-    
-    // Then remove all favorites from the backend
-    try {
-      // Get the current favorites to remove them individually
-      const currentFavorites = [...favorites];
-      
-      // Remove each favorite track from the backend
-      for (const track of currentFavorites) {
-        await removeTrackFromFavorites(track.id);
-      }
-      
-      console.log(`Removed ${currentFavorites.length} tracks from favorites`);
-    } catch (error) {
-      console.error('Error removing favorites from backend:', error);
-      // If backend removal fails, at least we cleared the local state
-    }
-    
-    // Also notify that favorites have been updated
-    window.dispatchEvent(new CustomEvent('favoritesUpdated'));
-  };
 
-  // New function to load comments from backend
-  const loadComments = async (trackId: string) => {
-    try {
-      const trackComments = await fetchCommentsForTrack(trackId);
-      // Convert timestamp format if needed
-      const formattedComments = trackComments.map((comment: any) => ({
-        id: comment._id,
-        userId: comment.userId._id || comment.userId,
-        username: comment.userId.name || 'Unknown User',
-        text: comment.text,
-        timestamp: comment.createdAt
-      }));
-      setComments(formattedComments);
-    } catch (error: any) {
-      console.error('Error loading comments:', error);
-      setComments([]);
-    }
-  };
 
   // Add setVolume function to update volume
   const updateVolume = (newVolume: number) => {
@@ -1657,113 +1348,8 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  // Add shareTrack function using modern Web Share API
-  const shareTrack = async (platform: string) => {
-    if (!currentTrack) return;
-    
-    try {
-      const trackUrl = `${window.location.origin}/tracks/${currentTrack.id}`;
-      
-      // Use the modern Web Share API utility
-      const result = await shareContent(platform, currentTrack.title, trackUrl, currentTrack.coverImage);
-      
-      if (!result.success) {
-        throw new Error('Share failed');
-      }
-      
-      // Show appropriate message based on share method
-      if (result.method === 'native') {
-        console.log('✅ Shared via native Web Share API');
-      } else if (result.method === 'copy') {
-        console.log('✅ Link copied to clipboard');
-      } else {
-        console.log(`✅ Shared to ${platform}`);
-      }
-      
-    } catch (error) {
-      console.error('Error sharing track:', error);
-      // Final fallback - just copy the URL
-      try {
-        const trackUrl = `${window.location.origin}/tracks/${currentTrack.id}`;
-        await navigator.clipboard.writeText(trackUrl);
-        console.log('✅ Fallback: Link copied to clipboard');
-      } catch (clipboardError) {
-        console.error('Failed to copy link:', clipboardError);
-      }
-    }
-  };
 
-  // Add downloadTrack function
-  // Helper function to mark redirect as completed when user returns
-  const markRedirectCompleted = () => {
-    localStorage.setItem('download_redirect_completed', 'true');
-    localStorage.removeItem('download_redirect_initiated');
-  };
 
-  const downloadTrack = async () => {
-    if (!currentTrack) return;
-    
-    // Open the external redirect link in a new tab every time download is clicked
-    window.open('https://otieu.com/4/10526535', '_blank');
-    
-    // Allow the download to proceed in the current tab
-    
-    // Check if the track is a beat
-    const isBeat = currentTrack.type === 'beat' || 
-                  (currentTrack.title && currentTrack.title.toLowerCase().includes('beat'));
-    
-    if (isBeat) {
-      // For beats, check if it's free or paid - handle missing paymentType by defaulting to 'free'
-      const paymentType = currentTrack.paymentType || 'free';
-      if (paymentType === 'paid') {
-        // For paid beats, we need to ensure we have the creator's WhatsApp number
-        let creatorWhatsapp = currentTrack.creatorWhatsapp;
-        
-        // If we don't have the WhatsApp number, fetch it directly
-        if (!creatorWhatsapp && currentTrack.creatorId) {
-          const { fetchCreatorWhatsapp } = await import('@/services/trackService');
-          const whatsappResult = await fetchCreatorWhatsapp(currentTrack.creatorId);
-          if (whatsappResult) {
-            creatorWhatsapp = whatsappResult;
-          }
-        }
-        
-        if (creatorWhatsapp) {
-          // Open WhatsApp with pre-filled message
-          const message = `Hi, I'm interested in your beat "${currentTrack.title}" that I found on MuzikaX.`;
-          window.open(`https://wa.me/${creatorWhatsapp}?text=${encodeURIComponent(message)}`, '_blank');
-        } else {
-          // No WhatsApp contact available
-          alert('This is a paid beat that requires contacting the creator via WhatsApp to obtain. Unfortunately, the creator has not provided their WhatsApp contact information.');
-        }
-      } else {
-        // Free beat - allow download
-        // Create a temporary link element
-        const link = document.createElement('a');
-        link.href = currentTrack.audioUrl;
-        link.download = `${currentTrack.title.replace(/\s+/g, '_')}.mp3`; // Suggest a filename
-        
-        // Trigger the download
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        
-
-      }
-      return;
-    }
-    
-    // For non-beat tracks, proceed with normal download
-    // Create a temporary link element
-    const link = document.createElement('a');
-    link.href = currentTrack.audioUrl;
-    link.download = `${currentTrack.title.replace(/\s+/g, '_')}.mp3`; // Suggest a filename
-    
-    // Trigger the download
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   return (
     <AudioPlayerContext.Provider
@@ -1821,7 +1407,6 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
         setPlaybackRate,
         shareTrack,
         downloadTrack, // Export downloadTrack function
-        markRedirectCompleted,
         clearAllFavorites,
         // Music visualization properties
         audioAnalyser: analyserRef.current,

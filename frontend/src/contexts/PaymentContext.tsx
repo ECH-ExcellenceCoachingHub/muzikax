@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useState, ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, ReactNode } from 'react'
 import ItecPayPayment from '../components/ItecPayPayment'
 
 interface PaymentData {
@@ -32,6 +32,19 @@ export function PaymentProvider({ children }: { children: ReactNode }) {
     setIsPaymentVisible(false)
     setPaymentData(null)
   }
+
+  // Code outside React (the player's preview limit and download button) asks for
+  // the checkout with this event; the provider is always mounted, so it is never missed
+  useEffect(() => {
+    const onRequest = (event: Event) => {
+      const detail = (event as CustomEvent<PaymentData>).detail
+      if (!detail?.trackId || !(detail.price > 0)) return
+      setPaymentData(detail)
+      setIsPaymentVisible(true)
+    }
+    window.addEventListener('requestTrackPayment', onRequest)
+    return () => window.removeEventListener('requestTrackPayment', onRequest)
+  }, [])
 
   const handleSuccess = (downloadLink: string) => {
     hidePayment()

@@ -40,7 +40,7 @@ const ModernAudioPlayer = () => {
   const [toast, setToast] = useState<{message: string, type: 'success' | 'error'} | null>(null);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const { showPayment, hidePayment, isPaymentVisible, paymentData } = usePayment();
+  const { hidePayment, isPaymentVisible, paymentData } = usePayment();
   
   // Set mounted state
   useEffect(() => {
@@ -62,25 +62,6 @@ const ModernAudioPlayer = () => {
       return () => window.removeEventListener('resize', checkIsMobile);
     }
   }, []);
-
-  // Listen for payment requests from AudioPlayerContext
-  useEffect(() => {
-    const handlePaymentRequest = (event: CustomEvent) => {
-      const { trackId, trackTitle, price, audioUrl } = event.detail;
-      showPayment({
-        trackId,
-        trackTitle,
-        price,
-        audioUrl
-      });
-    };
-
-    window.addEventListener('requestTrackPayment', handlePaymentRequest as EventListener);
-    
-    return () => {
-      window.removeEventListener('requestTrackPayment', handlePaymentRequest as EventListener);
-    };
-  }, [showPayment]);
 
   // Handle successful payment
   const handlePaymentSuccess = () => {
