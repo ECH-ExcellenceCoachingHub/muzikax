@@ -30,7 +30,7 @@ interface TrackAnalytics {
 
 export default function ProfileAnalytics() {
   const router = useRouter()
-  const { user, logout } = useAuth()
+  const { user, logout, isLoading: isAuthLoading } = useAuth()
   
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null)
   const [trackAnalytics, setTrackAnalytics] = useState<TrackAnalytics[]>([])
@@ -39,13 +39,16 @@ export default function ProfileAnalytics() {
   const [selectedPeriod, setSelectedPeriod] = useState<'all' | 'month' | 'week'>('all')
 
   useEffect(() => {
+    // The saved session is restored after the first render; wait for it.
+    if (!user && isAuthLoading) return
+
     const fetchAnalytics = async () => {
       try {
         setLoading(true)
         setError(null)
 
         if (!user) {
-          router.push('/auth/login?redirect=/profile/analytics')
+          router.push('/login?redirect=/profile/analytics')
           return
         }
 
@@ -86,7 +89,7 @@ export default function ProfileAnalytics() {
     }
 
     fetchAnalytics()
-  }, [user, router])
+  }, [user, isAuthLoading, router])
 
   const handleLogout = async () => {
     await logout()

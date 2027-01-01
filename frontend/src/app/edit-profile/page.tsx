@@ -19,7 +19,7 @@ interface UserProfile {
 
 export default function EditProfile() {
   const router = useRouter()
-  const { user, updateProfile, fetchUserProfile } = useAuth()
+  const { user, updateProfile, fetchUserProfile, isLoading: isAuthLoading } = useAuth()
   
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -46,8 +46,10 @@ export default function EditProfile() {
 
   // Load user data on mount
   useEffect(() => {
+    // The saved session is restored after the first render; wait for it.
+    if (!user && isAuthLoading) return
     if (!user) {
-      router.push('/auth/login?redirect=/edit-profile')
+      router.push('/login?redirect=/edit-profile')
       return
     }
 
@@ -64,7 +66,7 @@ export default function EditProfile() {
         setAvatarPreview(user.avatar)
       }
     }
-  }, [user, router])
+  }, [user, isAuthLoading, router])
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target

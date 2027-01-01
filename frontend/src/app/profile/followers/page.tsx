@@ -70,7 +70,7 @@ export default function FollowersPage() {
       
       if (!currentUserData) {
         console.log('No user found, redirecting to login')
-        router.push('/auth/login?redirect=/profile/followers')
+        router.push('/login?redirect=/profile/followers')
         return
       }
 
@@ -79,7 +79,7 @@ export default function FollowersPage() {
       
       if (!token) {
         console.error('No token found')
-        router.push('/auth/login?redirect=/profile/followers')
+        router.push('/login?redirect=/profile/followers')
         return
       }
 

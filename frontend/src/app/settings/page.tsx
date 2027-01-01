@@ -7,7 +7,7 @@ import { useAuth } from '@/contexts/AuthContext'
 
 export default function SettingsPage() {
   const router = useRouter()
-  const { user, fetchUserProfile } = useAuth()
+  const { user, fetchUserProfile, isLoading: isAuthLoading } = useAuth()
   const [isSaving, setIsSaving] = useState(false)
   const [showLogoutModal, setShowLogoutModal] = useState(false)
 
@@ -27,6 +27,11 @@ export default function SettingsPage() {
     window.location.reload()
   }
 
+  // Don't flash "Please log in" while the saved session is being restored.
+  if (!user && isAuthLoading) {
+    return <div className="min-h-screen bg-background" />
+  }
+
   if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -34,7 +39,7 @@ export default function SettingsPage() {
           <h2 className="text-2xl font-bold mb-4 text-text-primary">Please log in</h2>
           <p className="text-gray-400 mb-6">You need to be logged in to view settings</p>
           <button
-            onClick={() => router.push('/auth/login')}
+            onClick={() => router.push('/login')}
             className="inline-block bg-primary hover:bg-primary/80 text-on-flame py-2 px-6 rounded-full transition-colors"
           >
             Log in
