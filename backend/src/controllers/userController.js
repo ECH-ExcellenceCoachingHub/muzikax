@@ -7,6 +7,7 @@ exports.updateOwnProfile = exports.followCreator = exports.getCreatorAnalytics =
 const User_1 = require("../models/User");
 const Track_1 = require("../models/Track");
 const bcryptjs_1 = require("bcryptjs");
+const { PUBLIC_CREATOR_FIELDS, PUBLIC_USER_FIELDS } = require('../utils/publicUserFields');
 // Get all users (admin only)
 const getUsers = async (req, res) => {
     try {
@@ -37,7 +38,7 @@ const getPublicCreators = async (req, res) => {
         const limit = parseInt(req.query['limit']) || 10;
         // Find users with role 'creator' and sort by followersCount descending
         const creators = await User_1.find({ role: 'creator' })
-            .select('-password')
+            .select(PUBLIC_CREATOR_FIELDS)
             .sort({ followersCount: -1, createdAt: -1 })
             .limit(limit);
         res.json({
@@ -550,7 +551,7 @@ const getAllUsers = async (req, res) => {
         // Get all users except the current user
         const users = await User_1.find({ 
             _id: { $ne: currentUserId } 
-        }).select('-password');
+        }).select(PUBLIC_USER_FIELDS);
 
         res.json({
             users
@@ -581,7 +582,7 @@ const getUserFollowers = async (req, res) => {
         // Get all users who have this user in their following array
         const followers = await User_1.find({ 
             following: userId 
-        }).select('-password');
+        }).select(PUBLIC_USER_FIELDS);
 
         res.json({
             followers
@@ -605,7 +606,7 @@ const getUserFollowing = async (req, res) => {
         }
         
         // Find user and populate following array
-        const user = await User_1.findById(userId).populate('following', '-password');
+        const user = await User_1.findById(userId).populate('following', PUBLIC_USER_FIELDS);
         if (!user) {
             return res.status(404).json({ message: 'User not found' });
         }

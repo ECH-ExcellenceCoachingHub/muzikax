@@ -11,6 +11,7 @@ const geoip = require('geoip-lite');
 const { isValidObjectId } = require("mongoose");
 const { deleteFromS3, getDownloadSignedUrl, signTrackUrls } = require("../utils/s3");
 const redisCache = require('../utils/redisCache');
+const { literalPattern } = require('../utils/searchText');
 
 // import User from '../models/User'; // Not used in this controller
 // Upload track
@@ -81,7 +82,7 @@ const getAllTracks = async (req, res) => {
         
         // Search by title
         if (req.query['search']) {
-            query.title = { $regex: req.query['search'], $options: 'i' };
+            query.title = { $regex: literalPattern(req.query['search']), $options: 'i' };
         }
         
         // Filter by type

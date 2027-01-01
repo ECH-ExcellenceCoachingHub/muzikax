@@ -1,6 +1,7 @@
 const Playlist = require('../models/Playlist');
 const Track = require('../models/Track');
 const User = require('../models/User');
+const { literalPattern } = require('../utils/searchText');
 
 // Get all playlists (admin view)
 const getAllPlaylists = async (req, res) => {
@@ -133,8 +134,8 @@ const searchTracks = async (req, res) => {
     // Add text search if query provided
     if (query) {
       searchQuery.$or = [
-        { title: { $regex: query, $options: 'i' } },
-        { description: { $regex: query, $options: 'i' } }
+        { title: { $regex: literalPattern(query), $options: 'i' } },
+        { description: { $regex: literalPattern(query), $options: 'i' } }
       ];
     }
     

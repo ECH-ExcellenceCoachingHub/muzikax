@@ -1,6 +1,7 @@
 const Challenge = require('../models/Challenge');
 const User = require('../models/User');
 const CommunityPost = require('../models/CommunityPost');
+const { literalPattern } = require('../utils/searchText');
 
 // Create a new challenge
 exports.createChallenge = async (req, res) => {
@@ -110,8 +111,8 @@ exports.getChallenges = async (req, res) => {
     
     if (search) {
       query.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { description: { $regex: search, $options: 'i' } }
+        { title: { $regex: literalPattern(search), $options: 'i' } },
+        { description: { $regex: literalPattern(search), $options: 'i' } }
       ];
     }
 

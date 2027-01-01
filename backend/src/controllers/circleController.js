@@ -1,6 +1,7 @@
 const Circle = require('../models/Circle');
 const User = require('../models/User');
 const CommunityPost = require('../models/CommunityPost');
+const { literalPattern } = require('../utils/searchText');
 
 // Create a new circle
 exports.createCircle = async (req, res) => {
@@ -118,8 +119,8 @@ exports.getCircles = async (req, res) => {
     
     if (search) {
       query.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { description: { $regex: search, $options: 'i' } }
+        { name: { $regex: literalPattern(search), $options: 'i' } },
+        { description: { $regex: literalPattern(search), $options: 'i' } }
       ];
     }
 

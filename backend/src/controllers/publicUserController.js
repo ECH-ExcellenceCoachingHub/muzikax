@@ -1,4 +1,5 @@
 const User = require('../models/User');
+const { cleanSearchText, containsRegex } = require('../utils/searchText');
 
 // Get all users for chat functionality (accessible to authenticated users)
 exports.getUsersForChat = async (req, res) => {
@@ -15,12 +16,10 @@ exports.getUsersForChat = async (req, res) => {
     let query = { _id: { $ne: currentUserId } };
     
     // Add search functionality if search term provided
-    if (search) {
-      const searchRegex = new RegExp(search, 'i'); // Case insensitive search
-      query.$or = [
-        { name: { $regex: searchRegex } },
-        { email: { $regex: searchRegex } }
-      ];
+    // Name only: matching on email would let anyone probe which addresses have accounts
+    const searchText = cleanSearchText(search);
+    if (searchText) {
+      query.name = containsRegex(searchText);
     }
 
     // Get users with pagination

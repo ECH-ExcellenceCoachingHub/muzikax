@@ -1,5 +1,6 @@
 const LiveRoom = require('../models/LiveRoom');
 const User = require('../models/User');
+const { literalPattern } = require('../utils/searchText');
 
 // Create a new live room
 exports.createLiveRoom = async (req, res) => {
@@ -111,8 +112,8 @@ exports.getLiveRooms = async (req, res) => {
     
     if (search) {
       query.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { description: { $regex: search, $options: 'i' } }
+        { title: { $regex: literalPattern(search), $options: 'i' } },
+        { description: { $regex: literalPattern(search), $options: 'i' } }
       ];
     }
 

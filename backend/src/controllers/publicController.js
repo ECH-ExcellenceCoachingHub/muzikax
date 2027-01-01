@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.getPublicCreatorStats = exports.getPublicCreatorProfile = exports.getPublicCreators = void 0;
 const User_1 = require("../models/User");
 const Track_1 = require("../models/Track");
+const { PUBLIC_CREATOR_FIELDS } = require('../utils/publicUserFields');
 /**
  * Get public creators (accessible to all users)
  * This endpoint is completely public and requires no authentication
@@ -15,7 +16,7 @@ const getPublicCreators = async (req, res) => {
         const limit = parseInt(req.query['limit']) || 10;
         // Find users with role 'creator' and sort by followersCount descending
         const creators = await User_1.find({ role: 'creator' })
-            .select('-password')
+            .select(PUBLIC_CREATOR_FIELDS)
             .sort({ followersCount: -1, createdAt: -1 })
             .limit(limit);
         res.json({
@@ -48,10 +49,10 @@ const getPublicCreatorProfile = async (req, res) => {
         const isValidObjectId = /^[0-9a-fA-F]{24}$/.test(creatorId);
         if (isValidObjectId) {
             // If it's a valid ObjectId, search by ID
-            creator = await User_1.findById(creatorId).select('-password').maxTimeMS(5000);
+            creator = await User_1.findById(creatorId).select(PUBLIC_CREATOR_FIELDS).maxTimeMS(5000);
         } else {
             // If it's not a valid ObjectId, search by name
-            creator = await User_1.findOne({ name: creatorId }).select('-password').maxTimeMS(5000);
+            creator = await User_1.findOne({ name: creatorId }).select(PUBLIC_CREATOR_FIELDS).maxTimeMS(5000);
         }
         
         // Check if user exists and has creator role
@@ -89,10 +90,10 @@ const getPublicCreatorStats = async (req, res) => {
         const isValidObjectId = /^[0-9a-fA-F]{24}$/.test(creatorId);
         if (isValidObjectId) {
             // If it's a valid ObjectId, search by ID
-            creator = await User_1.findById(creatorId).select('-password').maxTimeMS(5000);
+            creator = await User_1.findById(creatorId).select(PUBLIC_CREATOR_FIELDS).maxTimeMS(5000);
         } else {
             // If it's not a valid ObjectId, search by name
-            creator = await User_1.findOne({ name: creatorId }).select('-password').maxTimeMS(5000);
+            creator = await User_1.findOne({ name: creatorId }).select(PUBLIC_CREATOR_FIELDS).maxTimeMS(5000);
         }
         
         // Check if user exists and has creator role

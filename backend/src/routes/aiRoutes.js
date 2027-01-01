@@ -5,6 +5,7 @@ const Track = require('../models/Track');
 const Playlist = require('../models/Playlist');
 const { protect, verifyAccessToken } = require('../utils/jwt');
 const User = require('../models/User');
+const { literalPattern } = require('../utils/searchText');
 
 const MAX_MESSAGE_CHARS = 1000;
 const MAX_HISTORY_MESSAGES = 10;
@@ -137,9 +138,9 @@ router.post('/chat', async (req, res) => {
       const searchQuery = {
         $or: searchTerms.map(term => ({
           $or: [
-            { genre: { $regex: term, $options: 'i' } },
-            { tags: { $regex: term, $options: 'i' } },
-            { title: { $regex: term, $options: 'i' } }
+            { genre: { $regex: literalPattern(term), $options: 'i' } },
+            { tags: { $regex: literalPattern(term), $options: 'i' } },
+            { title: { $regex: literalPattern(term), $options: 'i' } }
           ]
         }))
       };
@@ -195,8 +196,8 @@ router.post('/chat', async (req, res) => {
           // Search by title and artist
           const query = {
             $or: [
-              { title: { $regex: track.title, $options: 'i' } },
-              { artist: { $regex: track.artist, $options: 'i' } }
+              { title: { $regex: literalPattern(track.title), $options: 'i' } },
+              { artist: { $regex: literalPattern(track.artist), $options: 'i' } }
             ]
           };
           
@@ -231,9 +232,9 @@ router.post('/chat', async (req, res) => {
         const keywords = aiResponse.recommendations?.query || aiResponse.mood || 'Afrobeats';
         const broadQuery = {
           $or: [
-            { title: { $regex: keywords, $options: 'i' } },
-            { genre: { $regex: keywords, $options: 'i' } },
-            { tags: { $regex: keywords, $options: 'i' } }
+            { title: { $regex: literalPattern(keywords), $options: 'i' } },
+            { genre: { $regex: literalPattern(keywords), $options: 'i' } },
+            { tags: { $regex: literalPattern(keywords), $options: 'i' } }
           ]
         };
         
@@ -292,10 +293,10 @@ router.post('/create-playlist', protect, async (req, res) => {
     // Search for matching tracks
     const searchQuery = {};
     if (recommendations.query.mood) {
-      searchQuery.tags = { $regex: recommendations.query.mood, $options: 'i' };
+      searchQuery.tags = { $regex: literalPattern(recommendations.query.mood), $options: 'i' };
     }
     if (recommendations.query.genre) {
-      searchQuery.genre = { $regex: recommendations.query.genre, $options: 'i' };
+      searchQuery.genre = { $regex: literalPattern(recommendations.query.genre), $options: 'i' };
     }
 
     const tracks = await Track.find(searchQuery)
@@ -357,11 +358,11 @@ router.post('/recommend', async (req, res) => {
     const searchQuery = {};
     
     if (recommendations.query.mood) {
-      searchQuery.tags = { $regex: recommendations.query.mood, $options: 'i' };
+      searchQuery.tags = { $regex: literalPattern(recommendations.query.mood), $options: 'i' };
     }
     
     if (recommendations.query.genre) {
-      searchQuery.genre = { $regex: recommendations.query.genre, $options: 'i' };
+      searchQuery.genre = { $regex: literalPattern(recommendations.query.genre), $options: 'i' };
     }
 
     const tracks = await Track.find(searchQuery)
@@ -382,8 +383,8 @@ router.post('/recommend', async (req, res) => {
     
     // Fallback to basic search
     const fallbackQuery = {};
-    if (genre) fallbackQuery.genre = { $regex: genre, $options: 'i' };
-    if (mood) fallbackQuery.tags = { $regex: mood, $options: 'i' };
+    if (genre) fallbackQuery.genre = { $regex: literalPattern(genre), $options: 'i' };
+    if (mood) fallbackQuery.tags = { $regex: literalPattern(mood), $options: 'i' };
 
     const tracks = await Track.find(fallbackQuery)
       .sort({ plays: -1 })

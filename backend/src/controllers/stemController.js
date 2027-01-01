@@ -9,7 +9,9 @@ const fs = require('fs');
 const axios = require('axios');
 const { spawn } = require('child_process');
 const { createStemProcessingNotification, createStemCompletionNotification } = require('./notificationController');
-const { isAllowedTrackAudioUrl } = require('../utils/audioUrlAllowlist');
+const os = require('os');
+const { pipeline } = require('stream/promises');
+const { isAllowedTrackAudioUrl, AUDIO_URL_MESSAGE } = require('../utils/audioUrlAllowlist');
 const { toFetchableUrl } = require('../utils/trackPreview');
 
 const STEM_NAMES = ['vocals', 'drums', 'bass', 'other'];
@@ -201,86 +203,162 @@ const uploadWithStemSeparation = async (req, res) => {
   try {
     const { title, description, genre, type, audioURL, coverURL, releaseDate, collaborators, copyrightAccepted, paymentType, price } = req.body;
     const user = req.user;
-    
+
     // Validate required fields
-    if (!title || !audioURL) {
+    if (typeof title !== 'string' || !title.trim() || typeof audioURL !== 'string' || !audioURL) {
       return res.status(400).json({ error: 'Title and audio URL are required' });
     }
-    
+
+    // The URL is later downloaded by the server and fed to the stem separator:
+    // only our storage, Uploadcare or Google Drive, never a server path or internal address
+    if (!isAllowedTrackAudioUrl(audioURL)) {
+      return res.status(400).json({ error: AUDIO_URL_MESSAGE });
+    }
+
     // Validate copyright policy acceptance
     if (copyrightAccepted !== true) {
       return res.status(400).json({ error: 'Copyright policy must be accepted' });
     }
-    
+
+    // Stem separation is heavy (minutes of CPU per track): refuse when the queue is full
+    if (stemQueue.length >= MAX_QUEUED_STEM_JOBS) {
+      return res.status(503).json({ error: 'Stem separation is busy right now. Please upload without stems or try again later.' });
+    }
+
     // Create the track first
     const track = await Track.create({
       creatorId: user._id,
       creatorType: user.creatorType,
-      title,
+      title: title.trim(),
       description: description || '',
       genre: genre || 'afrobeat',
       type: type || 'song',
-      audioURL,  // ← Regular URL for immediate playback
+      audioURL,  // Regular URL for immediate playback
       coverURL: coverURL || '',
       releaseDate: releaseDate || new Date(),
       collaborators: collaborators || [],
       copyrightAccepted: copyrightAccepted,
       paymentType: paymentType || 'free',
       price: price || 0,
-      hasStems: false,  // ← Will be true when processing completes
-      stemProcessingStatus: 'processing',  // ← Currently processing
-      isPublic: true  // ← PUBLIC IMMEDIATELY for regular playback
+      hasStems: false,  // Will be true when processing completes
+      stemProcessingStatus: 'processing',
+      isPublic: true  // Public immediately for regular playback
     });
-    
+
     // Create notification for artist (shows progress bar)
     await createStemProcessingNotification(track._id.toString(), user._id.toString(), title);
-    
-    // Queue for stem separation (async)
-    separateStemsInBackground(track._id.toString(), audioURL);
-    
+
+    // Queue for stem separation (runs in the background, one job at a time)
+    queueStemSeparation(track._id.toString(), audioURL);
+
     res.json({
       message: 'Track queued for stem separation',
       trackId: track._id,
-      estimatedTime: '2-3 minutes'
+      queuePosition: stemQueue.length,
+      estimatedTime: `${2 * stemQueue.length}-${3 * stemQueue.length} minutes`
     });
-    
+
   } catch (error) {
     console.error('Error uploading with stem separation:', error);
     res.status(500).json({ error: 'Failed to process track' });
   }
 };
 
+// ---- Background stem separation ----
+// One job runs at a time; the rest wait. Demucs uses several GB of memory and
+// all CPU cores, so running jobs side by side would stall the API server.
+const MAX_QUEUED_STEM_JOBS = Number(process.env.MAX_QUEUED_STEM_JOBS || 5);
+const MAX_STEM_SOURCE_BYTES = Number(process.env.MAX_STEM_SOURCE_MB || 200) * 1024 * 1024;
+const STEM_JOB_TIMEOUT_MS = 30 * 60 * 1000;
+const stemQueue = []; // includes the running job
+let stemWorkerRunning = false;
+
+const queueStemSeparation = (trackId, audioURL) => {
+  stemQueue.push({ trackId, audioURL });
+  if (!stemWorkerRunning) runStemQueue();
+};
+
+const runStemQueue = async () => {
+  stemWorkerRunning = true;
+  while (stemQueue.length) {
+    const job = stemQueue[0];
+    try {
+      await separateStems(job.trackId, job.audioURL);
+    } catch (error) {
+      console.error(`❌ Stem separation failed for ${job.trackId}:`, error.message);
+      await Track.updateOne({ _id: job.trackId }, { hasStems: false, stemProcessingStatus: 'failed' }).catch(() => {});
+      const track = await Track.findById(job.trackId).select('creatorId').lean().catch(() => null);
+      if (track) await createStemCompletionNotification(job.trackId, track.creatorId, false).catch(() => {});
+    }
+    stemQueue.shift();
+  }
+  stemWorkerRunning = false;
+};
+
 /**
- * Background stem separation
+ * Download the audio into a private temp file. The separator only ever receives
+ * that local path: a URL or path chosen by the uploader never reaches Python or ffmpeg.
  */
-const separateStemsInBackground = async (trackId, audioPath) => {
+const downloadAudioToTemp = async (audioURL) => {
+  const response = await axios.get(await toFetchableUrl(audioURL), {
+    responseType: 'stream',
+    timeout: 60000,
+    maxRedirects: 0, // a redirect could point anywhere, bypassing the host check
+    maxContentLength: MAX_STEM_SOURCE_BYTES
+  });
+  const declared = Number(response.headers['content-length'] || 0);
+  if (declared > MAX_STEM_SOURCE_BYTES) {
+    response.data.destroy();
+    throw new Error('Audio file is too large for stem separation');
+  }
+
+  const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'muzikax-stems-'));
+  const file = path.join(dir, 'source-audio');
+  let received = 0;
+  response.data.on('data', (chunk) => {
+    received += chunk.length;
+    if (received > MAX_STEM_SOURCE_BYTES) response.data.destroy(new Error('Audio file is too large for stem separation'));
+  });
   try {
-    console.log(`🎵 Starting background stem separation for ${trackId}...`);
-    
-    const pythonProcess = spawn('python', [
-      path.join(__dirname, '../../stem_separator.py'),
-      trackId,
-      audioPath
-    ]);
-    
-    pythonProcess.stdout.on('data', (data) => {
-      console.log(data.toString());
-    });
-    
-    pythonProcess.stderr.on('data', (data) => {
-      console.error(data.toString());
-    });
-    
-    pythonProcess.on('close', (code) => {
-      if (code === 0) {
-        console.log(`✅ Stem separation complete for ${trackId}`);
-      } else {
-        console.error(`❌ Stem separation failed for ${trackId} (exit code ${code})`);
-      }
-    });
-    
+    await pipeline(response.data, fs.createWriteStream(file, { mode: 0o600 }));
   } catch (error) {
-    console.error('Background separation error:', error);
+    await fs.promises.rm(dir, { recursive: true, force: true });
+    throw error;
+  }
+  return { dir, file };
+};
+
+const separateStems = async (trackId, audioURL) => {
+  console.log(`🎵 Starting background stem separation for ${trackId}...`);
+  // Re-check: the queue may outlive a config change, and this is the last gate before download
+  if (!isAllowedTrackAudioUrl(audioURL)) throw new Error('Audio URL is not allowed');
+
+  const { dir, file } = await downloadAudioToTemp(audioURL);
+  try {
+    await new Promise((resolve, reject) => {
+      const pythonProcess = spawn('python', [path.join(__dirname, '../../stem_separator.py'), trackId, file]);
+      const timer = setTimeout(() => {
+        pythonProcess.kill('SIGKILL');
+        reject(new Error('Stem separation timed out'));
+      }, STEM_JOB_TIMEOUT_MS);
+
+      pythonProcess.stdout.on('data', (data) => console.log(data.toString()));
+      pythonProcess.stderr.on('data', (data) => console.error(data.toString()));
+      pythonProcess.on('error', (error) => { clearTimeout(timer); reject(error); }); // e.g. python not installed
+      pythonProcess.on('close', (code) => {
+        clearTimeout(timer);
+        if (code === 0) {
+          console.log(`✅ Stem separation complete for ${trackId}`);
+          resolve();
+        } else {
+          // The script records the failure itself (status + notification)
+          console.error(`❌ Stem separation failed for ${trackId} (exit code ${code})`);
+          resolve();
+        }
+      });
+    });
+  } finally {
+    await fs.promises.rm(dir, { recursive: true, force: true }).catch(() => {});
   }
 };
 

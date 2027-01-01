@@ -9,6 +9,7 @@ import subprocess
 from pathlib import Path
 import shutil
 import pymongo
+from bson import ObjectId
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -84,7 +85,8 @@ def update_track_stem_status(track_id: str, has_stems: bool = True, status: str 
             update_data['stemProgress'] = progress
         
         result = db.tracks.update_one(
-            {'_id': track_id},
+            # Track ids arrive as strings; MongoDB stores them as ObjectIds
+            {'_id': ObjectId(track_id)},
             {
                 '$set': update_data
             }
@@ -294,21 +296,21 @@ def process_upload(track_id: str, audio_file_path: str):
     print(f"Processing Upload: {track_id}")
     print(f"{'='*60}\n")
     
-    # Update status to 'processing' and keep private (isPublic=False), progress 10%
-    update_track_stem_status(track_id, has_stems=False, status='processing', is_public=False, progress=10)
+    # Update status to 'processing'; the track stays public for normal playback meanwhile
+    update_track_stem_status(track_id, has_stems=False, status='processing', is_public=True, progress=10)
     
     # Initialize separator
-    separator = StemSeparator(model='htdemucs_ft')  # Fast transformer model
+    separator = StemSeparator(model='demucs')  # _separate_with_demucs uses the htdemucs_ft model
     
     try:
         # Separate into stems (progress: 20% -> 70%)
         print("🎵 Starting stem separation... (this will take 1-3 minutes)")
-        update_track_stem_status(track_id, has_stems=False, status='processing', is_public=False, progress=20)
+        update_track_stem_status(track_id, has_stems=False, status='processing', is_public=True, progress=20)
         
         stems = separator.separate_track(track_id, audio_file_path)
         
         # Stems separated - update progress to 70%
-        update_track_stem_status(track_id, has_stems=False, status='processing', is_public=False, progress=70)
+        update_track_stem_status(track_id, has_stems=False, status='processing', is_public=True, progress=70)
         
         # Convert to MP3 for streaming (progress: 70% -> 95%)
         mp3_stems = {}
@@ -322,7 +324,7 @@ def process_upload(track_id: str, audio_file_path: str):
                 converted_count += 1
                 # Update progress after each stem conversion
                 progress = 70 + int((converted_count / total_stems) * 25)
-                update_track_stem_status(track_id, has_stems=False, status='processing', is_public=False, progress=progress)
+                update_track_stem_status(track_id, has_stems=False, status='processing', is_public=True, progress=progress)
             else:
                 mp3_stems[stem_name] = wav_path
         
