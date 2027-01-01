@@ -244,7 +244,7 @@ export default function OfflinePage() {
         </div>
       )}
 
-      <div className="max-w-5xl w-full mx-auto space-y-4 sm:space-y-6 lg:space-y-8 mt-12 sm:mt-14 md:mt-16 px-3 sm:px-4 md:px-6 lg:px-8 pb-24 md:pb-4">
+      <div className="max-w-5xl w-full mx-auto space-y-4 sm:space-y-6 lg:space-y-8 mt-4 md:mt-16 px-3 sm:px-4 md:px-6 lg:px-8 pb-24 md:pb-4">
         {/* Mobile Back Button */}
         <div className="md:hidden flex items-center justify-between mb-3 sm:mb-4">
           <button

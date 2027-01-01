@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 import Navbar from './Navbar';
 import MobileNavbar from './MobileNavbar';
+import { showsSiteNavbar } from './siteChrome';
 
 export default function ConditionalNavbar() {
   const pathname = usePathname();
@@ -20,10 +21,7 @@ export default function ConditionalNavbar() {
   }
   
   // Hide navbar on player page and admin routes
-  const isPlayerPage = pathname === '/player' || pathname === '/dj';
-  const isAdminRoute = pathname?.startsWith('/admin');
-  
-  if (isPlayerPage || isAdminRoute) {
+  if (!showsSiteNavbar(pathname)) {
     return null;
   }
   

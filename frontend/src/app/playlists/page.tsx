@@ -597,7 +597,7 @@ function PlaylistsContent() {
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-primary-light/10 rounded-full blur-[120px] animate-pulse delay-1000 -z-10"></div>
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-primary/5 to-primary-light/5 rounded-full blur-[150px] -z-10"></div>
       
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl pt-20 sm:pt-16 md:pt-12 lg:pt-8">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl pt-6 md:pt-12 lg:pt-8">
         {/* Modern Header with Gradient Background */}
         <div className="mb-6 sm:mb-8 md:mb-10 lg:mb-12 relative">
           <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-primary-light/20 rounded-2xl sm:rounded-3xl blur-xl -z-10"></div>

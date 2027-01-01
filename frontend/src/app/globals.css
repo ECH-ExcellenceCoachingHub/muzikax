@@ -2015,3 +2015,21 @@ img, video, canvas {
     50% { opacity: 1; }
   }
 }
+
+/* Now-playing equalizer bars (search results, library) */
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+[class*="animate-[eq"] { transform-origin: bottom; }
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[eq"] { animation: none !important; transform: scaleY(0.6); }
+}
+
+/* Room for the fixed mobile top bar (MobileNavbar: h-14, 1px border, plus the
+   iPhone notch area). Applied once, to <main>, by components/MainContent.tsx:
+   pages never add their own offset for the bar. Phones only; from md up the
+   desktop navbar is sticky and takes its own space. */
+@media (max-width: 767px) {
+  .mobile-header-offset { padding-top: calc(3.5rem + 1px + env(safe-area-inset-top, 0px)); }
+}

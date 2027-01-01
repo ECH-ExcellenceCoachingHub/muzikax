@@ -543,7 +543,7 @@ const CommunityContent = () => {
   );
 
   return (
-    <div className="min-h-screen pt-14 md:pt-0 bg-background">
+    <div className="min-h-screen bg-background">
       {/* Mobile Header with Back Button */}
       <div className="md:hidden sticky top-0 z-50 bg-gray-900/95 backdrop-blur-lg border-b border-gray-800">
         <div className="container mx-auto px-4 py-4">

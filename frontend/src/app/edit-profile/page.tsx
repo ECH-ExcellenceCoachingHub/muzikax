@@ -184,7 +184,7 @@ export default function EditProfile() {
   }
 
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 pt-14 md:pt-8 bg-background">
+    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 bg-background">
       {/* Header */}
       <div className="max-w-3xl mx-auto">
         {/* Back Button */}

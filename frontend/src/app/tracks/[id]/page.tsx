@@ -4,6 +4,7 @@ import { fetchTrackById, fetchTracksByCreatorPublic } from '../../../services/tr
 import Script from 'next/script';
 import TrackDetailClient from './TrackDetailClient';
 import TrackCard from '../../../components/TrackCard';
+import { safeJsonLd } from '../../../utils/jsonLd';
 
 interface Track {
   _id: string;
@@ -179,7 +180,7 @@ export default async function TrackDetailPage({ params }: { params: Promise<{ id
       : 'N/A';
 
   return (
-    <div className="min-h-screen py-8 pt-14 md:pt-8 bg-background">
+    <div className="min-h-screen py-8 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           {/* Track Detail Client (Header + Playback) */}
@@ -255,7 +256,7 @@ export default async function TrackDetailPage({ params }: { params: Promise<{ id
         id="track-structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: safeJsonLd({
             '@context': 'https://schema.org',
             '@type': 'MusicRecording',
             name: track.title,

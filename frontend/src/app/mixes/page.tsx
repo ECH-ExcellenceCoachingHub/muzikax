@@ -133,7 +133,7 @@ export default function PopularMixes() {
 
   if (loading) {
     return (
-      <div className="min-h-screen pt-20 sm:pt-6 bg-background">
+      <div className="min-h-screen pt-6 bg-background">
         {/* Hero Section - Hidden on mobile */}
         <div className="relative py-6 sm:py-10 lg:py-16 overflow-hidden hidden sm:block">
           {/* Background image with gradient overlay */}
@@ -187,7 +187,7 @@ export default function PopularMixes() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 pt-20 bg-background">
+      <div className="min-h-screen flex items-center justify-center px-4 md:pt-20 bg-background">
         <div className="text-center">
           <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-text-primary">Error loading mixes</h2>
           <p className="text-red-500 text-sm sm:text-base mb-4 px-2">Error: {error}</p>
@@ -203,7 +203,7 @@ export default function PopularMixes() {
   }
 
   return (
-    <div className="min-h-screen pt-20 sm:pt-6 bg-background">
+    <div className="min-h-screen pt-6 bg-background">
       {/* Hero Section - Hidden on mobile */}
       <div className="relative py-6 sm:py-10 lg:py-16 overflow-hidden hidden sm:block">
         {/* Background image with gradient overlay */}

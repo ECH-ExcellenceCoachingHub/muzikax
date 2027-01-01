@@ -57,7 +57,7 @@ function LiveList() {
   }, []);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 md:px-8 pt-20 md:pt-8 pb-28">
+    <div className="max-w-6xl mx-auto px-4 md:px-8 pt-6 md:pt-8 pb-28">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">MuzikaX Live</p>
@@ -217,7 +217,7 @@ function LiveRoom({ id }: { id: string }) {
 
   if (ended) {
     return (
-      <div className="max-w-xl mx-auto px-4 pt-28 pb-28 text-center">
+      <div className="max-w-xl mx-auto px-4 pt-10 md:pt-28 pb-28 text-center">
         <p className="text-xl font-bold text-text-primary">This live set has ended</p>
         <p className="text-sm text-text-secondary mt-1">Thanks for tuning in.</p>
         <button onClick={() => router.push('/live')} className="mt-6 h-10 px-5 rounded-full bg-primary hover:bg-primary-hover text-black text-sm font-bold">
@@ -230,7 +230,7 @@ function LiveRoom({ id }: { id: string }) {
   const cover = state?.nowPlaying?.cover || state?.host.avatar;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 md:px-8 pt-20 md:pt-8 pb-28 grid lg:grid-cols-[minmax(0,1fr)_22rem] gap-4">
+    <div className="max-w-6xl mx-auto px-4 md:px-8 pt-6 md:pt-8 pb-28 grid lg:grid-cols-[minmax(0,1fr)_22rem] gap-4">
       {/* Stage */}
       <section className="relative rounded-3xl overflow-hidden border border-border-light bg-surface min-h-[420px] flex flex-col">
         {cover && <div className="absolute inset-0 bg-cover bg-center scale-110 blur-2xl opacity-40" style={{ backgroundImage: `url(${cover})` }} />}

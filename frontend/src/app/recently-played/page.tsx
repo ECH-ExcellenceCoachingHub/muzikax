@@ -175,7 +175,7 @@ export default function RecentlyPlayed() {
   }
 
   return (
-    <div className="min-h-screen pt-20 sm:pt-24 md:pt-28 py-4 sm:py-8 md:py-12 bg-background">
+    <div className="min-h-screen pt-6 md:pt-28 py-4 sm:py-8 md:py-12 bg-background">
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10"></div>
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-primary-light/10 rounded-full blur-3xl -z-10"></div>
       

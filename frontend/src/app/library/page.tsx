@@ -1,1167 +1,719 @@
 'use client'
-import { getAccessToken } from '../../lib/authTokens';
 
-import { useState, useEffect } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { useAuth } from '../../contexts/AuthContext'
-import { useLanguage } from '../../contexts/LanguageContext'
+import { Suspense, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
-import { FaArrowLeft } from 'react-icons/fa'
-import { getUserProfile, getUserFollowers, getUserFollowing, getCreatorTracks } from '@/services/userService'
+import { useRouter, useSearchParams } from 'next/navigation'
+import {
+  FiBarChart2, FiChevronRight, FiClock, FiDollarSign, FiEdit2, FiHeart, FiList,
+  FiMusic, FiPause, FiPlay, FiPlus, FiSettings, FiUpload, FiUsers
+} from 'react-icons/fi'
+import { useAuth } from '@/contexts/AuthContext'
+import { useAudioPlayer } from '@/contexts/AudioPlayerContext'
+import type { Track as PlayerTrack } from '@/contexts/audioPlayer/types'
+import { apiJson } from '@/lib/apiClient'
+import { getAccessToken } from '@/lib/authTokens'
+import { getCreatorTracks, getUserFollowers, getUserFollowing, getUserProfile } from '@/services/userService'
 import { getRecentlyPlayed } from '@/services/recentlyPlayedService'
+import { compactNumber, PlayingBars } from '@/components/search/ResultCards'
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+// ---------------------------------------------------------------------------
+// Types and helpers
+// ---------------------------------------------------------------------------
+interface Profile {
+  id: string
+  name: string
+  avatar?: string
+  role?: string
+  creatorType?: string
+  followersCount: number
+  followingCount: number
+}
 
-interface UserProfile {
+interface Person {
   _id: string
   name: string
-  email: string
   avatar?: string
-  bio?: string
-  followersCount?: number
-  followingCount?: number
-  creatorType?: string
   role?: string
-  genres?: string[]
-  whatsappContact?: string
+  creatorType?: string
+  followersCount?: number
 }
 
-interface Track {
-  _id: string
+interface LibTrack {
+  id: string
   title: string
   artist: string
-  coverURL?: string
+  cover: string
+  audio: string
+  creatorId?: string
+  type?: 'song' | 'beat' | 'mix'
   plays?: number
   likes?: number
-  type?: 'song' | 'beat' | 'mix'
+  paymentType?: 'free' | 'paid'
+  price?: number
 }
 
-interface AnalyticsData {
-  totalTracks: number
+interface Analytics {
   totalPlays: number
   totalUniquePlays: number
   monthlyListeners: number
   totalLikes: number
-  topCountries: { country: string; count: number }[]
 }
 
-interface User {
-  _id: string
-  name: string
-  email: string
-  avatar?: string
-  role: string
-  creatorType?: string
-  followersCount: number
-  followingCount: number
-  bio?: string
+type Tab = 'overview' | 'playlists' | 'liked' | 'artists' | 'recent' | 'uploads' | 'followers'
+
+// Old ?tab= values still used by links elsewhere in the app
+const LEGACY_TABS: Record<string, Tab> = {
+  tracks: 'uploads',
+  recentlyPlayed: 'recent',
+  following: 'artists',
+  analytics: 'overview'
 }
 
-type TabType = 'overview' | 'tracks' | 'analytics' | 'followers' | 'following' | 'recentlyPlayed'
+// Tracks arrive in several shapes (favorites, history, uploads): normalise them once
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const toLibTrack = (t: any, fallbackArtist = ''): LibTrack => ({
+  id: String(t.id || t._id),
+  title: t.title || 'Untitled',
+  artist: t.artist || (t.creatorId && typeof t.creatorId === 'object' ? t.creatorId.name : '') || fallbackArtist,
+  cover: t.coverImage || t.coverURL || '',
+  audio: t.audioUrl || t.audioURL || '',
+  creatorId: t.creatorId && typeof t.creatorId === 'object' ? t.creatorId._id : t.creatorId,
+  type: t.type,
+  plays: t.plays,
+  likes: t.likes,
+  paymentType: t.paymentType,
+  price: t.price
+})
 
-export default function LibraryPage() {
-  const router = useRouter()
-  const searchParams = useSearchParams()
-  const { logout, isLoading: isAuthLoading } = useAuth()
-  const { t } = useLanguage()
-  
-  const [profile, setProfile] = useState<UserProfile | null>(null)
-  const [tracks, setTracks] = useState<Track[]>([])
-  const [analytics, setAnalytics] = useState<AnalyticsData | null>(null)
-  const [followers, setFollowers] = useState<User[]>([])
-  const [following, setFollowing] = useState<User[]>([])
-  const [recentlyPlayed, setRecentlyPlayed] = useState<Track[]>([])
-  const [loading, setLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState<TabType>('overview')
+const toPlayerTrack = (t: LibTrack): PlayerTrack => ({
+  id: t.id,
+  title: t.title,
+  artist: t.artist,
+  coverImage: t.cover,
+  audioUrl: t.audio,
+  creatorId: t.creatorId,
+  type: t.type || 'song',
+  plays: t.plays,
+  likes: t.likes,
+  paymentType: t.paymentType,
+  price: t.price
+})
 
-  // Get tab from URL query parameter
-  useEffect(() => {
-    const tab = searchParams.get('tab') as TabType
-    if (tab && ['overview', 'tracks', 'analytics', 'followers', 'following', 'recentlyPlayed'].includes(tab)) {
-      setActiveTab(tab)
-    } else {
-      setActiveTab('overview')
-    }
-  }, [searchParams])
-
-  // Fetch all data on mount
-  useEffect(() => {
-    if (isAuthLoading) return
-
-    let isMounted = true
-    
-    const fetchData = async () => {
-      try {
-        setLoading(true)
-        
-        const token = getAccessToken()
-        
-        if (!token) {
-          router.push('/auth/login?redirect=/library')
-          setLoading(false)
-          return
-        }
-
-        // Fetch user profile using dedicated service
-        const userProfile = await getUserProfile()
-        if (!userProfile) {
-          router.push('/auth/login?redirect=/library')
-          setLoading(false)
-          return
-        }
-        
-        const currentProfile = {
-          _id: userProfile.id,
-          name: userProfile.name,
-          email: userProfile.email,
-          avatar: userProfile.avatar,
-          bio: userProfile.bio,
-          followersCount: userProfile.followersCount || 0,
-          followingCount: userProfile.followingCount || 0,
-          creatorType: userProfile.creatorType,
-          role: userProfile.role,
-          genres: userProfile.genres,
-          whatsappContact: userProfile.whatsappContact
-        }
-        
-        if (isMounted) {
-          setProfile(currentProfile)
-        }
-
-        // Fetch tracks using dedicated service
-        try {
-          const tracksData = await getCreatorTracks()
-          if (isMounted) setTracks(tracksData)
-        } catch (err) {
-          console.error('Error fetching tracks:', err)
-        }
-
-        // Fetch analytics (only for creators)
-        try {
-          const analyticsResponse = await fetch(`${API_BASE_URL}/api/creator/analytics`, {
-            headers: { 'Authorization': `Bearer ${token}` }
-          })
-          
-          if (analyticsResponse.ok) {
-            const analyticsData = await analyticsResponse.json()
-            if (isMounted) setAnalytics(analyticsData)
-          }
-        } catch (err) {
-          console.error('Error fetching analytics:', err)
-        }
-
-        // Fetch followers and following using the current profile ID
-        if (currentProfile._id) {
-          try {
-            const followersData = await getUserFollowers(currentProfile._id)
-            if (isMounted) setFollowers(followersData)
-          } catch (err) {
-            console.error('Error fetching followers:', err)
-          }
-
-          try {
-            const followingData = await getUserFollowing(currentProfile._id)
-            if (isMounted) setFollowing(followingData)
-          } catch (err) {
-            console.error('Error fetching following:', err)
-          }
-        }
-
-        // Fetch recently played tracks from API
-        try {
-          const recentlyPlayedData = await getRecentlyPlayed()
-          if (isMounted && recentlyPlayedData && recentlyPlayedData.length > 0) {
-            // Transform API data to match Track interface
-            const transformedTracks = recentlyPlayedData.slice(0, 10).map((track: any) => ({
-              _id: track._id || track.id,
-              title: track.title,
-              artist: typeof track.creatorId === 'object' && track.creatorId !== null ? track.creatorId.name : (track.artist || 'Unknown Artist'),
-              coverURL: track.coverURL || track.coverImage,
-              plays: track.plays || 0,
-              likes: track.likes || 0,
-              type: track.type || 'song'
-            }))
-            setRecentlyPlayed(transformedTracks)
-          }
-        } catch (err) {
-          console.error('Error fetching recently played:', err)
-          // Silently fail - recently played is not critical
-        }
-
-      } catch (err) {
-        console.error('Error fetching library data:', err)
-      } finally {
-        if (isMounted) setLoading(false)
-      }
-    }
-
-    fetchData()
-    
-    return () => {
-      isMounted = false
-    }
-  }, [router, isAuthLoading])
-
-  const handleLogout = async () => {
-    await logout()
-    router.push('/')
-  }
-
-  if (isAuthLoading || loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
-          <p className="mt-4 text-gray-400 font-medium">Loading your library...</p>
-        </div>
-      </div>
-    )
-  }
-
-  if (!profile) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold mb-4 text-text-primary">Please log in</h2>
-          <p className="text-gray-400 mb-6">You need to be logged in to view your library</p>
-          <button
-            onClick={() => router.push('/auth/login?redirect=/library')}
-            className="inline-block bg-primary hover:bg-primary/80 text-on-flame py-2 px-6 rounded-full transition-colors"
-          >
-            Log in
-          </button>
-        </div>
-      </div>
-    )
-  }
-
+// ---------------------------------------------------------------------------
+// Small building blocks
+// ---------------------------------------------------------------------------
+function Section({ title, href, linkLabel = 'Show all', children }: {
+  title: string
+  href?: string | (() => void)
+  linkLabel?: string
+  children: React.ReactNode
+}) {
   return (
-    <div className="min-h-screen pb-24 md:pb-8 pt-14 md:pt-0 bg-background">
-      {/* Header - Desktop & Mobile */}
-      <div className="sticky top-0 z-50 bg-gray-900/95 backdrop-blur-lg border-b border-gray-800">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              {/* Mobile Back Button */}
-              <button
-                onClick={() => router.back()}
-                className="md:hidden text-gray-400 hover:text-white transition-colors p-2 -ml-2"
-                aria-label="Go back"
-              >
-                <FaArrowLeft className="w-5 h-5" />
-              </button>
-              <div>
-                <h1 className="text-2xl font-black text-text-primary">{t('myLibrary')}</h1>
-                <p className="text-sm text-gray-400">{t('manageMusicProfile')}</p>
-              </div>
-            </div>
-            <button
-              onClick={handleLogout}
-              className="bg-red-600/10 hover:bg-red-600/20 text-red-500 font-bold py-2 px-4 rounded-lg transition-all active:scale-95 border border-red-600/20"
-            >
-              Logout
-            </button>
-          </div>
-        </div>
+    <section>
+      <div className="mb-3 flex items-end justify-between">
+        <h2 className="text-lg font-bold text-foreground">{title}</h2>
+        {typeof href === 'string' ? (
+          <Link href={href} className="text-xs font-semibold uppercase tracking-wider text-text-muted hover:text-foreground">
+            {linkLabel}
+          </Link>
+        ) : href ? (
+          <button type="button" onClick={href} className="text-xs font-semibold uppercase tracking-wider text-text-muted hover:text-foreground">
+            {linkLabel}
+          </button>
+        ) : null}
       </div>
+      {children}
+    </section>
+  )
+}
 
-      {/* Profile Summary Card - Enhanced for Desktop */}
-      <div className="container mx-auto px-4 py-6">
-        <div className="bg-gradient-to-br from-primary/10 via-primary-light/5 to-primary-light/10 backdrop-blur-xl rounded-3xl border border-white/10 p-6 mb-6 shadow-2xl">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="w-20 h-20 rounded-full overflow-hidden border-3 border-gradient-to-r from-primary to-primary-light flex-shrink-0 shadow-lg ring-2 ring-white/10">
-                {profile.avatar ? (
-                  <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover" />
-                ) : (
-                  <div className="w-full h-full bg-primary flex items-center justify-center text-on-flame font-bold text-xl">
-                    {profile.name.charAt(0).toUpperCase()}
-                  </div>
-                )}
-              </div>
-              <div>
-                <h2 className="text-xl md:text-2xl font-black text-text-primary">{profile.name}</h2>
-                <p className="text-sm text-gray-400">{profile.email}</p>
-                {profile.role === 'creator' && (
-                  <span className="inline-block mt-2 text-xs px-3 py-1 bg-gradient-to-r from-primary/30 to-primary-light/30 text-white rounded-full font-semibold border border-primary/40">
-                    {profile.creatorType || 'Creator'}
-                  </span>
-                )}
-              </div>
-            </div>
-            
-            {/* Quick Stats - Desktop Layout */}
-            <div className="grid grid-cols-3 gap-4 md:gap-6 pt-4 md:pt-0 md:border-l md:border-white/10 md:pl-6">
-              <div className="text-center cursor-pointer hover:scale-105 transition-transform group" onClick={() => router.push('/library?tab=tracks')}>
-                <p className="text-2xl md:text-3xl font-black transition-all text-text-primary">{tracks.length}</p>
-                <p className="text-xs text-gray-400 uppercase tracking-wider mt-1 font-medium">Tracks</p>
-              </div>
-              <div className="text-center cursor-pointer hover:scale-105 transition-transform group" onClick={() => router.push('/library?tab=followers')}>
-                <p className="text-2xl md:text-3xl font-black transition-all text-text-primary">{(profile.followersCount || 0).toLocaleString()}</p>
-                <p className="text-xs text-gray-400 uppercase tracking-wider mt-1 font-medium">Followers</p>
-              </div>
-              <div className="text-center cursor-pointer hover:scale-105 transition-transform group" onClick={() => router.push('/library?tab=following')}>
-                <p className="text-2xl md:text-3xl font-black transition-all text-text-primary">{(profile.followingCount || 0).toLocaleString()}</p>
-                <p className="text-xs text-gray-400 uppercase tracking-wider mt-1 font-medium">Following</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Quick Navigation - Responsive Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4 mb-6">
-          {/* My Tracks */}
-          <button
-            onClick={() => router.push('/library?tab=tracks')}
-            className="p-4 rounded-2xl bg-gradient-to-br from-primary-light/15 to-primary-light/5 border border-primary-light/30 hover:border-primary-light/50 transition-all group active:scale-[0.98]"
-          >
-            <div className="flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-full bg-primary-light/20 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                <svg className="w-6 h-6 text-primary-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-                </svg>
-              </div>
-              <span className="text-sm font-semibold text-white">{t('myTracks')}</span>
-              <span className="text-xs text-gray-400 mt-1">{tracks.length} songs</span>
-            </div>
-          </button>
-
-          {/* Analytics */}
-          <button
-            onClick={() => router.push('/library?tab=analytics')}
-            className="p-4 rounded-2xl bg-gradient-to-br from-primary/15 to-primary/5 border border-primary/30 hover:border-primary/50 transition-all group active:scale-[0.98]"
-          >
-            <div className="flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-              <span className="text-sm font-semibold text-white">{t('analytics')}</span>
-              <span className="text-xs text-gray-400 mt-1">Insights</span>
-            </div>
-          </button>
-
-          {/* Monetization - Only for creators */}
-          {profile.role === 'creator' && (
-            <button
-              onClick={() => router.push('/monetization')}
-              className="p-4 rounded-2xl bg-gradient-to-br from-[#3DD68C]/15 to-[#3DD68C]/5 border border-[#3DD68C]/30 hover:border-[#3DD68C]/50 transition-all group active:scale-[0.98]"
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="w-12 h-12 rounded-full bg-[#3DD68C]/20 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                  <svg className="w-6 h-6 text-[#3DD68C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <span className="text-sm font-semibold text-white">{t('earn')}</span>
-                <span className="text-xs text-gray-400 mt-1">Earn money</span>
-              </div>
-            </button>
-          )}
-
-          {/* Settings */}
-          <button
-            onClick={() => router.push('/settings')}
-            className={`p-4 rounded-2xl bg-gradient-to-br from-[#FF5A4E]/15 to-[#FF5A4E]/5 border border-[#FF5A4E]/30 hover:border-[#FF5A4E]/50 transition-all group active:scale-[0.98] ${
-              profile.role !== 'creator' ? 'col-span-2 md:col-span-1' : ''
-            }`}
-          >
-            <div className="flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-full bg-[#FF5A4E]/20 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                <svg className="w-6 h-6 text-[#FF5A4E]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <span className="text-sm font-semibold text-white">{t('settings')}</span>
-              <span className="text-xs text-gray-400 mt-1">General</span>
-            </div>
-          </button>
-
-          {/* Followers - Hidden on mobile, visible on desktop */}
-          <button
-            onClick={() => router.push('/library?tab=followers')}
-            className="hidden md:flex p-4 rounded-2xl bg-gradient-to-br from-[#3DD68C]/15 to-[#3DD68C]/5 border border-[#3DD68C]/30 hover:border-[#3DD68C]/50 transition-all group active:scale-[0.98]"
-          >
-            <div className="flex flex-col items-center text-center">
-              <div className="w-12 h-12 rounded-full bg-[#3DD68C]/20 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
-                <svg className="w-6 h-6 text-[#3DD68C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-              </div>
-              <span className="text-sm font-semibold text-white">{t('followers')}</span>
-              <span className="text-xs text-gray-400 mt-1">{(profile.followersCount || 0).toLocaleString()}</span>
-            </div>
-          </button>
-        </div>
-
-        {/* Important Links - Privacy, Terms, Help */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-          {/* Privacy Policy */}
-          <Link
-            href="/privacy"
-            className="p-3 rounded-xl group active:scale-[0.98] flex items-center gap-3 mx-surface"
-          >
-            <div className="w-10 h-10 rounded-full bg-gray-700/50 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <svg className="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-              </svg>
-            </div>
-            <div className="text-left">
-              <span className="text-sm font-semibold text-white block">{t('privacyPolicy')}</span>
-              <span className="text-xs text-gray-400">Your data</span>
-            </div>
-          </Link>
-
-          {/* Terms of Use */}
-          <Link
-            href="/terms"
-            className="p-3 rounded-xl group active:scale-[0.98] flex items-center gap-3 mx-surface"
-          >
-            <div className="w-10 h-10 rounded-full bg-gray-700/50 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <svg className="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </div>
-            <div className="text-left">
-              <span className="text-sm font-semibold text-white block">{t('termsOfUse')}</span>
-              <span className="text-xs text-gray-400">Guidelines</span>
-            </div>
-          </Link>
-
-          {/* Help Center */}
-          <Link
-            href="/help"
-            className="p-3 rounded-xl group active:scale-[0.98] flex items-center gap-3 mx-surface"
-          >
-            <div className="w-10 h-10 rounded-full bg-gray-700/50 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <svg className="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <div className="text-left">
-              <span className="text-sm font-semibold text-white block">{t('helpCenter')}</span>
-              <span className="text-xs text-gray-400">Support</span>
-            </div>
-          </Link>
-
-          {/* Contact Us */}
-          <Link
-            href="/contact"
-            className="p-3 rounded-xl group active:scale-[0.98] flex items-center gap-3 mx-surface"
-          >
-            <div className="w-10 h-10 rounded-full bg-gray-700/50 flex items-center justify-center group-hover:scale-110 transition-transform">
-              <svg className="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <div className="text-left">
-              <span className="text-sm font-semibold text-white block">{t('contactUs')}</span>
-              <span className="text-xs text-gray-400">Get in touch</span>
-            </div>
-          </Link>
-        </div>
-
-        {/* Edit Profile & Settings Buttons */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
-          {/* Edit Profile */}
-          <button
-            onClick={() => router.push('/edit-profile')}
-            className="w-full p-4 rounded-2xl bg-gradient-to-r from-primary/20 via-primary/10 to-transparent border border-primary/40 hover:border-primary/60 transition-all group active:scale-[0.98] flex items-center gap-3 shadow-lg"
-          >
-            <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center group-hover:scale-110 transition-transform shadow-md">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-            </div>
-            <div className="text-left flex-1">
-              <span className="text-base font-bold text-white block">{t('editProfile')}</span>
-              <p className="text-xs text-gray-400 mt-0.5">{t('updateInfo')}</p>
-            </div>
-            <svg className="w-5 h-5 text-gray-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-
-          {/* General Settings */}
-          <button
-            onClick={() => router.push('/settings')}
-            className="w-full p-4 rounded-2xl bg-gradient-to-r from-primary/20 via-primary/10 to-transparent border border-primary/40 hover:border-primary/60 transition-all group active:scale-[0.98] flex items-center gap-3 shadow-lg"
-          >
-            <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center group-hover:scale-110 transition-transform shadow-md">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
-            <div className="text-left flex-1">
-              <span className="text-base font-bold text-white block">{t('settings')}</span>
-              <p className="text-xs text-gray-400 mt-0.5">Manage account & preferences</p>
-            </div>
-            <svg className="w-5 h-5 text-gray-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
-        </div>
-
-        {/* Recently Played */}
-        {recentlyPlayed.length > 0 && (
-          <div className="mb-6">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-base font-bold text-text-primary">Recently played</h3>
-              <button
-                onClick={() => router.push('/history')}
-                className="text-xs text-primary hover:text-primary/80 font-medium"
-              >
-                See all
-              </button>
-            </div>
-            <div className="flex overflow-x-auto gap-3 pb-2 scrollbar-hide -mx-4 px-4">
-              {recentlyPlayed.map((track) => (
-                <div
-                  key={track._id}
-                  className="flex-shrink-0 w-36 rounded-xl p-3 cursor-pointer group mx-surface"
-                  onClick={() => router.push(`/player?id=${track._id}`)}
-                >
-                  <div className="relative mb-3">
-                    <img
-                      src={track.coverURL || '/brand/cover-placeholder.svg'}
-                      alt={track.title}
-                      className="w-full aspect-square object-cover rounded-lg group-hover:scale-[1.04] transition-transform duration-300"
-                    />
-                    <div className="absolute inset-0 flex items-end justify-end p-2 sm:p-3 pointer-events-none">
-                      <span className="mx-card-play !static"><svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z" />
-                      </svg></span>
-                    </div>
-                  </div>
-                  <h4 className="text-sm font-semibold text-white truncate">{track.title}</h4>
-                  <p className="text-xs text-gray-400 truncate mt-1">{track.artist}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Tab Navigation - Inline Tabs for Mobile (Not Fixed Bottom) */}
-        <div className="md:hidden sticky top-14 z-40 bg-gray-900/95 backdrop-blur-lg border-b border-gray-800 -mx-4 px-4 mb-6">
-          <div className="flex gap-2 py-3 overflow-x-auto scrollbar-hide">
-            <button
-              onClick={() => router.push('/library?tab=overview')}
-              className="mx-card-play !static pointer-events-auto hover:bg-primary-hover [&_svg]:w-4 [&_svg]:h-4"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-              </svg>
-              <span>{t('home')}</span>
-            </button>
-            
-            <button
-              onClick={() => router.push('/library?tab=tracks')}
-              className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full transition-all text-sm font-medium ${
-                activeTab === 'tracks' 
-                  ? 'bg-primary-light text-gray-900' 
-                  : 'bg-gray-800 text-gray-400 hover:text-white'
-              }`}
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-              </svg>
-              <span>{t('yourTracks')}</span>
-            </button>
-            
-            <button
-              onClick={() => router.push('/library?tab=recentlyPlayed')}
-              className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full transition-all text-sm font-medium ${
-                activeTab === 'recentlyPlayed' 
-                  ? 'bg-primary-light text-on-flame' 
-                  : 'bg-gray-800 text-gray-400 hover:text-white'
-              }`}
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span>{t('recentlyPlayed')}</span>
-            </button>
-            
-            <button
-              onClick={() => router.push('/library?tab=followers')}
-              className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full transition-all text-sm font-medium ${
-                activeTab === 'followers' || activeTab === 'following'
-                  ? 'bg-[#3DD68C] text-white' 
-                  : 'bg-gray-800 text-gray-400 hover:text-white'
-              }`}
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-              <span>{t('followers')}</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Overview Tab Content */}
-        {activeTab === 'overview' && (
-          <div className="space-y-4">
-            {/* Quick Actions */}
-            <div className="grid grid-cols-2 gap-4">
-              <button
-                onClick={() => router.push('/edit-profile')}
-                className="bg-gradient-to-br from-primary/25 to-primary/10 backdrop-blur-sm rounded-2xl p-5 border border-primary/40 hover:border-primary/60 transition-all active:scale-[0.98] shadow-lg"
-              >
-                <svg className="w-8 h-8 text-primary mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                </svg>
-                <h3 className="font-bold mb-1 text-text-primary">{t('editProfile')}</h3>
-                <p className="text-xs text-gray-400">{t('updateInfo')}</p>
-              </button>
-              
-              <button
-                onClick={() => router.push('/upload')}
-                className="bg-gradient-to-br from-primary-light/25 to-primary-light/10 backdrop-blur-sm rounded-2xl p-5 border border-primary-light/40 hover:border-primary-light/60 transition-all active:scale-[0.98] shadow-lg"
-              >
-                <svg className="w-8 h-8 text-primary-light mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                </svg>
-                <h3 className="font-bold mb-1 text-text-primary">{t('uploadNew')}</h3>
-                <p className="text-xs text-gray-400">{t('newTrack')}</p>
-              </button>
-            </div>
-
-            {/* Recently Played Section */}
-            {recentlyPlayed.length > 0 && (
-              <div className="bg-gradient-to-br from-gray-800/40 to-gray-800/20 backdrop-blur-xl rounded-2xl border border-white/10 p-5 shadow-xl">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg">
-                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-text-primary">{t('recentlyPlayed')}</h3>
-                      <p className="text-xs text-gray-400">{t('yourListeningHistory')}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => router.push('/recently-played')}
-                      className="text-primary-light text-sm font-bold hover:underline"
-                    >
-                      See all
-                    </button>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-                  {recentlyPlayed.slice(0, 5).map((track, index) => (
-                    <Link
-                      key={`${track._id}-${index}`}
-                      href={`/player?id=${track._id}`}
-                      className="group rounded-xl overflow-hidden mx-surface"
-                    >
-                      <div className="aspect-square relative overflow-hidden">
-                        <img
-                          src={track.coverURL || '/brand/cover-placeholder.svg'}
-                          alt={track.title}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-                        />
-                        <div className="absolute inset-0 flex items-end justify-end p-2 sm:p-3 pointer-events-none">
-                          <span className="mx-card-play !static"><svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z" />
-                          </svg></span>
-                        </div>
-                      </div>
-                      <div className="p-2">
-                        <h3 className="font-semibold text-xs truncate text-text-primary">{track.title}</h3>
-                        <p className="text-[10px] text-gray-400 truncate mt-0.5">{track.artist}</p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Recent Tracks Preview */}
-            {tracks.length > 0 && (
-              <div className="bg-gradient-to-br from-gray-800/40 to-gray-800/20 backdrop-blur-xl rounded-2xl border border-white/10 p-5 shadow-xl">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-text-primary">Your tracks</h3>
-                  <button
-                    onClick={() => router.push('/library?tab=tracks')}
-                    className="mx-card-play !static pointer-events-auto hover:bg-primary-hover [&_svg]:w-4 [&_svg]:h-4"
-                  >
-                    See all
-                  </button>
-                </div>
-                <div className="space-y-3">
-                  {tracks.slice(0, 3).map((track) => (
-                    <Link
-                      key={track._id}
-                      href={`/tracks/${track._id}`}
-                      className="flex items-center gap-3 p-3 bg-gray-800/50 rounded-xl hover:bg-gray-700/50 transition-all border border-white/5 hover:border-primary/30"
-                    >
-                      <div className="w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 shadow-md">
-                        <img src={track.coverURL || '/brand/cover-placeholder.svg'} alt={track.title} className="w-full h-full object-cover" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="font-bold text-white truncate text-sm">{track.title}</p>
-                        <p className="text-xs text-gray-400">{track.plays || 0} plays</p>
-                      </div>
-                      <svg className="w-5 h-5 text-gray-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Analytics Preview */}
-            {analytics && (
-              <div className="bg-gradient-to-br from-primary/15 via-primary-light/10 to-primary/5 backdrop-blur-xl rounded-2xl border border-primary/40 p-5 shadow-xl">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-text-primary">{t('analytics')}</h3>
-                  <button
-                    onClick={() => router.push('/library?tab=analytics')}
-                    className="text-primary text-sm font-bold hover:underline"
-                  >
-                    See all
-                  </button>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-gray-800/50 rounded-xl p-4 border border-white/5">
-                    <p className="text-2xl font-black text-text-primary">{analytics.totalPlays.toLocaleString()}</p>
-                    <p className="text-xs text-gray-400 uppercase tracking-wider mt-1 font-medium">Total plays</p>
-                  </div>
-                  <div className="bg-gray-800/50 rounded-xl p-4 border border-white/5">
-                    <p className="text-2xl font-black text-text-primary">{analytics.monthlyListeners.toLocaleString()}</p>
-                    <p className="text-xs text-gray-400 uppercase tracking-wider mt-1 font-medium">Monthly</p>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {activeTab === 'tracks' && (
-          <div>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
-              <div>
-                <h2 className="text-xl font-black text-text-primary">{t('yourTracks')}</h2>
-                <p className="text-sm text-gray-400 mt-1">
-                  {tracks.length} {tracks.length === 1 ? 'track' : 'tracks'} uploaded
-                </p>
-              </div>
-              <button
-                onClick={() => router.push('/upload')}
-                className="bg-primary hover:from-primary-hover hover:to-primary text-on-flame font-bold py-2 px-4 rounded-full transition-all active:scale-95 text-sm flex items-center gap-2 w-full sm:w-auto justify-center shadow-lg"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                </svg>
-                Upload new
-              </button>
-            </div>
-            
-            {tracks.length > 0 ? (
-              <>
-                {/* Refresh indicator */}
-                <div className="flex justify-end mb-3">
-                  <button
-                    onClick={async () => {
-                      setLoading(true)
-                      try {
-                        const tracksData = await getCreatorTracks()
-                        setTracks(tracksData)
-                      } catch (err) {
-                        console.error('Error refreshing tracks:', err)
-                      }
-                      setLoading(false)
-                    }}
-                    disabled={loading}
-                    className="text-xs text-primary hover:text-primary/80 font-medium flex items-center gap-1 disabled:opacity-50"
-                  >
-                    <svg className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                    Refresh
-                  </button>
-                </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
-                {tracks.map((track) => (
-                  <Link
-                    key={track._id}
-                    href={`/tracks/${track._id}`}
-                    className="group rounded-2xl overflow-hidden mx-surface"
-                  >
-                    <div className="aspect-square relative overflow-hidden">
-                      <img src={track.coverURL || '/brand/cover-placeholder.svg'} alt={track.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-                      <div className="absolute bottom-2 left-2">
-                        <span className="px-2 py-1 bg-primary text-[10px] md:text-xs font-black text-on-flame uppercase rounded shadow-md">
-                          {track.type || 'Track'}
-                        </span>
-                      </div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </div>
-                    <div className="p-3 md:p-4">
-                      <h3 className="font-bold group-hover:text-primary transition-colors truncate text-sm md:text-base text-text-primary">
-                        {track.title}
-                      </h3>
-                      <p className="text-gray-400 text-xs md:text-sm mt-1">
-                        {track.plays || 0} plays • {track.likes || 0} likes
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-              </>
-            ) : (
-              <div className="text-center py-16 bg-gradient-to-br from-gray-800/20 to-gray-800/10 rounded-2xl border border-dashed border-gray-700/50">
-                <div className="w-16 h-16 mx-auto mb-4 bg-gray-800 rounded-full flex items-center justify-center text-gray-600">
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-bold mb-2 text-text-primary">No tracks yet</h3>
-                <p className="text-gray-500 text-sm mb-4">Start uploading your music!</p>
-                <button
-                  onClick={() => router.push('/upload')}
-                  className="bg-primary hover:from-primary-hover hover:to-primary text-on-flame font-bold py-3 px-8 rounded-full transition-all active:scale-95 shadow-lg"
-                >
-                  Upload first track
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {activeTab === 'analytics' && (
-          <div>
-            {analytics ? (
-              <>
-                <h2 className="text-xl font-black mb-4 text-text-primary">{t('analytics')} Dashboard</h2>
-                
-                {/* Overview Stats - Responsive Grid */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                  <div className="bg-gradient-to-br from-primary/15 to-primary/5 rounded-2xl p-5 border border-primary/30 shadow-lg">
-                    <p className="text-2xl font-black mb-1 text-text-primary">{analytics.totalPlays.toLocaleString()}</p>
-                    <p className="text-xs text-gray-400 uppercase tracking-wider font-medium">Total plays</p>
-                  </div>
-                  
-                  <div className="bg-gradient-to-br from-[#3DD68C]/15 to-[#3DD68C]/5 rounded-2xl p-5 border border-[#3DD68C]/30 shadow-lg">
-                    <p className="text-2xl font-black mb-1 text-text-primary">{analytics.monthlyListeners.toLocaleString()}</p>
-                    <p className="text-xs text-gray-400 uppercase tracking-wider font-medium">Monthly listeners</p>
-                  </div>
-                  
-                  <div className="bg-gradient-to-br from-[#FF5A4E]/15 to-[#FF5A4E]/5 rounded-2xl p-5 border border-[#FF5A4E]/30 shadow-lg">
-                    <p className="text-2xl font-black mb-1 text-text-primary">{analytics.totalUniquePlays.toLocaleString()}</p>
-                    <p className="text-xs text-gray-400 uppercase tracking-wider font-medium">Unique listeners</p>
-                  </div>
-                  
-                  <div className="bg-gradient-to-br from-primary-light/15 to-primary-light/5 rounded-2xl p-5 border border-primary-light/30 shadow-lg">
-                    <p className="text-2xl font-black mb-1 text-text-primary">{analytics.totalLikes.toLocaleString()}</p>
-                    <p className="text-xs text-gray-400 uppercase tracking-wider font-medium">Total likes</p>
-                  </div>
-                </div>
-
-                {/* Top Countries - Responsive Layout */}
-                {analytics.topCountries && analytics.topCountries.length > 0 && (
-                  <div className="bg-gradient-to-br from-gray-800/40 to-gray-800/20 backdrop-blur-xl rounded-2xl border border-white/10 p-5 shadow-xl">
-                    <h3 className="font-bold mb-4 text-text-primary">Top countries</h3>
-                    <div className="space-y-3">
-                      {analytics.topCountries.slice(0, 5).map((item, idx) => (
-                        <div key={idx}>
-                          <div className="flex justify-between items-center mb-1">
-                            <span className="text-sm font-bold text-white">{item.country}</span>
-                            <span className="text-xs text-gray-400">{item.count.toLocaleString()}</span>
-                          </div>
-                          <div className="h-2 bg-gray-700 rounded-full overflow-hidden">
-                            <div 
-                              className="h-full bg-primary rounded-full"
-                              style={{ width: `${(item.count / analytics.topCountries[0].count) * 100}%` }}
-                            ></div>
-                          </div>
-                        </div>))}
-                    </div>
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className="text-center py-16 bg-gradient-to-br from-gray-800/20 to-gray-800/10 rounded-2xl border border-dashed border-gray-700/50">
-                <div className="w-16 h-16 mx-auto mb-4 bg-gray-800 rounded-full flex items-center justify-center text-gray-600">
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-bold mb-2 text-text-primary">Analytics not available</h3>
-                <p className="text-gray-500 text-sm">Only available for creators and dJs</p>
-              </div>
-            )}
-          </div>
-        )}
-
-        {activeTab === 'followers' && (
-          <div>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
-              <div>
-                <h2 className="text-xl font-black text-text-primary">{t('followers')}</h2>
-                <p className="text-sm text-gray-400 mt-1">
-                  {followers.length} {followers.length === 1 ? 'follower' : 'followers'}
-                </p>
-              </div>
-              <button
-                onClick={async () => {
-                  if (profile && profile._id) {
-                    setLoading(true)
-                    try {
-                      const followersData = await getUserFollowers(profile._id)
-                      setFollowers(followersData)
-                    } catch (err) {
-                      console.error('Error refreshing followers:', err)
-                    }
-                    setLoading(false)
-                  }
-                }}
-                disabled={loading}
-                className="text-xs text-primary hover:text-primary/80 font-medium flex items-center gap-1 disabled:opacity-50 w-full sm:w-auto justify-center"
-              >
-                <svg className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                Refresh
-              </button>
-            </div>
-            
-            {followers.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-                {followers.map((follower) => (
-                  <Link
-                    key={follower._id}
-                    href={`/profile/${follower._id}`}
-                    className="flex items-center gap-3 p-4 bg-gradient-to-br from-gray-800/40 to-gray-800/20 backdrop-blur-xl rounded-2xl border border-white/10 hover:bg-gray-800/60 hover:border-primary/40 transition-all shadow-lg"
-                  >
-                    <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-gray-700 flex-shrink-0">
-                      {follower.avatar ? (
-                        <img src={follower.avatar} alt={follower.name} className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="w-full h-full bg-primary flex items-center justify-center text-on-flame font-bold">
-                          {follower.name.charAt(0).toUpperCase()}
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-bold truncate text-text-primary">{follower.name}</h3>
-                      <p className="text-xs text-gray-400 truncate">{follower.email}</p>
-                      {follower.role === 'creator' && (
-                        <span className="inline-block mt-1 text-xs px-2 py-0.5 bg-gradient-to-r from-primary/30 to-primary-light/30 text-white rounded-full font-semibold border border-primary/40">
-                          {follower.creatorType || 'Creator'}
-                        </span>
-                      )}
-                    </div>
-                    <svg className="w-5 h-5 text-gray-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-16 bg-gradient-to-br from-gray-800/20 to-gray-800/10 rounded-2xl border border-dashed border-gray-700/50">
-                <div className="w-16 h-16 mx-auto mb-4 bg-gray-800 rounded-full flex items-center justify-center text-gray-600">
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-bold mb-2 text-text-primary">No followers yet</h3>
-                <p className="text-gray-500 text-sm mb-4">Keep creating great music!</p>
-                <button
-                  onClick={() => router.push('/upload')}
-                  className="bg-primary hover:from-primary-hover hover:to-primary text-on-flame font-bold py-3 px-8 rounded-full transition-all active:scale-95 shadow-lg"
-                >
-                  Upload music
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {activeTab === 'following' && (
-          <div>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
-              <div>
-                <h2 className="text-xl font-black text-text-primary">Following</h2>
-                <p className="text-sm text-gray-400 mt-1">
-                  {following.length} {following.length === 1 ? 'creator' : 'creators'}
-                </p>
-              </div>
-              <button
-                onClick={async () => {
-                  if (profile && profile._id) {
-                    setLoading(true)
-                    try {
-                      const followingData = await getUserFollowing(profile._id)
-                      setFollowing(followingData)
-                    } catch (err) {
-                      console.error('Error refreshing following:', err)
-                    }
-                    setLoading(false)
-                  }
-                }}
-                disabled={loading}
-                className="text-xs text-primary hover:text-primary/80 font-medium flex items-center gap-1 disabled:opacity-50 w-full sm:w-auto justify-center"
-              >
-                <svg className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                Refresh
-              </button>
-            </div>
-            
-            {following.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-                {following.map((creator) => (
-                  <Link
-                    key={creator._id}
-                    href={`/profile/${creator._id}`}
-                    className="flex items-center gap-3 p-4 bg-gradient-to-br from-gray-800/40 to-gray-800/20 backdrop-blur-xl rounded-2xl border border-white/10 hover:bg-gray-800/60 hover:border-primary/40 transition-all shadow-lg"
-                  >
-                    <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-gray-700 flex-shrink-0">
-                      {creator.avatar ? (
-                        <img src={creator.avatar} alt={creator.name} className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="w-full h-full bg-primary flex items-center justify-center text-on-flame font-bold">
-                          {creator.name.charAt(0).toUpperCase()}
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-bold truncate text-text-primary">{creator.name}</h3>
-                      <p className="text-xs text-gray-400 truncate">{creator.email}</p>
-                      {creator.role === 'creator' && (
-                        <span className="inline-block mt-1 text-xs px-2 py-0.5 bg-gradient-to-r from-primary/30 to-primary-light/30 text-white rounded-full font-semibold border border-primary/40">
-                          {creator.creatorType || 'Creator'}
-                        </span>
-                      )}
-                    </div>
-                    <svg className="w-5 h-5 text-gray-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-16 bg-gradient-to-br from-gray-800/20 to-gray-800/10 rounded-2xl border border-dashed border-gray-700/50">
-                <div className="w-16 h-16 mx-auto mb-4 bg-gray-800 rounded-full flex items-center justify-center text-gray-600">
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-bold mb-2 text-text-primary">Not following anyone</h3>
-                <p className="text-gray-500 text-sm mb-4">Discover amazing creators!</p>
-                <button
-                  onClick={() => router.push('/explore')}
-                  className="bg-primary hover:from-primary-hover hover:to-primary text-on-flame font-bold py-3 px-8 rounded-full transition-all active:scale-95 shadow-lg"
-                >
-                  Discover creators
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Recently Played Tab */}
-        {activeTab === 'recentlyPlayed' && (
-          <div>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4">
-              <div>
-                <h2 className="text-xl font-black text-text-primary">{t('recentlyPlayed')}</h2>
-                <p className="text-sm text-gray-400 mt-1">
-                  {recentlyPlayed.length} {recentlyPlayed.length === 1 ? 'track' : 'tracks'}
-                </p>
-              </div>
-              <button
-                onClick={() => {
-                  localStorage.removeItem('recentlyPlayed')
-                  setRecentlyPlayed([])
-                }}
-                disabled={recentlyPlayed.length === 0}
-                className="text-xs text-[#FF5A4E] hover:text-[#FF5A4E]/80 font-medium flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed w-full sm:w-auto justify-center"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-                Clear history
-              </button>
-            </div>
-            
-            {recentlyPlayed.length > 0 ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
-                {recentlyPlayed.map((track, index) => (
-                  <Link
-                    key={`${track._id}-${index}`}
-                    href={`/player?id=${track._id}`}
-                    className="group rounded-xl overflow-hidden mx-surface"
-                  >
-                    <div className="aspect-square relative overflow-hidden">
-                      <img
-                        src={track.coverURL || '/brand/cover-placeholder.svg'}
-                        alt={track.title}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-                      />
-                      <div className="absolute inset-0 flex items-end justify-end p-2 sm:p-3 pointer-events-none">
-                        <span className="mx-card-play !static"><svg className="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                          <path d="M8 5v14l11-7z" />
-                        </svg></span>
-                      </div>
-                      <div className="absolute top-1 right-1 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded text-[10px] text-white font-medium">
-                        #{index + 1}
-                      </div>
-                    </div>
-                    <div className="p-2">
-                      <h3 className="font-semibold text-sm truncate text-text-primary">{track.title}</h3>
-                      <p className="text-xs text-gray-400 truncate mt-0.5">{track.artist}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-16 bg-gradient-to-br from-gray-800/20 to-gray-800/10 rounded-2xl border border-dashed border-gray-700/50">
-                <div className="w-16 h-16 mx-auto mb-4 bg-gray-800 rounded-full flex items-center justify-center text-gray-600">
-                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-bold mb-2 text-text-primary">No recently played tracks</h3>
-                <p className="text-gray-500 text-sm mb-4">Start listening to build your history!</p>
-                <button
-                  onClick={() => router.push('/explore')}
-                  className="mx-card-play !static pointer-events-auto hover:bg-primary-hover [&_svg]:w-4 [&_svg]:h-4"
-                >
-                  Discover music
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Floating Action Button - Quick Actions */}
-      <div className="fixed bottom-24 right-4 z-50 md:hidden">
-        <button
-          onClick={() => router.push('/upload')}
-          className="w-14 h-14 bg-primary rounded-full shadow-lg  flex items-center justify-center active:scale-90 transition-transform border-2 border-white/20"
-          aria-label="Upload Track"
+function EmptyState({ icon, title, text, action }: {
+  icon: React.ReactNode
+  title: string
+  text: string
+  action?: { label: string; href: string }
+}) {
+  return (
+    <div className="rounded-2xl border border-dashed border-line px-6 py-14 text-center">
+      <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-full bg-surface text-text-muted">{icon}</div>
+      <p className="mb-1 font-semibold text-foreground">{title}</p>
+      <p className="mx-auto max-w-sm text-sm text-text-muted">{text}</p>
+      {action && (
+        <Link
+          href={action.href}
+          className="mt-5 inline-flex rounded-full bg-foreground px-5 py-2 text-sm font-semibold text-background hover:opacity-90"
         >
-          <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-          </svg>
-        </button>
-      </div>
-
-      {/* Add extra padding at bottom for mobile to account for fixed nav */}
-      <div className="h-20 md:hidden"></div>
+          {action.label}
+        </Link>
+      )}
     </div>
   )
 }
 
+function Avatar({ src, name, size = 'h-12 w-12', className = '' }: { src?: string; name: string; size?: string; className?: string }) {
+  return src ? (
+    <img src={src} alt="" className={`${size} flex-shrink-0 rounded-full bg-surface object-cover ${className}`} />
+  ) : (
+    <span className={`${size} grid flex-shrink-0 place-items-center rounded-full bg-primary font-bold text-on-flame ${className}`}>
+      {name.charAt(0).toUpperCase()}
+    </span>
+  )
+}
+
+/** Compact track row with play/pause and now-playing state */
+function TrackLine({ track, index, list, meta }: {
+  track: LibTrack
+  index: number
+  list: LibTrack[]
+  meta?: React.ReactNode
+}) {
+  const { playTrack, currentTrack, isPlaying, togglePlayPause } = useAudioPlayer()
+  const router = useRouter()
+  const isCurrent = currentTrack?.id === track.id
+
+  const play = () => {
+    if (isCurrent) return togglePlayPause()
+    if (!track.audio) return router.push(`/tracks/${track.id}`)
+    playTrack(toPlayerTrack(track), list.filter((x) => x.audio).map(toPlayerTrack))
+  }
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={play}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play() } }}
+      className={`group grid grid-cols-[2rem_1fr_auto] items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-surface-elevated focus-visible:bg-surface-elevated focus-visible:outline-none ${isCurrent ? 'bg-surface-elevated/70' : ''}`}
+    >
+      <span className="flex h-8 w-8 items-center justify-center text-sm tabular-nums text-text-muted">
+        <span className="group-hover:hidden">
+          {isCurrent && isPlaying ? <PlayingBars /> : <span className={isCurrent ? 'text-primary' : ''}>{index + 1}</span>}
+        </span>
+        <span className="hidden text-foreground group-hover:inline">
+          {isCurrent && isPlaying ? <FiPause className="h-4 w-4" /> : <FiPlay className="h-4 w-4" />}
+        </span>
+      </span>
+      <span className="flex min-w-0 items-center gap-3">
+        <img src={track.cover || '/brand/cover-placeholder.svg'} alt="" loading="lazy" className="h-11 w-11 flex-shrink-0 rounded-md bg-surface object-cover" />
+        <span className="min-w-0">
+          <span className={`block truncate text-sm font-medium ${isCurrent ? 'text-primary' : 'text-foreground'}`}>{track.title}</span>
+          <span className="block truncate text-xs text-text-muted">{track.artist || (track.type === 'beat' ? 'Beat' : 'Song')}</span>
+        </span>
+      </span>
+      <span className="text-xs tabular-nums text-text-muted">{meta}</span>
+    </div>
+  )
+}
+
+function TrackList({ tracks, meta }: { tracks: LibTrack[]; meta?: (t: LibTrack) => React.ReactNode }) {
+  return (
+    <div>
+      {tracks.map((t, i) => <TrackLine key={`${t.id}-${i}`} track={t} index={i} list={tracks} meta={meta?.(t)} />)}
+    </div>
+  )
+}
+
+function PersonList({ people }: { people: Person[] }) {
+  return (
+    <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
+      {people.map((p) => (
+        <Link
+          key={p._id}
+          href={p.role === 'creator' ? `/artists/${p._id}` : `/profile/${p._id}`}
+          className="group flex items-center gap-3 rounded-xl p-2.5 transition-colors hover:bg-surface-elevated"
+        >
+          <Avatar src={p.avatar} name={p.name} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold text-foreground">{p.name}</span>
+            <span className="block truncate text-xs capitalize text-text-muted">
+              {p.role === 'creator' ? p.creatorType || 'Artist' : 'Listener'}
+              {p.followersCount ? ` · ${compactNumber(p.followersCount)} followers` : ''}
+            </span>
+          </span>
+          <FiChevronRight className="h-4 w-4 text-text-muted opacity-0 transition-opacity group-hover:opacity-100" />
+        </Link>
+      ))}
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Page
+// ---------------------------------------------------------------------------
+function LibraryContent() {
+  const router = useRouter()
+  const params = useSearchParams()
+  const { isLoading: authLoading } = useAuth()
+  const { favorites, playlists, favoritesLoading, createPlaylist, playTrack } = useAudioPlayer()
+
+  const rawTab = params.get('tab') || 'overview'
+  const tab: Tab = (LEGACY_TABS[rawTab] || rawTab) as Tab
+
+  const [profile, setProfile] = useState<Profile | null>(null)
+  const [uploads, setUploads] = useState<LibTrack[]>([])
+  const [recent, setRecent] = useState<LibTrack[]>([])
+  const [followers, setFollowers] = useState<Person[]>([])
+  const [following, setFollowing] = useState<Person[]>([])
+  const [analytics, setAnalytics] = useState<Analytics | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [newPlaylist, setNewPlaylist] = useState<string | null>(null)
+
+  const isCreator = profile?.role === 'creator'
+
+  // ---- Load everything in parallel; each part fails on its own ----
+  useEffect(() => {
+    if (authLoading) return
+    if (!getAccessToken()) {
+      router.replace('/login?redirect=/library')
+      return
+    }
+    let alive = true
+    ;(async () => {
+      const me = await getUserProfile().catch(() => null)
+      if (!alive) return
+      if (!me) {
+        router.replace('/login?redirect=/library')
+        return
+      }
+      const p: Profile = {
+        id: me.id || me._id,
+        name: me.name,
+        avatar: me.avatar,
+        role: me.role,
+        creatorType: me.creatorType,
+        followersCount: me.followersCount || 0,
+        followingCount: me.followingCount || 0
+      }
+      setProfile(p)
+      setLoading(false)
+
+      const creator = p.role === 'creator'
+      const [rec, fol, fng, ups, stats] = await Promise.allSettled([
+        getRecentlyPlayed(),
+        getUserFollowers(p.id),
+        getUserFollowing(p.id),
+        creator ? getCreatorTracks() : Promise.resolve([]),
+        creator ? apiJson<Analytics>('/api/creator/analytics') : Promise.resolve(null)
+      ])
+      if (!alive) return
+      if (rec.status === 'fulfilled') setRecent((rec.value || []).map((t) => toLibTrack(t)))
+      if (fol.status === 'fulfilled') setFollowers(fol.value || [])
+      if (fng.status === 'fulfilled') setFollowing(fng.value || [])
+      if (ups.status === 'fulfilled') setUploads((ups.value || []).map((t) => toLibTrack(t, p.name)))
+      if (stats.status === 'fulfilled') setAnalytics(stats.value)
+    })()
+    return () => { alive = false }
+  }, [authLoading, router])
+
+  const liked = useMemo(() => (favorites || []).map((t) => toLibTrack(t)), [favorites])
+  const followingCreators = useMemo(() => following.filter((p) => p.role === 'creator'), [following])
+
+  const setTab = (next: Tab) => router.replace(next === 'overview' ? '/library' : `/library?tab=${next}`, { scroll: false })
+
+  const tabs: { id: Tab; label: string; count?: number }[] = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'playlists', label: 'Playlists', count: playlists.length },
+    { id: 'liked', label: 'Liked songs', count: liked.length },
+    { id: 'artists', label: 'Artists', count: followingCreators.length },
+    { id: 'recent', label: 'Recently played' },
+    ...(isCreator
+      ? [
+          { id: 'uploads' as Tab, label: 'Your uploads', count: uploads.length },
+          { id: 'followers' as Tab, label: 'Followers', count: profile?.followersCount }
+        ]
+      : [])
+  ]
+
+  // ---- Loading ----
+  if (authLoading || loading || !profile) {
+    return (
+      <div className="mx-auto max-w-6xl animate-pulse px-4 pt-8 sm:px-6 lg:px-8">
+        <div className="mb-8 flex items-center gap-4">
+          <div className="h-16 w-16 rounded-full bg-surface" />
+          <div className="space-y-2">
+            <div className="h-6 w-40 rounded bg-surface" />
+            <div className="h-3 w-56 rounded bg-surface" />
+          </div>
+        </div>
+        <div className="mb-8 flex gap-2">{Array.from({ length: 5 }).map((_, i) => <div key={i} className="h-8 w-24 rounded-full bg-surface" />)}</div>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-20 rounded-xl bg-surface" />)}</div>
+      </div>
+    )
+  }
+
+  const shortcuts = [
+    {
+      label: 'Liked songs', sub: `${liked.length} ${liked.length === 1 ? 'song' : 'songs'}`,
+      icon: <FiHeart className="h-5 w-5" />, onClick: () => setTab('liked'), accent: true
+    },
+    { label: 'Playlists', sub: `${playlists.length} created`, icon: <FiList className="h-5 w-5" />, onClick: () => setTab('playlists') },
+    { label: 'Recently played', sub: 'Your history', icon: <FiClock className="h-5 w-5" />, onClick: () => setTab('recent') },
+    { label: 'Artists', sub: `${followingCreators.length} followed`, icon: <FiUsers className="h-5 w-5" />, onClick: () => setTab('artists') }
+  ]
+
+  return (
+    <div className="min-h-screen bg-background pb-28 pt-4 md:pt-8">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* ---- Header: who you are + the two actions that matter ---- */}
+        <header className="mb-6 flex items-center gap-3 sm:gap-4">
+          <Avatar src={profile.avatar} name={profile.name} size="h-14 w-14 sm:h-16 sm:w-16" className="text-xl" />
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">Your library</p>
+            <h1 className="truncate text-2xl font-black tracking-tight text-foreground sm:text-3xl">{profile.name}</h1>
+            <p className="truncate text-sm text-text-muted">
+              {isCreator && <span className="capitalize">{profile.creatorType || 'Creator'} · </span>}
+              {compactNumber(profile.followersCount)} followers · {compactNumber(followingCreators.length || profile.followingCount)} following
+            </p>
+          </div>
+          <div className="flex flex-shrink-0 items-center gap-2">
+            {/* On phones the bottom bar already has Upload */}
+            {isCreator && (
+              <Link
+                href="/upload"
+                className="hidden sm:inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-on-flame transition-colors hover:bg-primary-hover"
+              >
+                <FiUpload className="h-4 w-4" /> Upload
+              </Link>
+            )}
+            <Link
+              href="/edit-profile"
+              aria-label="Edit profile"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line text-text-secondary transition-colors hover:bg-surface hover:text-foreground"
+            >
+              <FiEdit2 className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/settings"
+              aria-label="Settings"
+              className="grid h-10 w-10 place-items-center rounded-full border border-line text-text-secondary transition-colors hover:bg-surface hover:text-foreground"
+            >
+              <FiSettings className="h-4 w-4" />
+            </Link>
+          </div>
+        </header>
+
+        {/* ---- Tabs ---- */}
+        <nav
+          aria-label="Library sections"
+          className="sticky top-0 z-20 -mx-4 mb-6 bg-background/90 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 md:top-16 lg:-mx-8 lg:px-8"
+        >
+          <div className="flex gap-2 overflow-x-auto scrollbar-hide">
+            {tabs.map((x) => {
+              const selected = tab === x.id
+              return (
+                <button
+                  key={x.id}
+                  type="button"
+                  onClick={() => setTab(x.id)}
+                  aria-current={selected ? 'page' : undefined}
+                  className={`inline-flex h-8 flex-shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition-colors ${
+                    selected ? 'bg-foreground text-background' : 'bg-surface text-text-secondary hover:bg-surface-elevated hover:text-foreground'
+                  }`}
+                >
+                  {x.label}
+                  {!!x.count && <span className={`text-xs ${selected ? 'opacity-70' : 'text-text-muted'}`}>{compactNumber(x.count)}</span>}
+                </button>
+              )
+            })}
+          </div>
+        </nav>
+
+        {/* ================= Overview ================= */}
+        {tab === 'overview' && (
+          <div className="space-y-10">
+            {/* Shortcuts */}
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+              {shortcuts.map((s) => (
+                <button
+                  key={s.label}
+                  type="button"
+                  onClick={s.onClick}
+                  className="group flex items-center gap-3 rounded-xl bg-surface p-2.5 pr-3 text-left transition-colors hover:bg-surface-elevated"
+                >
+                  <span className={`grid h-12 w-12 flex-shrink-0 place-items-center rounded-lg ${s.accent ? 'bg-primary text-on-flame' : 'bg-surface-overlay text-foreground'}`}>
+                    {s.icon}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold text-foreground">{s.label}</span>
+                    <span className="block truncate text-xs text-text-muted">{s.sub}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Recently played: quick covers */}
+            {recent.length > 0 && (
+              <Section title="Jump back in" href={() => setTab('recent')}>
+                <div className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 scrollbar-hide sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0 lg:grid-cols-6">
+                  {recent.slice(0, 6).map((t, i, list) => (
+                    <button
+                      key={`${t.id}-${i}`}
+                      type="button"
+                      onClick={() => t.audio
+                        ? playTrack(toPlayerTrack(t), list.filter((x) => x.audio).map(toPlayerTrack))
+                        : router.push(`/tracks/${t.id}`)}
+                      className="group w-32 flex-shrink-0 rounded-xl p-2 text-left transition-colors hover:bg-surface-elevated sm:w-auto"
+                    >
+                      <span className="relative mb-2 block aspect-square overflow-hidden rounded-lg bg-surface shadow-md shadow-black/30">
+                        <img src={t.cover || '/brand/cover-placeholder.svg'} alt="" loading="lazy" className="h-full w-full object-cover" />
+                        <span className="absolute bottom-1.5 right-1.5 grid h-9 w-9 translate-y-1 place-items-center rounded-full bg-primary text-on-flame opacity-0 shadow-lg transition-all group-hover:translate-y-0 group-hover:opacity-100">
+                          <FiPlay className="ml-0.5 h-4 w-4" />
+                        </span>
+                      </span>
+                      <span className="block truncate text-sm font-medium text-foreground">{t.title}</span>
+                      <span className="block truncate text-xs text-text-muted">{t.artist}</span>
+                    </button>
+                  ))}
+                </div>
+              </Section>
+            )}
+
+            {/* Creator snapshot */}
+            {isCreator && (
+              <Section title="Your music" href="/profile/analytics" linkLabel="Full analytics">
+                <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                  <div className="grid grid-cols-2 gap-2 self-start">
+                    {[
+                      { label: 'Total plays', value: analytics?.totalPlays, icon: <FiPlay className="h-3.5 w-3.5" /> },
+                      { label: 'Monthly listeners', value: analytics?.monthlyListeners, icon: <FiUsers className="h-3.5 w-3.5" /> },
+                      { label: 'Likes', value: analytics?.totalLikes, icon: <FiHeart className="h-3.5 w-3.5" /> },
+                      { label: 'Tracks', value: uploads.length, icon: <FiMusic className="h-3.5 w-3.5" /> }
+                    ].map((s) => (
+                      <div key={s.label} className="rounded-xl bg-surface p-4">
+                        <p className="mb-1 flex items-center gap-1.5 text-xs text-text-muted">{s.icon}{s.label}</p>
+                        <p className="text-2xl font-black tabular-nums text-foreground">{s.value == null ? '—' : compactNumber(s.value)}</p>
+                      </div>
+                    ))}
+                    <Link
+                      href="/monetization"
+                      className="col-span-2 flex items-center justify-between rounded-xl border border-line px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-surface"
+                    >
+                      <span className="flex items-center gap-2"><FiDollarSign className="h-4 w-4 text-success" /> Earnings & payouts</span>
+                      <FiChevronRight className="h-4 w-4 text-text-muted" />
+                    </Link>
+                  </div>
+                  <div className="min-w-0">
+                    {uploads.length ? (
+                      <>
+                        <TrackList
+                          tracks={[...uploads].sort((a, b) => (b.plays || 0) - (a.plays || 0)).slice(0, 5)}
+                          meta={(t) => `${compactNumber(t.plays)} plays`}
+                        />
+                        {uploads.length > 5 && (
+                          <button type="button" onClick={() => setTab('uploads')} className="mt-2 px-2 text-sm font-semibold text-text-muted hover:text-foreground">
+                            See all {uploads.length} uploads
+                          </button>
+                        )}
+                      </>
+                    ) : (
+                      <EmptyState
+                        icon={<FiUpload className="h-5 w-5" />}
+                        title="No uploads yet"
+                        text="Share your first track and it will show up here with its stats."
+                        action={{ label: 'Upload a track', href: '/upload' }}
+                      />
+                    )}
+                  </div>
+                </div>
+              </Section>
+            )}
+
+            {/* Playlists preview */}
+            {playlists.length > 0 && (
+              <Section title="Your playlists" href={() => setTab('playlists')}>
+                <PlaylistGrid playlists={playlists.slice(0, 6)} />
+              </Section>
+            )}
+
+            {/* Nothing yet: point a new listener somewhere useful */}
+            {!recent.length && !liked.length && !playlists.length && !isCreator && (
+              <EmptyState
+                icon={<FiMusic className="h-5 w-5" />}
+                title="Your library is empty"
+                text="Songs you like, playlists you make and artists you follow will all live here."
+                action={{ label: 'Discover music', href: '/explore' }}
+              />
+            )}
+          </div>
+        )}
+
+        {/* ================= Playlists ================= */}
+        {tab === 'playlists' && (
+          <div>
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <p className="text-sm text-text-muted">{playlists.length} {playlists.length === 1 ? 'playlist' : 'playlists'}</p>
+              {newPlaylist === null && (
+                <button
+                  type="button"
+                  onClick={() => setNewPlaylist('')}
+                  className="inline-flex h-9 items-center gap-2 rounded-full bg-foreground px-4 text-sm font-semibold text-background hover:opacity-90"
+                >
+                  <FiPlus className="h-4 w-4" /> New playlist
+                </button>
+              )}
+            </div>
+            {newPlaylist !== null && (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (!newPlaylist.trim()) return
+                  createPlaylist(newPlaylist.trim())
+                  setNewPlaylist(null)
+                }}
+                className="mb-5 flex gap-2"
+              >
+                <input
+                  autoFocus
+                  value={newPlaylist}
+                  onChange={(e) => setNewPlaylist(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Escape') setNewPlaylist(null) }}
+                  placeholder="Playlist name"
+                  maxLength={100}
+                  className="h-10 flex-1 rounded-full border border-line bg-surface px-4 text-sm text-foreground placeholder:text-text-muted focus:border-primary/60 focus:outline-none focus:ring-4 focus:ring-primary/15"
+                />
+                <button type="submit" className="h-10 rounded-full bg-primary px-5 text-sm font-semibold text-on-flame hover:bg-primary-hover">Create</button>
+                <button type="button" onClick={() => setNewPlaylist(null)} className="h-10 rounded-full px-4 text-sm font-medium text-text-muted hover:text-foreground">Cancel</button>
+              </form>
+            )}
+            {playlists.length ? (
+              <PlaylistGrid playlists={playlists} />
+            ) : (
+              <EmptyState icon={<FiList className="h-5 w-5" />} title="No playlists yet" text="Create a playlist and add songs to it from any track's menu." />
+            )}
+          </div>
+        )}
+
+        {/* ================= Liked songs ================= */}
+        {tab === 'liked' && (
+          favoritesLoading ? (
+            <p className="py-10 text-center text-sm text-text-muted">Loading liked songs…</p>
+          ) : liked.length ? (
+            <div>
+              <div className="mb-4 flex items-center justify-between">
+                <p className="text-sm text-text-muted">{liked.length} {liked.length === 1 ? 'song' : 'songs'}</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const list = liked.filter((t) => t.audio).map(toPlayerTrack)
+                    if (list.length) playTrack(list[0], list)
+                  }}
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-on-flame hover:bg-primary-hover"
+                >
+                  <FiPlay className="h-4 w-4" /> Play all
+                </button>
+              </div>
+              <TrackList tracks={liked} />
+            </div>
+          ) : (
+            <EmptyState icon={<FiHeart className="h-5 w-5" />} title="Songs you like will appear here" text="Tap the heart on any song to save it." action={{ label: 'Find songs', href: '/explore' }} />
+          )
+        )}
+
+        {/* ================= Artists you follow ================= */}
+        {tab === 'artists' && (
+          followingCreators.length ? (
+            <PersonList people={followingCreators} />
+          ) : (
+            <EmptyState icon={<FiUsers className="h-5 w-5" />} title="Follow your first artist" text="Follow artists to see their new releases first." action={{ label: 'Browse artists', href: '/artists' }} />
+          )
+        )}
+
+        {/* ================= Recently played ================= */}
+        {tab === 'recent' && (
+          recent.length ? (
+            <TrackList tracks={recent} />
+          ) : (
+            <EmptyState icon={<FiClock className="h-5 w-5" />} title="Nothing played yet" text="Songs you listen to will show up here." action={{ label: 'Start listening', href: '/explore' }} />
+          )
+        )}
+
+        {/* ================= Uploads (creators) ================= */}
+        {tab === 'uploads' && isCreator && (
+          uploads.length ? (
+            <div>
+              <div className="mb-4 flex items-center justify-between">
+                <p className="text-sm text-text-muted">{uploads.length} {uploads.length === 1 ? 'upload' : 'uploads'}</p>
+                <Link href="/profile/analytics" className="inline-flex items-center gap-1.5 text-sm font-semibold text-text-muted hover:text-foreground">
+                  <FiBarChart2 className="h-4 w-4" /> Analytics
+                </Link>
+              </div>
+              <TrackList
+                tracks={uploads}
+                meta={(t) => (
+                  <span className="flex items-center gap-3">
+                    <span>{compactNumber(t.plays)} plays</span>
+                    <Link
+                      href={`/edit-track/${t.id}`}
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`Edit ${t.title}`}
+                      className="grid h-8 w-8 place-items-center rounded-full text-text-muted hover:bg-surface hover:text-foreground"
+                    >
+                      <FiEdit2 className="h-3.5 w-3.5" />
+                    </Link>
+                  </span>
+                )}
+              />
+            </div>
+          ) : (
+            <EmptyState icon={<FiUpload className="h-5 w-5" />} title="No uploads yet" text="Upload a song, beat or mix to start building your audience." action={{ label: 'Upload a track', href: '/upload' }} />
+          )
+        )}
+
+        {/* ================= Followers (creators) ================= */}
+        {tab === 'followers' && isCreator && (
+          followers.length ? (
+            <PersonList people={followers} />
+          ) : (
+            <EmptyState icon={<FiUsers className="h-5 w-5" />} title="No followers yet" text="Share your profile link so listeners can follow you." />
+          )
+        )}
+
+        {/* Footer links, kept out of the way */}
+        <footer className="mt-16 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-6 text-xs text-text-muted">
+          <Link href="/help" className="hover:text-foreground">Help</Link>
+          <Link href="/contact" className="hover:text-foreground">Contact</Link>
+          <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
+          <Link href="/terms" className="hover:text-foreground">Terms</Link>
+        </footer>
+      </div>
+    </div>
+  )
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function PlaylistGrid({ playlists }: { playlists: any[] }) {
+  return (
+    <div className="-mx-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+      {playlists.map((p) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const covers: string[] = (p.tracks || []).map((t: any) => t.coverImage || t.coverURL).filter(Boolean).slice(0, 4)
+        const count = p.tracks?.length || 0
+        return (
+          <Link key={p.id} href={`/playlists/${p.id}`} className="group rounded-xl p-2 transition-colors hover:bg-surface-elevated">
+            <span className="mb-2 block aspect-square overflow-hidden rounded-lg bg-surface shadow-md shadow-black/30">
+              {covers.length >= 4 ? (
+                <span className="grid h-full w-full grid-cols-2">
+                  {covers.map((c, i) => <img key={i} src={c} alt="" loading="lazy" className="h-full w-full object-cover" />)}
+                </span>
+              ) : covers.length ? (
+                <img src={covers[0]} alt="" loading="lazy" className="h-full w-full object-cover" />
+              ) : (
+                <span className="grid h-full w-full place-items-center text-text-muted"><FiMusic className="h-8 w-8" /></span>
+              )}
+            </span>
+            <span className="block truncate text-sm font-medium text-foreground">{p.name}</span>
+            <span className="block truncate text-xs text-text-muted">{count} {count === 1 ? 'song' : 'songs'}</span>
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
+
+export default function LibraryPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
+      <LibraryContent />
+    </Suspense>
+  )
+}

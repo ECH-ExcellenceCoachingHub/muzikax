@@ -233,7 +233,7 @@ export default function ChartsPage() {
 
   return (
     <div className="min-h-screen bg-background pb-28 md:pb-12">
-      <div className="max-w-6xl mx-auto px-4 md:px-8 pt-20 md:pt-8">
+      <div className="max-w-6xl mx-auto px-4 md:px-8 pt-6 md:pt-8">
         {/* Header */}
         <header className="flex flex-col gap-1 mb-6">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">MuzikaX charts</p>

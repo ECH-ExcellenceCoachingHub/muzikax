@@ -229,7 +229,7 @@ export default function BeatsPage() {
   };
 
   return (
-    <div className="min-h-screen pt-14 md:pt-0 bg-background">
+    <div className="min-h-screen bg-background">
       {/* Mobile Header - Minimalist */}
       <div className="md:hidden sticky top-0 z-50 bg-background/95 backdrop-blur-xl border-b border-white/5">
         <div className="px-4 py-3">

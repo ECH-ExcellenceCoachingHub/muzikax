@@ -210,7 +210,7 @@ export default function FollowersPage() {
 
   return (
     <div 
-      className="min-h-screen pt-14 md:pt-0 bg-background"
+      className="min-h-screen bg-background"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -273,7 +273,7 @@ export default function FollowersPage() {
                     <h3 className="font-bold text-sm sm:text-base truncate group-hover:text-primary transition-colors text-text-primary">
                       {follower.name}
                     </h3>
-                    <p className="text-xs sm:text-sm text-gray-400 truncate">{follower.email}</p>
+                    <p className="text-xs sm:text-sm text-gray-400 truncate">{follower.followersCount ? `${follower.followersCount} followers` : (follower.role === 'creator' ? 'Creator' : 'Listener')}</p>
                     {follower.role === 'creator' && (
                       <span className="inline-block mt-1 text-[10px] sm:text-xs px-2 py-0.5 sm:py-1 bg-primary/20 text-primary rounded-full font-medium">
                         {follower.creatorType || 'Creator'}

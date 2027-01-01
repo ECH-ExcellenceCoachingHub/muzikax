@@ -174,7 +174,7 @@ export default function UserProfile() {
   const isCompact = scrollY > 200
 
   return (
-    <div className="min-h-screen pt-14 md:pt-0 bg-background">
+    <div className="min-h-screen bg-background">
       {/* Sticky Profile Header */}
       <div className={`sticky top-0 z-50 transition-all duration-300 ${isCompact ? 'bg-gray-900/95 backdrop-blur-lg shadow-lg' : ''}`}>
         <div className="container mx-auto px-4 pt-4 pb-3">

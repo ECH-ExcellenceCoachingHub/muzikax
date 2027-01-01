@@ -299,7 +299,7 @@ export default function PlaylistDetail() {
   const totalTracks = playlist.tracks.length;
 
   return (
-    <div className="min-h-screen pb-24 relative overflow-hidden pt-16 sm:pt-0 bg-background">
+    <div className="min-h-screen pb-24 relative overflow-hidden bg-background">
       {/* Animated background elements */}
       <div className="absolute top-0 left-0 right-0 h-[500px] bg-gradient-to-b from-primary/10 via-primary-light/5 to-transparent -z-10"></div>
       <div className="absolute top-20 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10 animate-pulse"></div>

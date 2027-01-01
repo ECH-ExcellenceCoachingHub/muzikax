@@ -282,7 +282,7 @@ export default function NotificationsPage() {
   }
 
   return (
-    <div className="min-h-screen pt-14 md:pt-0 bg-background">
+    <div className="min-h-screen bg-background">
       {/* Mobile Header with Back Button */}
       <div className="md:hidden bg-gray-900/50 backdrop-blur-lg border-b border-gray-800 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 py-4">

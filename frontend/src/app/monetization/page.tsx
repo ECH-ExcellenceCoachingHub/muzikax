@@ -191,7 +191,7 @@ export default function Monetization() {
   }
 
   return (
-    <div className="min-h-screen py-8 overflow-x-hidden relative pt-14 md:pt-0 bg-background">
+    <div className="min-h-screen pb-8 overflow-x-hidden relative bg-background">
       <div className="absolute -top-40 -left-20 w-64 h-64 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl -z-10"></div>
       <div className="absolute -bottom-40 -right-20 w-64 h-64 sm:w-96 sm:h-96 bg-primary-light/10 rounded-full blur-3xl -z-10"></div>
       

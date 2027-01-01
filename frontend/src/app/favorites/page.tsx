@@ -167,7 +167,7 @@ export default function FavoritesPage() {
   // Show loading state while checking auth
   if (isLoading || loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 pt-20 bg-background">
+      <div className="min-h-screen flex items-center justify-center px-4 md:pt-20 bg-background">
         <div className="text-white text-center">
           <div className="animate-pulse text-lg">Loading...</div>
         </div>
@@ -181,7 +181,7 @@ export default function FavoritesPage() {
   }
 
   return (
-    <div className="min-h-screen pt-20 sm:pt-6 py-4 sm:py-8 md:py-12 bg-background">
+    <div className="min-h-screen pt-6 py-4 sm:py-8 md:py-12 bg-background">
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10"></div>
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-primary-light/10 rounded-full blur-3xl -z-10"></div>
       

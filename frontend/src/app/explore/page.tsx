@@ -498,7 +498,7 @@ function ExploreContent() {
       </div>
 
       {/* Main Content */}
-      <main className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 pt-16 sm:pt-20 md:pt-16 lg:pt-8 pb-32 space-y-4 sm:space-y-6 md:space-y-8">
+      <main className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 md:pt-16 lg:pt-8 pb-32 space-y-4 sm:space-y-6 md:space-y-8">
       {/* Mobile Header with Back Button */}
       <div className="md:hidden sticky top-0 z-50 bg-primary backdrop-blur-md border-b border-white/10 shadow-2xl">
         <div className="container mx-auto px-4 py-4">

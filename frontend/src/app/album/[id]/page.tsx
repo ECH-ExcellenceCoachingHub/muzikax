@@ -6,6 +6,7 @@ import { getAlbumById } from '../../../services/albumService';
 import Script from 'next/script';
 import AlbumDetailClient from '../../../components/AlbumDetailClient';
 import { useState, useEffect } from 'react';
+import { safeJsonLd } from '../../../utils/jsonLd';
 
 interface Creator {
   _id: string;
@@ -229,7 +230,7 @@ export default function AlbumDetailPage({ params }: { params: Promise<{ id: stri
         id="album-structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+          __html: safeJsonLd({
             '@context': 'https://schema.org',
             '@type': 'MusicAlbum',
             name: album.title,

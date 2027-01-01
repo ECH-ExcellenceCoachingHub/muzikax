@@ -45,7 +45,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="min-h-screen pb-20 pt-14 md:pt-0 bg-background">
+    <div className="min-h-screen pb-20 bg-background">
       {/* Header */}
       <div className="sticky top-0 z-50 bg-gray-900/95 backdrop-blur-lg border-b border-gray-800">
         <div className="container mx-auto px-4 py-4">

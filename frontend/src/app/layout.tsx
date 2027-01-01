@@ -21,11 +21,13 @@ import AIPopup from "../components/AIPopup";
 import LanguageModal from "../components/LanguageModal";
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import ConditionalNavbar from "../components/ConditionalNavbar";
+import MainContent from "../components/MainContent";
 import ConditionalSidebar from "../components/ConditionalSidebar";
 import SidebarLayoutWrapper from "../components/SidebarLayoutWrapper";
 import PushNotificationInitializer from "../components/PushNotificationInitializer";
 import Footer from "../components/Footer";
 import CapacitorProvider from "../components/CapacitorProvider";
+import { safeJsonLd } from '../utils/jsonLd';
 
 // Admin routes that should not have public navbar/footer
 const ADMIN_ROUTES = ['/admin'];
@@ -172,7 +174,7 @@ export default function RootLayout({
           id="root-structured-data"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: safeJsonLd({
               "@context": "https://schema.org",
               "@type": "MusicGroup",
               "name": "MuzikaX",
@@ -230,9 +232,9 @@ export default function RootLayout({
                                       <SidebarLayoutWrapper>
                                         <ConditionalNavbar />
                                         <PushNotificationInitializer />
-                                        <main className="flex-1 w-full">
+                                        <MainContent>
                                           {children}
-                                        </main>
+                                        </MainContent>
                                         {/* Inside the wrapper so the footer follows the sidebar's width */}
                                         <Footer />
                                       </SidebarLayoutWrapper>
