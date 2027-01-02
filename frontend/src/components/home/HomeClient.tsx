@@ -913,7 +913,7 @@ function HomeContent() {
         <div className="absolute -bottom-40 -right-40 w-[500px] h-[500px] bg-white/3 rounded-full blur-[120px]" />
       </div>
 
-      <main className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 pt-16 sm:pt-20 md:pt-16 lg:pt-8 pb-32 space-y-8 sm:space-y-10 lg:space-y-12">
+      <main className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 pt-4 sm:pt-6 md:pt-16 lg:pt-8 pb-32 space-y-8 sm:space-y-10 lg:space-y-12">
 
 
         {/* ══ HERO ══ */}

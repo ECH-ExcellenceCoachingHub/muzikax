@@ -187,7 +187,7 @@ export default function PopularMixes() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 md:pt-20 bg-background">
+      <div className="min-h-screen flex items-center justify-center px-4 bg-background">
         <div className="text-center">
           <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-text-primary">Error loading mixes</h2>
           <p className="text-red-500 text-sm sm:text-base mb-4 px-2">Error: {error}</p>

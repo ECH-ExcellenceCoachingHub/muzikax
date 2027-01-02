@@ -95,7 +95,7 @@ export default function NotificationSettingsPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen text-white pt-10 md:pt-24 px-4 bg-background">
+      <div className="min-h-screen text-white pt-6 md:pt-10 px-4 bg-background">
         <div className="max-w-3xl mx-auto">
           <p className="text-center text-gray-400">Please log in to manage your notification settings</p>
         </div>
@@ -105,7 +105,7 @@ export default function NotificationSettingsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen text-white pt-10 md:pt-24 px-4 bg-background">
+      <div className="min-h-screen text-white pt-6 md:pt-10 px-4 bg-background">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center justify-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
@@ -116,7 +116,7 @@ export default function NotificationSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen text-white pt-10 md:pt-24 px-4 pb-12 bg-background">
+    <div className="min-h-screen text-white pt-6 md:pt-10 px-4 pb-12 bg-background">
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="mb-8">

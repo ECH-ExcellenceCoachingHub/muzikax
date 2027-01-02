@@ -217,7 +217,7 @@ function LiveRoom({ id }: { id: string }) {
 
   if (ended) {
     return (
-      <div className="max-w-xl mx-auto px-4 pt-10 md:pt-28 pb-28 text-center">
+      <div className="max-w-xl mx-auto px-4 pt-10 md:pt-16 pb-28 text-center">
         <p className="text-xl font-bold text-text-primary">This live set has ended</p>
         <p className="text-sm text-text-secondary mt-1">Thanks for tuning in.</p>
         <button onClick={() => router.push('/live')} className="mt-6 h-10 px-5 rounded-full bg-primary hover:bg-primary-hover text-black text-sm font-bold">
