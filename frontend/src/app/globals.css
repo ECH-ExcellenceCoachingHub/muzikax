@@ -2026,6 +2026,19 @@ img, video, canvas {
   [class*="animate-[eq"] { animation: none !important; transform: scaleY(0.6); }
 }
 
+/* Community video: heart shown on double-tap to like */
+@keyframes mx-heart-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  15% { opacity: 1; transform: scale(1.15); }
+  30% { transform: scale(0.95); }
+  45% { transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1) translateY(-40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[mx-heart-pop"] { animation-duration: 1ms !important; }
+}
+
 /* Room for the fixed mobile top bar (MobileNavbar: h-14, 1px border, plus the
    iPhone notch area). Applied once, to <main>, by components/MainContent.tsx:
    pages never add their own offset for the bar. Phones only; from md up the
