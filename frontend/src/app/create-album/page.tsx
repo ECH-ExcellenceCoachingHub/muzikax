@@ -1,4 +1,5 @@
 'use client'
+import PageHeader from '../../components/PageHeader'
 import { getAccessToken, refreshAccessToken } from '@/lib/authTokens';
 
 import { useState, useEffect } from 'react'
@@ -276,30 +277,13 @@ export default function CreateAlbum() {
   }
 
   return (
-    <div className="min-h-screen py-8 sm:py-12 bg-background">
+    <div className="min-h-screen pt-4 pb-8 sm:py-12 bg-background">
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10"></div>
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-primary-light/10 rounded-full blur-3xl -z-10"></div>
       
       <div className="container mx-auto px-4 sm:px-8">
         <div className="max-w-4xl mx-auto">
-          <div className="mb-8">
-            <button 
-              onClick={() => router.back()}
-              className="flex items-center text-gray-400 hover:text-white mb-6 transition-colors"
-            >
-              <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd"></path>
-              </svg>
-              Back
-            </button>
-            
-            <h1 className="text-2xl sm:text-3xl font-bold mb-2 text-text-primary">
-              Create new album
-            </h1>
-            <p className="text-gray-400">
-              Organize your tracks into a cohesive album
-            </p>
-          </div>
+          <PageHeader title="Create new album" subtitle="Organize your tracks into a cohesive album" backHref="/dashboard" />
           
           <div className="card-bg rounded-2xl p-6 sm:p-8 border border-gray-700/50">
             {error && (

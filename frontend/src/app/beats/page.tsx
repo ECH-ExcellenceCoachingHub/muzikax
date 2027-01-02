@@ -1,9 +1,8 @@
 'use client'
 
+import PageHeader from '../../components/PageHeader'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { FaArrowLeft } from 'react-icons/fa'
 import { useTracksByType } from '../../hooks/useTracks'
 import { useAudioPlayer } from '../../contexts/AudioPlayerContext'
 import { usePayment } from '../../contexts/PaymentContext'
@@ -26,7 +25,6 @@ interface Track {
 }
 
 export default function BeatsPage() {
-  const router = useRouter()
   const { tracks: allBeatTracks, loading: beatsLoading, refresh: refreshBeats } = useTracksByType('beat', 0); // 0 means no limit
   const { favorites, favoritesLoading, addToFavorites, removeFromFavorites, playTrack, setCurrentPlaylist } = useAudioPlayer()
   const { showPayment } = usePayment()
@@ -230,26 +228,10 @@ export default function BeatsPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Mobile Header - Minimalist */}
-      <div className="md:hidden sticky top-0 z-50 bg-background/95 backdrop-blur-xl border-b border-white/5">
-        <div className="px-4 py-3">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => router.back()}
-              className="text-white/60 hover:text-white transition-colors p-2 -ml-2 rounded-full hover:bg-white/5"
-              aria-label="Go back"
-            >
-              <FaArrowLeft className="w-5 h-5" />
-            </button>
-            <div>
-              <h1 className="text-lg font-bold tracking-tight text-text-primary font-sans">Beats</h1>
-            </div>
-          </div>
-        </div>
-      </div>
+      <PageHeader title="Beats" compact desktopBack={false} />
 
       {/* Mobile Search & Filters - Clean Design */}
-      <div className="md:hidden sticky top-[3.2rem] z-40 bg-background/95 backdrop-blur-xl border-b border-white/5">
+      <div className="md:hidden sticky sticky-below-mobile-bar z-40 bg-background/95 backdrop-blur-xl border-b border-white/5">
         {/* Search Bar */}
         <div className="px-4 py-3">
           <div className="relative">

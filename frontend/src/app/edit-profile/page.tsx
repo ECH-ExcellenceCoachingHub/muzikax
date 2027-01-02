@@ -1,5 +1,6 @@
 'use client'
 
+import PageHeader from '../../components/PageHeader'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '../../contexts/AuthContext'
@@ -186,25 +187,13 @@ export default function EditProfile() {
   }
 
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 bg-background">
-      {/* Header */}
+    <div className="min-h-screen pt-4 pb-8 md:py-8 px-4 sm:px-6 lg:px-8 bg-background">
       <div className="max-w-3xl mx-auto">
-        {/* Back Button */}
-        <div className="mb-6">
-          <button
-            onClick={() => router.back()}
-            className="text-gray-400 hover:text-primary text-sm font-semibold inline-flex items-center gap-2 transition-all active:scale-95"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Back
-          </button>
-        </div>
-
-        {/* Page Title */}
-        <h1 className="text-3xl sm:text-4xl font-black mb-2 text-text-primary">Edit profile</h1>
-        <p className="text-gray-400 mb-8">Update your profile information and settings</p>
+        <PageHeader
+          title="Edit profile"
+          subtitle="Update your profile information and settings"
+          backHref="/library"
+        />
 
         {/* Success Message */}
         {success && (

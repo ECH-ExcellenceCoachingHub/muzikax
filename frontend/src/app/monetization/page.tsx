@@ -1,9 +1,9 @@
 'use client'
 
+import PageHeader from '../../components/PageHeader'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '../../contexts/AuthContext'
-import { FaArrowLeft } from 'react-icons/fa'
 import { 
   getMonetizationStatus, 
   applyForMonetization, 
@@ -195,38 +195,15 @@ export default function Monetization() {
       <div className="absolute -top-40 -left-20 w-64 h-64 sm:w-96 sm:h-96 bg-primary/10 rounded-full blur-3xl -z-10"></div>
       <div className="absolute -bottom-40 -right-20 w-64 h-64 sm:w-96 sm:h-96 bg-primary-light/10 rounded-full blur-3xl -z-10"></div>
       
-      {/* Mobile Header with Back Button */}
-      <div className="md:hidden sticky top-0 z-50 bg-gray-900/95 backdrop-blur-lg border-b border-gray-800">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => router.back()}
-              className="text-gray-400 hover:text-white transition-colors p-2 -ml-2"
-              aria-label="Go back"
-            >
-              <FaArrowLeft className="w-5 h-5" />
-            </button>
-            <div>
-              <h1 className="text-xl font-black text-text-primary">Monetization</h1>
-              <p className="text-xs text-gray-400">Earn from your music</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 pt-4 md:pt-8">
         <div className="max-w-4xl mx-auto">
           {/* Wrapper to prevent overflow */}
           <div className="w-full overflow-x-hidden">
-          {/* Desktop Header */}
-          <div className="hidden md:block text-center mb-8">
-            <h1 className="text-3xl font-bold mb-2 text-text-primary">
-              Monetization center
-            </h1>
-            <p className="text-gray-400">
-              Earn money from your music streams
-            </p>
-          </div>
+          <PageHeader
+            title="Monetization"
+            subtitle="Earn money from your music streams"
+            backHref="/dashboard"
+          />
 
           {error && (
             <div className="mb-6 p-4 bg-red-900/30 border border-red-700 rounded-lg">

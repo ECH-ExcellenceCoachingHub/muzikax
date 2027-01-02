@@ -1,5 +1,6 @@
 'use client'
 
+import PageHeader from '../../components/PageHeader'
 import { useState, useEffect, useCallback } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { useTrendingTracks, usePopularCreators } from '@/hooks/useTracks'
@@ -7,7 +8,7 @@ import { useAudioPlayer } from '@/contexts/AudioPlayerContext'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { Suspense } from 'react'
 import { followCreator, unfollowCreator, checkFollowStatus } from '@/services/trackService'
-import { FaMusic, FaHeadphones, FaCompactDisc, FaListUl, FaUsers, FaArrowLeft } from 'react-icons/fa'
+import { FaMusic, FaHeadphones, FaCompactDisc, FaListUl, FaUsers } from 'react-icons/fa'
 
 interface Album {
   _id: string
@@ -499,27 +500,10 @@ function ExploreContent() {
 
       {/* Main Content */}
       <main className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-10 md:pt-16 lg:pt-8 pb-32 space-y-4 sm:space-y-6 md:space-y-8">
-      {/* Mobile Header with Back Button */}
-      <div className="md:hidden sticky top-0 z-50 bg-primary backdrop-blur-md border-b border-white/10 shadow-2xl">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => router.back()}
-              className="text-black/70 hover:text-black transition-colors p-2 -ml-2"
-              aria-label="Go back"
-            >
-              <FaArrowLeft className="w-5 h-5" />
-            </button>
-            <div>
-              <h1 className="text-xl font-black text-black">Explore</h1>
-              <p className="text-xs text-black/80">Discover new music</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <PageHeader title="Explore" compact desktopBack={false} />
 
       {/* Mobile Category Filters - Horizontal Scroll (Compact) */}
-      <section className="md:hidden w-full px-0 py-2 bg-gradient-to-b from-gray-900/95 to-gray-900/90 backdrop-blur-md border-b border-gray-800/50 shadow-xl sticky top-[8.5rem] z-40">
+      <section className="md:hidden w-full px-0 py-2 bg-background/95 backdrop-blur-md border-b border-white/10 sticky sticky-below-mobile-bar z-40">
         <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-hide px-3" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}>
           <button
             onClick={() => handleCategoryClick('')}

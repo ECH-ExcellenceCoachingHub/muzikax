@@ -2032,4 +2032,7 @@ img, video, canvas {
    desktop navbar is sticky and takes its own space. */
 @media (max-width: 767px) {
   .mobile-header-offset { padding-top: calc(3.5rem + 1px + env(safe-area-inset-top, 0px)); }
+  /* Sticky bars (filters, search) that should stop just under the top bar.
+     On inner pages the bar stays pinned, so this never leaves a gap. */
+  .sticky-below-mobile-bar { top: calc(3.5rem + 1px + env(safe-area-inset-top, 0px)); }
 }

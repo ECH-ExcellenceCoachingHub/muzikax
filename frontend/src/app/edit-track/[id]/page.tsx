@@ -1,4 +1,5 @@
 'use client'
+import PageHeader from '../../../components/PageHeader'
 import { getAccessToken, refreshAccessToken } from '@/lib/authTokens';
 
 import { useState, useEffect } from 'react'
@@ -208,20 +209,13 @@ export default function EditTrackPage({ params }: { params: Promise<{ id: string
   }
 
   return (
-    <div className="min-h-screen py-8 sm:py-12 bg-background">
+    <div className="min-h-screen pt-4 pb-8 sm:py-12 bg-background">
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10"></div>
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-primary-light/10 rounded-full blur-3xl -z-10"></div>
       
       <div className="container mx-auto px-4 sm:px-8">
         <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-8 sm:mb-12">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3 sm:mb-4 text-text-primary">
-              Edit track
-            </h1>
-            <p className="text-gray-400 text-sm sm:text-base">
-              Update your track information
-            </p>
-          </div>
+          <PageHeader title="Edit track" subtitle="Update your track information" backHref="/dashboard" />
 
           <div className="card-bg rounded-2xl p-6 sm:p-8 border border-gray-700/50">
             {error && (

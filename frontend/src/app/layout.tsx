@@ -22,6 +22,7 @@ import LanguageModal from "../components/LanguageModal";
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import ConditionalNavbar from "../components/ConditionalNavbar";
 import MainContent from "../components/MainContent";
+import { PageHeaderProvider } from "../contexts/PageHeaderContext";
 import ConditionalSidebar from "../components/ConditionalSidebar";
 import SidebarLayoutWrapper from "../components/SidebarLayoutWrapper";
 import PushNotificationInitializer from "../components/PushNotificationInitializer";
@@ -216,6 +217,7 @@ export default function RootLayout({
                             <CommunityProvider>
                               <PaymentProvider>
                                 <OfflineProvider>
+                                <PageHeaderProvider>
                                   {/* Language Selection Modal - Shows on first visit */}
                                   <LanguageModal />
                                   
@@ -245,6 +247,7 @@ export default function RootLayout({
                                     {process.env.NEXT_PUBLIC_SHOW_AI_ASSISTANT === 'true' && <AIMusicAssistant />}
                                     {process.env.NEXT_PUBLIC_SHOW_AI_ASSISTANT === 'true' && <AIPopup />}
                                   </div>
+                                </PageHeaderProvider>
                                 </OfflineProvider>
                               </PaymentProvider>
                             </CommunityProvider>

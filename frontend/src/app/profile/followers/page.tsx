@@ -1,4 +1,5 @@
 'use client'
+import PageHeader from '../../../components/PageHeader'
 import { canRefresh, getAccessToken, refreshAccessToken } from '@/lib/authTokens';
 
 import { useState, useEffect } from 'react'
@@ -225,28 +226,9 @@ export default function FollowersPage() {
         </div>
       )}
       
-      {/* Header */}
-      <div className="sticky top-0 z-50 bg-gray-900/95 backdrop-blur-lg border-b border-gray-800">
-        <div className="container mx-auto px-4 py-3 sm:py-4">
-          <div className="flex items-center gap-3 sm:gap-4">
-            <button
-              onClick={() => router.back()}
-              className="text-gray-400 hover:text-primary transition-colors p-2 -ml-2 rounded-full hover:bg-gray-800"
-            >
-              <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <div className="flex-1 min-w-0">
-              <h1 className="text-lg sm:text-2xl font-black truncate text-text-primary font-sans sm:font-display">Your followers</h1>
-              <p className="text-xs sm:text-sm text-gray-400 truncate">{followers.length} people follow you</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Content */}
-      <div className="container mx-auto px-4 py-6 sm:py-8">
+      <div className="container mx-auto px-4 pt-4 pb-6 sm:pb-8 md:pt-8">
+        <PageHeader title="Your followers" subtitle={`${followers.length} people follow you`} backHref="/library" />
         {followers.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {followers.map((follower) => (

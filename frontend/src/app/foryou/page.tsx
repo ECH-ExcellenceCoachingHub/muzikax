@@ -1,8 +1,7 @@
 'use client'
 
+import PageHeader from '../../components/PageHeader'
 import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
-import { FaArrowLeft } from 'react-icons/fa'
 import { fetchRecommendedTracks } from '@/services/recommendationService';
 import { ITrack } from '@/types';
 import { useAudioPlayer } from '@/contexts/AudioPlayerContext';
@@ -22,7 +21,6 @@ interface Track {
 }
 
 export default function ForYouPage() {
-  const router = useRouter()
   const { playTrack } = useAudioPlayer();
   const [sortBy, setSortBy] = useState<'popular' | 'recent' | 'alphabetical' | 'new_and_popular'>('new_and_popular')
   const [filterBy, setFilterBy] = useState<'music' | 'beats' | 'mixes' | 'all'>('music'); // Default to music
@@ -225,31 +223,13 @@ export default function ForYouPage() {
 
   return (
     <div className="min-h-screen pb-8 bg-background">
-      {/* Mobile Header with Back Button */}
-      <div className="md:hidden sticky top-0 z-50 bg-gray-900/95 backdrop-blur-lg border-b border-gray-800">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => router.back()}
-              className="text-gray-400 hover:text-white transition-colors p-2 -ml-2"
-              aria-label="Go back"
-            >
-              <FaArrowLeft className="w-5 h-5" />
-            </button>
-            <div>
-              <h1 className="text-xl font-black text-text-primary">For you</h1>
-              <p className="text-xs text-gray-400">Your recommendations</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
-          <div>
-            <h1 className="text-3xl font-bold mb-2 text-text-primary">For you</h1>
-            <p className="text-gray-400">Personalized recommendations based on your listening habits</p>
-          </div>
+      <div className="container mx-auto px-4 pt-4 md:pt-8">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+          <PageHeader
+            title="For you"
+            subtitle="Personalized recommendations based on your listening habits"
+            className=""
+          />
           
           <div className="flex flex-wrap gap-4">
           <div className="flex items-center gap-2">

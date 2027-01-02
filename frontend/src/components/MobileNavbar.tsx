@@ -9,6 +9,7 @@ import { useAudioPlayer } from '../contexts/AudioPlayerContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useOffline } from '../contexts/OfflineContext';
 import BrandLogo from './BrandLogo';
+import { usePageHeaderContext } from '../contexts/PageHeaderContext';
 
 export default function MobileNavbar() {
   const pathname = usePathname();
@@ -19,6 +20,9 @@ export default function MobileNavbar() {
   const { currentTrack, isPlaying, togglePlayPause } = useAudioPlayer();
   const { t, language: actualLanguage, setLanguage } = useLanguage();
   const { isOnline } = useOffline();
+  // Inner pages (those rendering <PageHeader>) get a back button and title.
+  const { config: pageHeader, collapsed: titleCollapsed, goBack } = usePageHeaderContext();
+  const showTitle = !!pageHeader && (pageHeader.compact || titleCollapsed);
   const [showHeader, setShowHeader] = useState(true);
   const [showBottomNav, setShowBottomNav] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -157,16 +161,41 @@ export default function MobileNavbar() {
       {/* Native App-Style Top Header for Mobile */}
       <div 
         className={`md:hidden fixed top-0 left-0 right-0 z-50 bg-[var(--card-bg)] backdrop-blur-xl border-b border-white/10 shadow-lg transition-transform duration-300 ease-in-out ${
-          showHeader ? 'translate-y-0' : '-translate-y-full'
+          showHeader || pageHeader ? 'translate-y-0' : '-translate-y-full'
         }`} 
         style={{ paddingTop: 'env(safe-area-inset-top)', zIndex: 9999 }} 
         data-testid="mobile-header"
       >
         <div className="flex items-center justify-between h-14 px-3">
-          {/* Left: Logo */}
-          <Link href="/" className="flex items-center group flex-shrink-0" aria-label="MuzikaX home">
-            <BrandLogo height={24} />
-          </Link>
+          {pageHeader ? (
+            /* Left: back + title (inner pages). The title fades in once the
+               page's large title has scrolled under the bar. */
+            <div className="flex items-center gap-1 min-w-0 flex-1">
+              <button
+                type="button"
+                onClick={goBack}
+                className="-ml-1 inline-flex items-center justify-center w-10 h-10 flex-shrink-0 rounded-full text-text-primary hover:bg-white/10 active:bg-white/15 active:scale-95 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+                aria-label="Go back"
+              >
+                <svg className="w-[22px] h-[22px]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <span
+                className={`truncate text-[17px] font-semibold text-text-primary transition-all duration-200 ${
+                  showTitle ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'
+                }`}
+                aria-hidden={!showTitle}
+              >
+                {pageHeader.title}
+              </span>
+            </div>
+          ) : (
+            /* Left: Logo (bottom-tab pages) */
+            <Link href="/" className="flex items-center group flex-shrink-0" aria-label="MuzikaX home">
+              <BrandLogo height={24} />
+            </Link>
+          )}
 
           {/* Right: Search, Profile (if logged in), and Language */}
           <div className="flex items-center space-x-2">
@@ -181,8 +210,8 @@ export default function MobileNavbar() {
               </svg>
             </button>
             
-            {/* Profile Icon (only when logged in) */}
-            {isAuthenticated && (
+            {/* Profile Icon (only when logged in; not on inner pages) */}
+            {isAuthenticated && !pageHeader && (
               <Link
                 href="/library"
                 className="inline-flex items-center justify-center p-2 rounded-full text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none transition-all active:scale-95"
@@ -194,8 +223,8 @@ export default function MobileNavbar() {
               </Link>
             )}
             
-            {/* Language Switcher */}
-            <div className="relative">
+            {/* Language Switcher (not on inner pages) */}
+            <div className={`relative ${pageHeader ? 'hidden' : ''}`}>
               <button
                 onClick={() => setShowLanguageModal(true)}
                 className="inline-flex items-center justify-center p-2 rounded-full text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none transition-all active:scale-95 relative"

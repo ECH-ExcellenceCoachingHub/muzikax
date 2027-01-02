@@ -1,4 +1,5 @@
 'use client'
+import PageHeader from '../../components/PageHeader'
 import { clearAuthTokens, getAccessToken } from '../../lib/authTokens';
 
 import { useState, useEffect } from 'react'
@@ -51,27 +52,8 @@ export default function SettingsPage() {
 
   return (
     <div className="min-h-screen pb-20 bg-background">
-      {/* Header */}
-      <div className="sticky top-0 z-50 bg-gray-900/95 backdrop-blur-lg border-b border-gray-800">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-black text-text-primary">Settings</h1>
-              <p className="text-sm text-gray-400">Manage your account settings</p>
-            </div>
-            <button
-              onClick={() => router.back()}
-              className="text-gray-400 hover:text-white transition-colors"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div className="container mx-auto px-4 py-6 max-w-4xl">
+      <div className="container mx-auto px-4 pt-4 pb-6 md:pt-8 max-w-4xl">
+        <PageHeader title="Settings" subtitle="Manage your account settings" backHref="/library" />
         {/* Account Settings */}
         <div className="bg-gradient-to-br from-primary/10 to-primary/5 backdrop-blur-sm rounded-2xl border border-primary/20 p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
