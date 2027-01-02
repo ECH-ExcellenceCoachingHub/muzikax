@@ -6,6 +6,8 @@ const Message = require('../models/Message');
 const Chat = require('../models/Chat');
 const { deleteFromS3 } = require('../utils/s3');
 const { extractVideoThumbnail, getOptimalThumbnailTime } = require('../utils/videoThumbnail');
+const mongoose = require('mongoose');
+const { RELATED_TRACK_POPULATE, viewerIdFromRequest, formatPost } = require('../utils/communityPostFormat');
 
 // Create a new community post
 exports.createCommunityPost = async (req, res) => {
@@ -20,6 +22,17 @@ exports.createCommunityPost = async (req, res) => {
 
     if (content.length > 2000) {
       return res.status(400).json({ message: 'Post content must be less than 2000 characters' });
+    }
+
+    // An attached track must exist and be public
+    if (relatedTrackId) {
+      if (!mongoose.isValidObjectId(relatedTrackId)) {
+        return res.status(400).json({ message: 'Invalid track' });
+      }
+      const track = await Track.findById(relatedTrackId).select('isPublic');
+      if (!track || track.isPublic === false) {
+        return res.status(400).json({ message: 'That track is not available' });
+      }
     }
 
     // Get user details
@@ -84,34 +97,11 @@ exports.createCommunityPost = async (req, res) => {
     const post = new CommunityPost(postData);
     const savedPost = await post.save();
 
+    await savedPost.populate(RELATED_TRACK_POPULATE);
+
     res.status(201).json({
       message: 'Post created successfully',
-      post: {
-        id: savedPost._id,
-        userId: savedPost.userId,
-        userName: savedPost.userName,
-        userAvatar: savedPost.userAvatar,
-        userRole: savedPost.userRole,
-        circleId: savedPost.circleId,
-        circleName: savedPost.circleName,
-        postType: savedPost.postType,
-        content: savedPost.content,
-        mediaUrl: savedPost.mediaUrl,
-        mediaThumbnail: savedPost.mediaThumbnail,
-        likes: savedPost.likes,
-        comments: savedPost.comments,
-        shares: savedPost.shares,
-        views: savedPost.views,
-        isPinned: savedPost.isPinned,
-        isVerified: savedPost.isVerified,
-        language: savedPost.language,
-        location: savedPost.location,
-        genre: savedPost.genre,
-        tags: savedPost.tags,
-        relatedTrackId: savedPost.relatedTrackId,
-        relatedArtistId: savedPost.relatedArtistId,
-        createdAt: savedPost.createdAt
-      }
+      post: formatPost(savedPost, String(userId))
     });
   } catch (error) {
     console.error('Error creating community post:', error);
@@ -160,45 +150,21 @@ exports.getCommunityPosts = async (req, res) => {
       .skip(parseInt(offset))
       .limit(parseInt(limit))
       .populate('userId', 'name avatar role creatorType')
-      .populate('circleId', 'name description type');
+      .populate('circleId', 'name description type')
+      .populate(RELATED_TRACK_POPULATE);
 
     const total = await CommunityPost.countDocuments(query);
+    const viewerId = viewerIdFromRequest(req);
+    const pageLimit = parseInt(limit, 10) || 20;
+    const pageOffset = parseInt(offset, 10) || 0;
 
     res.json({
-      posts: posts.map(post => ({
-        id: post._id,
-        userId: post.userId,
-        userName: post.userName,
-        userAvatar: post.userAvatar,
-        userRole: post.userRole,
-        circleId: post.circleId,
-        circleName: post.circleName,
-        postType: post.postType,
-        content: post.content,
-        mediaUrl: post.mediaUrl,
-        mediaThumbnail: post.mediaThumbnail,
-        likes: post.likes,
-        comments: post.comments,
-        shares: post.shares,
-        views: post.views,
-        isPinned: post.isPinned,
-        isVerified: post.isVerified,
-        language: post.language,
-        location: post.location,
-        genre: post.genre,
-        tags: post.tags,
-        relatedTrackId: post.relatedTrackId,
-        relatedArtistId: post.relatedArtistId,
-        challengeId: post.challengeId,
-        pollOptions: post.pollOptions,
-        pollEndsAt: post.pollEndsAt,
-        createdAt: post.createdAt
-      })),
+      posts: posts.map((post) => formatPost(post, viewerId)),
       pagination: {
         total,
-        limit: parseInt(limit),
-        offset: parseInt(offset),
-        hasMore: offset + limit < total
+        limit: pageLimit,
+        offset: pageOffset,
+        hasMore: pageOffset + pageLimit < total
       }
     });
   } catch (error) {
@@ -234,42 +200,20 @@ exports.getTrendingPosts = async (req, res) => {
       createdAt: { $gte: startDate }
     })
     .sort({ likes: -1, comments: -1, shares: -1 })
-    .limit(parseInt(limit));
+    .limit(parseInt(limit))
+    .populate(RELATED_TRACK_POPULATE);
 
     // Fallback: If no posts in the specified period, get most popular posts ever
     if (posts.length === 0) {
       posts = await CommunityPost.find({})
         .sort({ likes: -1, comments: -1, shares: -1 })
-        .limit(parseInt(limit));
+        .limit(parseInt(limit))
+        .populate(RELATED_TRACK_POPULATE);
     }
 
+    const viewerId = viewerIdFromRequest(req);
     res.json({
-      posts: posts.map(post => ({
-        id: post._id,
-        userId: post.userId,
-        userName: post.userName,
-        userAvatar: post.userAvatar,
-        userRole: post.userRole,
-        circleId: post.circleId,
-        circleName: post.circleName,
-        postType: post.postType,
-        content: post.content,
-        mediaUrl: post.mediaUrl,
-        mediaThumbnail: post.mediaThumbnail,
-        likes: post.likes,
-        comments: post.comments,
-        shares: post.shares,
-        views: post.views,
-        isPinned: post.isPinned,
-        isVerified: post.isVerified,
-        language: post.language,
-        location: post.location,
-        genre: post.genre,
-        tags: post.tags,
-        relatedTrackId: post.relatedTrackId,
-        relatedArtistId: post.relatedArtistId,
-        createdAt: post.createdAt
-      }))
+      posts: posts.map((post) => formatPost(post, viewerId))
     });
   } catch (error) {
     console.error('Error fetching trending posts:', error);
@@ -473,51 +417,16 @@ exports.voteInPoll = async (req, res) => {
 exports.getCommunityPostById = async (req, res) => {
   try {
     const postId = req.params.id;
-    const userId = req.user ? req.user._id : null;
-
     const post = await CommunityPost.findById(postId)
       .populate('userId', 'name avatar role creatorType')
-      .populate('circleId', 'name description type');
+      .populate('circleId', 'name description type')
+      .populate(RELATED_TRACK_POPULATE);
 
     if (!post) {
       return res.status(404).json({ message: 'Post not found' });
     }
 
-    // Check if user has liked this post
-    const userLiked = userId ? post.likedBy.includes(userId) : false;
-
-    res.json({
-      post: {
-        id: post._id,
-        userId: post.userId,
-        userName: post.userName,
-        userAvatar: post.userAvatar,
-        userRole: post.userRole,
-        circleId: post.circleId,
-        circleName: post.circleName,
-        postType: post.postType,
-        content: post.content,
-        mediaUrl: post.mediaUrl,
-        mediaThumbnail: post.mediaThumbnail,
-        likes: post.likes,
-        comments: post.comments,
-        shares: post.shares,
-        views: post.views,
-        isPinned: post.isPinned,
-        isVerified: post.isVerified,
-        language: post.language,
-        location: post.location,
-        genre: post.genre,
-        tags: post.tags,
-        relatedTrackId: post.relatedTrackId,
-        relatedArtistId: post.relatedArtistId,
-        challengeId: post.challengeId,
-        pollOptions: post.pollOptions,
-        pollEndsAt: post.pollEndsAt,
-        liked: userLiked,
-        createdAt: post.createdAt
-      }
-    });
+    res.json({ post: formatPost(post, viewerIdFromRequest(req)) });
   } catch (error) {
     console.error('Error fetching community post:', error);
     res.status(500).json({ message: error.message });
